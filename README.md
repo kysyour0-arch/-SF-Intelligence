@@ -107,3 +107,7 @@ Szczegóły: [INTEGRATION.md](INTEGRATION.md).\n\n## Oficjalna integracja Playa 
 
 ### 0.15.0 — tabela atrybutów
 Dodano dekoder zapisu SFTools `saveVersion: 2` zgodny ze strukturą ComplexDataType: odczyt poziomu, honoru, rankingu, pancerza oraz pięciu atrybutów (baza, bonus i kupione). Nieznane składniki pozostają oznaczone jako brak danych.
+
+
+### 0.16.0
+Dodano planer porównania parametrów lochów, ranking przedmiotów według wag, kalkulator ROI i lokalny dziennik zasobów, eksplorator danych zwierząt/fortecy/podziemi/rajdów/albumu/osiągnięć/historii/zadań oraz lokalnego asystenta kompletności profilu.
