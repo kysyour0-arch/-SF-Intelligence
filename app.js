@@ -433,13 +433,17 @@ async function analyzeSelectedWithNativePlayerModel(){
  if(button)button.disabled=true;
  if(status)status.textContent="Uruchamiam natywny model SFTools…";
  try{
-  const engineReady=frame.contentWindow?.location?.pathname?.endsWith("/sftools/index.html");
-  if(!engineReady){
+  const isEnginePage=()=>{try{return frame.contentWindow?.location?.pathname?.endsWith("/sftools/index.html")}catch{return false}};
+  if(!isEnginePage()){
    const loaded=new Promise((resolve,reject)=>{
     const timer=setTimeout(()=>reject(new Error("Silnik SFTools nie załadował się w ciągu 20 sekund.")),20000);
-    frame.addEventListener("load",()=>{clearTimeout(timer);resolve()}, {once:true});
+    frame.addEventListener("load",()=>{
+     clearTimeout(timer);
+     if(isEnginePage())resolve();
+     else reject(new Error("Silnik SFTools otworzył nieoczekiwaną stronę."));
+    },{once:true});
+    frame.src=frame.dataset.src||"./sftools/index.html";
    });
-   if(!frame.dataset.loaded){frame.src=frame.dataset.src;frame.dataset.loaded="1"}
    await loaded;
   }
   const bridge=frame.contentWindow?.SFIntelligenceBridge;
