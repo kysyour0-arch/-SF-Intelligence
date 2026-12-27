@@ -1,37 +1,40 @@
-# Integracja S&F — etap 0.3.0
+# Integracja S&F — etap 0.4.0
 
-## Stan potwierdzony
+## SFTools — co potwierdzono
 
-Oficjalny Community Portal Playa Games:
-- https://home.sfgame.net/en/stats/
-- udostępnia publiczne rankingi postaci i gildii;
-- po wybraniu postaci pokazuje klasę, poziom, świat, ranking, honor oraz atrybuty;
-- pokazuje historię rozwoju poziomu i rankingu w Hall of Fame za ostatnie sześć miesięcy.
+SFTools Dungeon Simulator udostępnia pole do wklejania danych ze schowka. Regulamin narzędzia opisuje także Endpoint (aplikację Unity), który pozwala zalogować się do gry i lokalnie pobierać ograniczone dane własnej postaci, gildii i znajomych. Oficjalne rozszerzenie SFTools deklaruje synchronizowanie narzędzia z postacią podczas gry.
 
-Dokumentacja producenta:
-https://playa-games.helpshift.com/hc/pl/4-shakes-fidget-1653988985/faq/260-what-is-the-community-portal/
+Źródła:
+- SFTools Dungeon Simulator: https://sftools.mar21.eu/dungeons.html
+- Warunki i opis Endpoint: https://gutzufusss.github.io/sf-tools/dungeons.html
+- Rozszerzenie Firefox: https://addons.mozilla.org/en-US/firefox/addon/sftools/
+- Rozszerzenie Chrome: https://chromewebstore.google.com/detail/sftools/nfbjinbecipijbnflmalnmbdnfmomjfb
 
-## Czego nie potwierdzono
+## Co dodano w S&F Intelligence 0.4.0
 
-Nie znaleziono publicznej dokumentacji API ani oficjalnego OAuth dla zewnętrznych aplikacji, który pozwalałby:
-- logować użytkownika do jego S&F Account z poziomu S&F Intelligence;
-- otrzymać autoryzowany token dla aplikacji;
-- odczytywać prywatne dane wszystkich postaci, pełny ekwipunek, runy, klejnoty, mikstury, zasoby i stan fortecy.
+- Panel **Wklej dane z SFTools** w zakładce Postacie.
+- Parser JSON dla pojedynczej postaci i list profili.
+- Zachowanie wielu profili i historii lokalnych.
+- Importer nie wymaga hasła, tokenu, ciasteczka ani Character ID.
 
-Oficjalny Community Portal i logowanie do sklepu nie są równoznaczne z publicznym API. Character ID jest przeznaczony do logowania do WebShop/Community Page; oficjalne FAQ ostrzega, aby go chronić i nie przekazywać osobom trzecim.
+## Ograniczenia, których nie wolno pomijać
 
-## Bezpieczeństwo / decyzja architektoniczna
+- Nie potwierdziliśmy jeszcze rzeczywistego formatu danych kopiowanych ze SFTools. Most importowy jest przygotowany, ale zgodność trzeba sprawdzić na przykładowym, oczyszczonym eksporcie.
+- Rozszerzenie SFTools ma licencję All Rights Reserved. Nie kopiujemy jego kodu ani nie odtwarzamy prywatnych endpointów.
+- Regulamin strony SFTools zabrania automatyzowania działania narzędzia i wymaga przestrzegania zasad Shakes & Fidget.
+- Endpoint SFTools działa lokalnie i ma ograniczony zakres danych. Nie oznacza to zgody na przekazywanie jego sesji do zewnętrznej aplikacji.
+- Nie zbieramy haseł, tokenów, ciasteczek sesyjnych ani plików HAR.
+- Nie implementujemy automatycznego logowania do Playa ani nieautoryzowanego scrapowania.
 
-- Nigdy nie prosić użytkownika o hasło do gry, Character ID ani ciasteczka sesyjne w aplikacji.
-- Nie implementować reverse engineeringu prywatnych endpointów SSO/gry ani odtwarzania ich mechanizmu logowania.
-- Nie przechowywać tokenów logowania do Playa w localStorage ani w repozytorium.
-- Dopóki Playa Games nie udostępni zatwierdzonego API/OAuth, aplikacja może otwierać oficjalny portal jako zewnętrzną stronę i przechowywać lokalne profile uzupełniane przez import.
-- Publiczne statystyki można zintegrować automatycznie dopiero po ustaleniu dozwolonego, stabilnego interfejsu dostępu i zasad korzystania z niego.
+## Kolejne kroki
 
-## Kolejne kroki do pełnej integracji
+1. Użytkownik może skopiować przykładowe dane w SFTools i wkleić je do panelu importu, albo dostarczyć przykładowy plik po usunięciu danych poufnych.
+2. Dopasować mapowanie pól do potwierdzonego formatu danych.
+3. Zweryfikować import na kilku postaciach i aktualizację istniejącego profilu.
+4. Dopiero po pisemnym potwierdzeniu dozwolonego mechanizmu można projektować automatyczną synchronizację.
 
-1. Wysłać do supportu Playa Games prośbę o oficjalne API/OAuth lub pisemną zgodę na read-only integrację.
-2. Ustalić zakres danych, limity, sposób identyfikacji postaci, CORS oraz zasady cache.
-3. Po otrzymaniu odpowiedzi zaprojektować backend proxy (np. Cloudflare Worker), aby nie umieszczać sekretów w aplikacji GitHub Pages.
-4. Dodać synchronizację ręczną, historię zmian i obsługę wielu postaci.
-5. Testować wyłącznie na danych i metodach zatwierdzonych przez Playa Games.
+## Oficjalny Community Portal Playa Games
+
+https://home.sfgame.net/en/stats/
+
+Nie znaleziono publicznej dokumentacji OAuth/API Playa Games dla zewnętrznych aplikacji. To nie jest dowód, że API nie istnieje — jego dostępność i warunki wymagają potwierdzenia u producenta.
