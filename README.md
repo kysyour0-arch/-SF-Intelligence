@@ -103,3 +103,7 @@ Szczegóły: [INTEGRATION.md](INTEGRATION.md).\n\n## Oficjalna integracja Playa 
 - Tablice i obiekty (m.in. save, status, ekwipunek, lochy, osiągnięcia, zadania, zasoby i postęp) można rozwijać w widoku.
 - Importer zachowuje cały obiekt postaci po odfiltrowaniu pól identyfikacyjnych i sesyjnych.
 - Atrybuty są prezentowane jako liczby tylko wtedy, gdy eksport dostarcza je w rozpoznawalnych polach. Tablica save pozostaje źródłowa do czasu potwierdzenia jej schematu.
+
+
+### 0.15.0 — tabela atrybutów
+Dodano dekoder zapisu SFTools `saveVersion: 2` zgodny ze strukturą ComplexDataType: odczyt poziomu, honoru, rankingu, pancerza oraz pięciu atrybutów (baza, bonus i kupione). Nieznane składniki pozostają oznaczone jako brak danych.
