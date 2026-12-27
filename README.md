@@ -1,4 +1,4 @@
-# S&F Intelligence — Character System 0.7.2
+# S&F Intelligence — Character System 0.8.0
 
 Responsywna aplikacja PWA do analizy postaci w Shakes & Fidget.
 
@@ -44,12 +44,19 @@ Szczegóły: [INTEGRATION.md](INTEGRATION.md).\n\n## Oficjalna integracja Playa 
 - Dane przedmiotów i ekwipunku pozostają lokalne; nie są automatycznie synchronizowane między urządzeniami.
 
 
-## Wersja 0.7.2 — widoczny numer wersji
+## Wersja 0.8.0 — widoczny numer wersji
 - Numer wersji jest widoczny w stopce oraz w dolnej części bocznego panelu.
 - Zmieniono identyfikator cache PWA, aby wymusić pobranie nowych plików po aktualizacji.
 
 
-## Wersja 0.7.2 — dopasowanie do telefonów
+## Wersja 0.8.0 — dopasowanie do telefonów
 - Poprawiono responsywny układ na wąskich ekranach, nawigację i przyciski.
 - Zwiększono czytelność tekstów i pól formularzy bez wymuszania oddalania strony.
 - Ograniczono poziome przepełnianie układu.
+
+
+## Wersja 0.8.0 — instrukcja Endpoint SFTools
+- Dodano do ekranu głównego przewodnik po oficjalnie opisanym przepływie Endpoint: SFTools Statistics → Files → Import from Game → Endpoint.
+- Logowanie odbywa się wyłącznie na stronie SFTools; S&F Intelligence nie zbiera haseł, tokenów ani ciasteczek.
+- Endpoint ogranicza zakres pobierania do własnej postaci oraz określonych postaci powiązanych.
+- Nie ma jeszcze potwierdzonego bezpośredniego API/mostu z Endpoint do S&F Intelligence. Po pobraniu należy użyć dostępnego eksportu pliku i przetestować import.
