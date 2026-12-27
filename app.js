@@ -66,7 +66,25 @@ function decodeSftoolsEquipment(root){
    runeType,runeValue:runeType?(num(d[12])||0):0,imported:true,sourceRecord:d.slice()
   };
  }
+
  return result;
+}
+function decodeSftoolsInventory(root){
+ const groups=[["backpackItems","Plecak i skrzynia"],["shakesItems","Sklep Shakes"],["fidgetItems","Sklep Fidget"]];
+ const names=["strength","dexterity","intelligence","constitution","luck"];
+ const output=[];
+ for(const [field,source] of groups){
+  const data=read(root,field);
+  if(!Array.isArray(data))continue;
+  for(let offset=0,index=0;offset+18<data.length;offset+=19,index++){
+   const d=data.slice(offset,offset+19),type=num(d[0])||0;
+   if(type<=0)continue;
+   const pic=num(d[3])||0,attrTypes=d.slice(7,10).map(x=>num(x)||0),attrValues=d.slice(10,13).map(x=>num(x)||0),stats={};
+   names.forEach((name,n)=>{let value=0;for(let j=0;j<3;j++){const t=attrTypes[j];if(t===6||t===n+1||t===21+n)value+=attrValues[j]}if(value)stats[name]=value});
+   output.push({id:"sftools-"+field+"-"+index,source,position:index<20?"Plecak":(field==="backpackItems"?"Skrzynia":"Sklep"),name:"Przedmiot #"+(pic%1000),itemType:type,pictureIndex:pic,itemClass:Math.trunc(pic/1000)+1,itemIndex:pic%1000,itemLevel:num(d[17])||0,upgradeLevel:num(d[15])||0,gemPower:num(d[16])||0,socket:num(d[1])||0,enchantment:num(d[2])||0,rarity:type===10?"Specjalny":(type>=8?"Epicki":"Typ "+type),stats,damageMin:num(d[5])||0,damageMax:num(d[6])||0,record:d});
+  }
+ }
+ return output;
 }
 function hasPlayerFields(v){return !!(read(v,"Name","CharacterName","PlayerName","Class","Level","Strength","Dexterity","Intelligence","Constitution","Luck","Attributes","Stats","Items","Equipment"))}
 function extractPlayers(data){
@@ -118,7 +136,7 @@ function normalize(data,fileName,source="import-json",guildData=null){
   classId:sftools?num(classValue):null,level,honor:first(num(read(root,"honor")),decodedSave.honor??null),rank:first(num(read(root,"rank","position")),decodedSave.rank??null),
   guild:String(first(guildName,"")),guildData:guildData?sanitizeSftools(guildData):null,
   armor:first(num(statValue(read(root,"armor"))),decodedSave.armor??null),attributes:rawAttrs,attributeBreakdown:decodedAttrs,
-  equipment:rawItems,potions:sftools?sanitizeSftools(read(root,"potions")||[]):object(first(read(root,"potions","flasks"),{})),
+  equipment:rawItems,inventoryItems:sftools?decodeSftoolsInventory(root):[],potions:sftools?sanitizeSftools(read(root,"potions")||[]):object(first(read(root,"potions","flasks"),{})),
   runes:object(first(read(root,"runes","runeBonuses"),{})),gems:object(first(read(root,"gems","jewels"),{})),
   pets:sftools?sanitizeSftools(read(root,"units")||[]):object(first(read(root,"pets","petCollection"),{})),
   fortress:object(first(read(root,"fortress","underworld"),{})),
@@ -244,6 +262,13 @@ function renderItems(){
  const active=characters.find(c=>c.id===selectedId)||characters[0]||null;
  charSelect.innerHTML=characters.length?characters.map(c=>'<option value="'+esc(c.id)+'" '+(active&&c.id===active.id?"selected":"")+'>'+esc(c.name)+' · '+esc(c.world)+'</option>').join(""):'<option value="">Najpierw dodaj postać</option>';
  const c=characters.find(x=>x.id===charSelect.value)||active;
+
+ const inventory=$("#sftools-inventory");
+ if(inventory){
+  const rows=c?.inventoryItems||[];
+  const bySource=[["Plecak i skrzynia",rows.filter(x=>x.source==="backpackItems")],["Sklep Shakes",rows.filter(x=>x.source==="shakesItems")],["Sklep Fidget",rows.filter(x=>x.source==="fidgetItems")]];
+  inventory.innerHTML=c?.sftoolsRaw?'<div class="inventory-summary"><span>Łącznie przedmiotów: <b>'+rows.length+'</b></span><span>Plecak / skrzynia: <b>'+bySource[0][1].length+'</b></span><span>Shakes / Fidget: <b>'+(bySource[1][1].length+bySource[2][1].length)+'</b></span></div>'+bySource.map(([title,list])=>'<div class="inventory-group"><h4>'+title+' · '+list.length+'</h4>'+(list.length?'<div class="inventory-record-grid">'+list.map(x=>'<article class="inventory-record"><div><b>'+esc(x.name)+'</b><small>'+esc(x.position)+' · '+esc(x.rarity)+' · klasa '+x.itemClass+'</small></div><div class="inventory-record-stats"><span>Poziom: '+fmt(x.itemLevel)+'</span><span>Ulepszenia: '+fmt(x.upgradeLevel)+'</span><span>Obrażenia / pancerz: '+fmt(x.damageMin)+' / '+fmt(x.damageMax)+'</span>'+Object.entries(x.stats).map(([k,v])=>'<span>'+statLabel(k)+': '+fmt(v)+'</span>').join("")+'</div></article>').join("")+'</div>':'<p class="muted">Brak przedmiotów w tej sekcji eksportu.</p>')+'</div>').join(""):'<div class="notice"><b>Pełny magazyn SFTools</b><p>Zaimportuj Export JSON zawierający backpackItems, aby zobaczyć zawartość plecaka, skrzyni i oferty sklepu. Wartości pochodzą z rekordów przedmiotów.</p></div>';
+ }
  overview.innerHTML=c?'<div class="equipment-grid">'+EQUIPMENT_SLOTS.map(([slot,label])=>{const item=equippedItem(c,slot);return '<article class="equipment-slot"><div class="eyebrow">'+label.toUpperCase()+'</div>'+(item?'<b>'+esc(item.name)+'</b><small>'+esc(item.rarity||"Przedmiot")+(item.imported?' · z importu SFTools':'')+'</small><div class="slot-stats">'+statKeys().filter(k=>num(item.stats?.[k])!==null&&num(item.stats?.[k])!==0).map(k=>'<span>'+statLabel(k)+': <strong>'+fmt(item.stats[k])+'</strong></span>').join("")+'</div>'+(!item.imported?'<button class="text-button" data-unequip="'+slot+'">Zdejmij przedmiot</button>':''):'<div class="empty-slot">Puste miejsce</div>')+'</article>'}).join("")+'</div>':'<div class="notice"><b>Brak postaci</b><p>Dodaj lub zaimportuj postać, aby prowadzić jej ekwipunek.</p></div>';
  const filtered=items.filter(x=>(x.name+" "+slotLabel(x.slot)+" "+(x.rarity||"")).toLocaleLowerCase("pl").includes(itemSearch.toLocaleLowerCase("pl")));
  $("#item-count").textContent=items.length+" przedmiotów";
