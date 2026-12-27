@@ -1,4 +1,4 @@
-# S&F Intelligence — Character System 0.4.0
+# S&F Intelligence — Character System 0.5.0
 
 Responsywna aplikacja PWA do analizy postaci w Shakes & Fidget.
 
@@ -26,4 +26,4 @@ Oficjalne rozszerzenie SFTools deklaruje synchronizację danych podczas gry, ale
 3. Ustaw branch `main` i folder `/(root)`.
 4. Zapisz ustawienia i poczekaj na publikację.
 
-Szczegóły: [INTEGRATION.md](INTEGRATION.md).
+Szczegóły: [INTEGRATION.md](INTEGRATION.md).\n\n## Oficjalna integracja Playa Games\nW repozytorium znajduje się gotowa prośba o udostępnienie oficjalnego API/OAuth z zakresem read-only: [PLAYA_API_REQUEST.md](PLAYA_API_REQUEST.md). Do czasu uzyskania zgody nie prosimy o dane logowania i nie wykonujemy automatycznego logowania.
