@@ -15,7 +15,7 @@ API:
 - Nie usuwa ani nie nadpisuje klucza v1.
 - Nie zmienia schematu zapisanych rekordów v2.
 - Nie migruje automatycznie do magazynu SFTools i nie kasuje danych źródłowych.
-- Zachowuje surowy eksport SFTools w rekordzie postaci; oczyszczanie danych nadal odbywa się w istniejącym importerze/mostach.
+- Zachowuje wymagane pola strukturalne surowego eksportu SFTools (`identifier`, `group`) w `sftoolsRaw`, aby umożliwić późniejszą konwersję do `RawPlayer`. Usuwa pola sklepowe i dane uwierzytelniające (`webshopid`, tokeny, cookies, sesje, hasła, authorization).
 - Weryfikuje zapis przez odczyt zwrotny przed dalszym renderowaniem interfejsu.
 
 ## Następny krok
