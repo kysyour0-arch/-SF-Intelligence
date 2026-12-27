@@ -88,7 +88,7 @@ jobs:
       - name: Assemble complete S&F Intelligence preview
         run: |
           mkdir -p site/sftools
-          cp index.html app.js style.css sw.js manifest.webmanifest site/
+          cp index.html legacy.html app.js style.css sw.js manifest.webmanifest site/
           cp -a icons assets data integration site/
           cp -a vendor/sf-tools/dist/. site/sftools/
           test -f site/data/sftools-items-pl.json
