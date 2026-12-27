@@ -1,4 +1,4 @@
-# S&F Intelligence — Character System 0.11.1
+# S&F Intelligence — Character System 0.12.0
 
 Responsywna aplikacja PWA do analizy postaci w Shakes & Fidget.
 
@@ -87,3 +87,12 @@ Szczegóły: [INTEGRATION.md](INTEGRATION.md).\n\n## Oficjalna integracja Playa 
 - Dodano cztery ikony fantasy (smocza głowa, skrzyżowane miecze, zamek, tarcza) z kolekcji Game-icons.net.
 - Ikony są udostępniane na licencji CC BY 3.0; autorzy i źródło są wymienieni w `ASSET-CREDITS.md`.
 - Nie są to grafiki z Shakes & Fidget. Oryginalne zasoby Playa Games pozostają zarezerwowane do czasu uzyskania zgody lub udostępnienia ich na licencji zezwalającej na takie użycie.
+
+
+## Wersja 0.12.0 — analityka gildii
+- Dodano panel składu gildii oparty na sekcji `groups` z eksportu SFTools.
+- Pokazywany jest ranking gildii, liczba członków, lista nazw i liczba profili członków dostępnych lokalnie.
+- Dla zaimportowanych profili prezentowane są poziom, honor, ranking, klasa i świat.
+- Dodano wyszukiwanie członków i tabelę porównawczą profili.
+- Nieznane dane członków pozostają oznaczone jako brak profilu; aplikacja nie uzupełnia statystyk na podstawie domysłów.
+- Wszystkie dane pozostają lokalne w przeglądarce.
