@@ -109,3 +109,10 @@ Dekoder `saveVersion: 2` odczytuje pola według potwierdzonego układu zapisu SF
 
 ### 0.16.0
 Planer lochów porównuje parametry i nie prognozuje walk. Optymalizator stosuje wagi wybrane przez użytkownika. Ekonomia oblicza wpisane ręcznie wartości. Eksplorator pokazuje tylko dane obecne w eksporcie. Asystent analizuje lokalną kompletność i nie łączy się z zewnętrznym AI.
+
+
+## Wersja 0.17.0 — weryfikacja schematu
+Kod SFTools potwierdza układ `save`: po polach identyfikatora, blokady, poziomu, XP, honoru i rankingu znajdują się dane wyglądu/rasy, klasa, mount, pancerz, obrażenia, a następnie pięć bazowych atrybutów, pięć bonusów i pięć zakupionych wartości. `ComplexDataType` używa little-endian dla pól short/byte osadzonych w wartościach 32-bitowych. Rekord `equippedItems` ma 19 wartości; sloty to Head, Body, Hand, Feet, Neck, Belt, Ring, Misc, Wpn1 i Wpn2. Dekoder S&F Intelligence odwzorowuje je na polskie sloty UI. Źródła: https://github.com/HafisCZ/sf-tools/blob/gh-pages/src/core/models/player.ts, https://github.com/HafisCZ/sf-tools/blob/gh-pages/src/core/models/item.ts, https://github.com/HafisCZ/sf-tools/blob/gh-pages/src/data/complex-data-type.ts.
+
+## Baza wiedzy SFPoradnik
+Wersja 0.17.0 dodaje lokalne, opisowe tabele referencyjne dla zwierząt, lochów, fortecy, kuźni, toalety i ekonomii. Źródła publiczne: https://en.sfporadnik.pl/pets.php, https://en.sfporadnik.pl/dungeons.php, https://en.sfporadnik.pl/fortress.php, https://en.sfporadnik.pl/blacksmith.php, https://en.sfporadnik.pl/tavern.php, https://en.sfporadnik.pl/armory.php, https://en.sfporadnik.pl/magicshop.php. Tabele są materiałem referencyjnym, nie automatycznym feedem i mogą wymagać aktualizacji po zmianach gry.
