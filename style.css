@@ -58,3 +58,16 @@ footer{border-color:#4b3925;color:#947e5d}
 .module-card{border-color:#755630;background-image:linear-gradient(145deg,#3a2a19,#1c150f)}
 .module-card:after{content:"";position:absolute;inset:auto 12px 10px auto;width:58px;height:58px;border:1px solid #d5ad6822;border-radius:50%;pointer-events:none}
 .module-card:hover .module-icon{transform:translateY(-2px);box-shadow:0 0 18px #d5ad6840}
+
+/* 0.12.0 — Guild Intelligence */
+.guild-summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.guild-name-value{font-size:clamp(16px,2vw,22px)!important;overflow-wrap:anywhere}
+.guild-toolbar{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:15px}
+.guild-toolbar h4{margin:0 0 5px}.guild-toolbar p{margin:0}.guild-toolbar input{max-width:230px}
+.guild-member-list{display:grid;gap:8px}
+.guild-member{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid #493925;border-radius:9px;background:#17130f}
+.guild-member>div:first-child{display:grid;gap:4px}.guild-member b{color:#f0dfc0}.guild-member small{color:#a9987d;font-size:11px}
+.guild-member-stats{text-align:right;display:grid;gap:4px}.guild-member-stats strong{color:#e9c77f;font-size:12px}.guild-member-stats span{font-size:11px}
+.table-wrap{overflow-x:auto}.guild-table{width:100%;border-collapse:collapse;font-size:13px}.guild-table th,.guild-table td{text-align:left;padding:10px;border-bottom:1px solid #493925;white-space:nowrap}.guild-table th{color:#d9b979;font-size:10px;letter-spacing:1px}.guild-table td{color:#e8dcc5}
+.guild-description{white-space:pre-wrap;color:#c7b696;line-height:1.6}
+@media(max-width:700px){.guild-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.guild-toolbar{display:grid}.guild-toolbar input{max-width:none;width:100%}.guild-member{align-items:flex-start}.guild-member-stats{max-width:48%}}
