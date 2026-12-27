@@ -430,12 +430,12 @@ async function analyzeSelectedWithNativePlayerModel(usePastedExport=false){
  let raw=null,expectedName=null;
  if(usePastedExport){
   const parsed=parseImportJson($("#native-player-json")?.value);
-  if(!parsed)throw new Error("Wklej poprawny eksport JSON.");
+  if(!parsed){if(status)status.textContent="Wklej poprawny eksport JSON.";return;}
   const players=extractPlayers(parsed);
-  if(!players.length)throw new Error("Nie znaleziono postaci. Oczekuję eksportu zawierającego players[].");
+  if(!players.length){if(status)status.textContent="Nie znaleziono postaci. Oczekuję eksportu zawierającego players[].";return;}
   const ownPlayers=players.filter(p=>read(p,"own")===1||read(p,"own")===true);
   const candidates=ownPlayers.length?ownPlayers:players;
-  if(candidates.length!==1)throw new Error("Eksport zawiera "+candidates.length+" możliwych postaci. Do tego testu użyj eksportu jednej postaci własnej.");
+  if(candidates.length!==1){if(status)status.textContent="Eksport zawiera "+candidates.length+" możliwych postaci. Do tego testu użyj eksportu jednej postaci własnej.";return;}
   raw=candidates[0];expectedName=String(read(raw,"name")||"");
  }else{
   const character=characters.find(c=>c.id===select?.value);
