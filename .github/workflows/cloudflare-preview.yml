@@ -63,7 +63,7 @@ jobs:
         run: |
           mkdir -p site/sftools
           cp index.html app.js style.css sw.js manifest.webmanifest site/
-          cp -a icons assets site/
+          cp -a icons assets integration site/
           cp -a vendor/sf-tools/dist/. site/sftools/
           test -f site/index.html
           test -f site/sftools/index.html
