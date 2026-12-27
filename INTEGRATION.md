@@ -101,3 +101,7 @@ Profil prezentuje podstawowe pola w osobnej tabeli oraz wszystkie zachowane wła
 
 ### 0.14.0 — dekodowanie honoru i założonego ekwipunku
 Importer SFTools odczytuje honor, poziom i ranking z zapisu postaci w formacie `saveVersion: 2` oraz mapuje rekordy `equippedItems` na sloty wyposażenia. Nazwy przedmiotów pozostają opisowe, ponieważ pełne nazewnictwo wymaga osobnej bazy lokalizacyjnej gry. Dane nadal są przetwarzane lokalnie.
+
+
+### 0.15.0 — atrybuty
+Dekoder `saveVersion: 2` odczytuje pola według potwierdzonego układu zapisu SFTools. Tabela rozdziela bazę, bonus, kupione i sumę z zapisu; nie szacuje nieodczytanych składników.
