@@ -14,10 +14,6 @@
     }
   }
 
-  function clone(value) {
-    return JSON.parse(JSON.stringify(value));
-  }
-
   function loadCharacters(createId) {
     const current = parseArray(CURRENT_KEY);
     if (current) return current;
