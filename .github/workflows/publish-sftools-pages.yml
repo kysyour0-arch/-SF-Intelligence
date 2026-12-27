@@ -1,0 +1,77 @@
+name: Build and publish SFTools for GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "sftools/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-sftools-pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository with SFTools submodule
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.6
+
+      - name: Install SFTools dependencies
+        working-directory: vendor/sf-tools
+        run: bun install --frozen-lockfile
+
+      - name: Type-check SFTools
+        working-directory: vendor/sf-tools
+        run: bun run typecheck
+
+      - name: Run SFTools tests
+        working-directory: vendor/sf-tools
+        run: bun run test
+
+      - name: Build SFTools static site
+        working-directory: vendor/sf-tools
+        run: bunx vite build --base=/-SF-Intelligence/sftools/
+
+      - name: Verify dungeon simulator output
+        run: |
+          test -f vendor/sf-tools/dist/index.html
+          test -f vendor/sf-tools/dist/dungeons.html
+          test -f vendor/sf-tools/dist/simulator.html
+
+      - name: Copy generated engine into the Pages source tree
+        run: |
+          mkdir -p sftools
+          cp -a vendor/sf-tools/dist/. sftools/
+          test -f sftools/index.html
+          test -f sftools/dungeons.html
+          test -f sftools/simulator.html
+
+      - name: Commit generated SFTools site files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A sftools/
+          if git diff --cached --quiet; then
+            echo "SFTools Pages files are already up to date."
+          else
+            git commit -m "Publish generated SFTools engine for GitHub Pages"
+            git push origin HEAD:main
+          fi
