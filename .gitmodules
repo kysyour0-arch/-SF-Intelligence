@@ -1,0 +1,3 @@
+[submodule "vendor/sf-tools"]
+	path = vendor/sf-tools
+	url = https://github.com/HafisCZ/sf-tools.git

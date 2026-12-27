@@ -36,6 +36,11 @@ jobs:
         with:
           targets: wasm32-unknown-unknown
 
+      - name: Validate S&F Intelligence shell scripts
+        run: |
+          node --check app.js
+          node --check sw.js
+
       - name: Verify pinned SFTools source
         run: |
           test -f vendor/sf-tools/package.json
@@ -56,7 +61,7 @@ jobs:
 
       - name: Build full engine and pages
         working-directory: vendor/sf-tools
-        run: bun run build
+        run: bunx vite build --base=/${{ github.event.repository.name }}/sftools/
 
       - name: Verify generated entry points
         working-directory: vendor/sf-tools
@@ -71,5 +76,27 @@ jobs:
         with:
           name: sftools-engine-verification
           path: vendor/sf-tools/dist/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Assemble combined S&F Intelligence site
+        run: |
+          mkdir -p site/sftools
+          cp index.html app.js style.css sw.js manifest.webmanifest site/
+          cp -a icons assets site/
+          cp -a vendor/sf-tools/dist/. site/sftools/
+          test -f site/index.html
+          test -f site/sftools/index.html
+          test -f site/sftools/simulator.html
+          test -f site/sftools/dungeons.html
+          test -f site/sftools/inventory.html
+          grep -q 'sftools-engine-frame' site/index.html
+          grep -q '/${{ github.event.repository.name }}/sftools/' site/sftools/index.html
+
+      - name: Upload combined integration preview (not deployed)
+        uses: actions/upload-artifact@v4
+        with:
+          name: sf-intelligence-integrated-preview
+          path: site/
           if-no-files-found: error
           retention-days: 7

@@ -8,7 +8,7 @@ function loadCharacters(){try{const v=JSON.parse(localStorage.getItem(STORE)||"n
 function save(){localStorage.setItem(STORE,JSON.stringify(characters));render();renderItems();renderGuild()}
 function loadItems(){try{const v=JSON.parse(localStorage.getItem(ITEMS_STORE)||"[]");return Array.isArray(v)?v:[]}catch{return[]}}
 function saveItems(){localStorage.setItem(ITEMS_STORE,JSON.stringify(items));renderItems()}
-function pickView(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===name));const labels={overview:"Przegląd",characters:"Postacie",items:"Przedmioty",dungeons:"Symulator lochów",optimizer:"Optymalizator",economy:"Ekonomia",guild:"Gildia",assistant:"Asystent",world:"Świat gry"};$("#page-title").textContent=labels[name]||"Przegląd";if(name==="items")renderItems();if(name==="guild")renderGuild();if(["dungeons","optimizer","economy","assistant","world"].includes(name))renderAdvanced(name)}
+function pickView(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===name));const labels={overview:"Przegląd",characters:"Postacie",items:"Przedmioty",dungeons:"Symulator lochów",optimizer:"Optymalizator",economy:"Ekonomia",guild:"Gildia",assistant:"Asystent",world:"Świat gry",engine:"Pełny silnik SFTools"};$("#page-title").textContent=labels[name]||"Przegląd";if(name==="items")renderItems();if(name==="guild")renderGuild();if(["dungeons","optimizer","economy","assistant","world"].includes(name))renderAdvanced(name);if(name==="engine"){const frame=$("#sftools-engine-frame");if(frame&&!frame.dataset.loaded){frame.src=frame.dataset.src;frame.dataset.loaded="1"}renderEngineBridge()}}
 function first(...values){return values.find(v=>v!==undefined&&v!==null&&v!=="")}
 function num(v){if(typeof v==="string")v=v.replace(/[ ,]/g,"");const n=Number(v);return Number.isFinite(n)?n:null}
 function object(v){return v&&typeof v==="object"&&!Array.isArray(v)?v:{}}
@@ -66,7 +66,41 @@ function decodeSftoolsEquipment(root){
    runeType,runeValue:runeType?(num(d[12])||0):0,imported:true,sourceRecord:d.slice()
   };
  }
+
  return result;
+}
+
+let sftoolsItemCatalog={};
+fetch("./data/sftools-items-pl.json").then(response=>{if(!response.ok)throw new Error("Katalog przedmiotów HTTP "+response.status);return response.json()}).then(data=>{sftoolsItemCatalog=data||{};characters.forEach(c=>{if(c.sftoolsRaw)c.inventoryItems=decodeSftoolsInventory(c.sftoolsRaw)});renderItems()}).catch(error=>console.warn("Nie udało się załadować polskiego katalogu SFTools:",error));
+function sftoolsItemDetails(type,pictureIndex,record){
+ const itemClass=Math.trunc(pictureIndex/1000)+1,itemIndex=pictureIndex%1000;
+ const shownClass=type>1&&itemIndex>=100?1:itemClass;
+ const key=type>=8
+  ?"item_type_"+String(type).padStart(2,"0")+"_pic_"+String(itemIndex).padStart(3,"0")
+  :"item_type_"+String(type).padStart(2,"0")+"_class_"+shownClass+"_pic_"+String(itemIndex).padStart(3,"0");
+ const name=sftoolsItemCatalog[key]||("Przedmiot #"+itemIndex);
+ const color=(itemIndex>=50||type===10)?0:((Number(record[5]||0)+Number(record[6]||0)+record.slice(7,10).reduce((a,v)=>a+Number(v||0),0)+record.slice(10,13).reduce((a,v)=>a+Number(v||0),0))%5);
+ const image=type>=10
+  ?"./sftools/res/items/"+type+"_"+itemIndex+"_1_1.png"
+  :"./sftools/res/items/"+type+"_"+itemIndex+"_"+(color+1)+"_"+itemClass+".png";
+ return {name,image,itemClass,itemIndex};
+}
+function decodeSftoolsInventory(root){
+ const groups=[["backpackItems","Plecak i skrzynia"],["shakesItems","Sklep Shakes"],["fidgetItems","Sklep Fidget"]];
+ const names=["strength","dexterity","intelligence","constitution","luck"];
+ const output=[];
+ for(const [field,source] of groups){
+  const data=read(root,field);
+  if(!Array.isArray(data))continue;
+  for(let offset=0,index=0;offset+18<data.length;offset+=19,index++){
+   const d=data.slice(offset,offset+19),type=num(d[0])||0;
+   if(type<=0)continue;
+   const pic=num(d[3])||0,attrTypes=d.slice(7,10).map(x=>num(x)||0),attrValues=d.slice(10,13).map(x=>num(x)||0),stats={},details=sftoolsItemDetails(type,pic,d);
+   names.forEach((name,n)=>{let value=0;for(let j=0;j<3;j++){const t=attrTypes[j];if(t===6||t===n+1||t===21+n||(n>=3&&t>=21&&t<=23))value+=attrValues[j]}if(value)stats[name]=value});
+   output.push({id:"sftools-"+field+"-"+index,source,position:field==="backpackItems"?(index<20?"Plecak":"Skrzynia"):"Oferta sklepu",name:details.name,image:details.image,itemType:type,pictureIndex:pic,itemClass:details.itemClass,itemIndex:details.itemIndex,itemLevel:num(d[17])||0,upgradeLevel:num(d[15])||0,gemPower:num(d[16])||0,socket:num(d[1])||0,enchantment:num(d[2])||0,rarity:type===10?"Specjalny":(type>=8?"Epicki":"Typ "+type),stats,damageMin:num(d[5])||0,damageMax:num(d[6])||0,record:d});
+  }
+ }
+ return output;
 }
 function hasPlayerFields(v){return !!(read(v,"Name","CharacterName","PlayerName","Class","Level","Strength","Dexterity","Intelligence","Constitution","Luck","Attributes","Stats","Items","Equipment"))}
 function extractPlayers(data){
@@ -118,7 +152,7 @@ function normalize(data,fileName,source="import-json",guildData=null){
   classId:sftools?num(classValue):null,level,honor:first(num(read(root,"honor")),decodedSave.honor??null),rank:first(num(read(root,"rank","position")),decodedSave.rank??null),
   guild:String(first(guildName,"")),guildData:guildData?sanitizeSftools(guildData):null,
   armor:first(num(statValue(read(root,"armor"))),decodedSave.armor??null),attributes:rawAttrs,attributeBreakdown:decodedAttrs,
-  equipment:rawItems,potions:sftools?sanitizeSftools(read(root,"potions")||[]):object(first(read(root,"potions","flasks"),{})),
+  equipment:rawItems,inventoryItems:sftools?decodeSftoolsInventory(root):[],potions:sftools?sanitizeSftools(read(root,"potions")||[]):object(first(read(root,"potions","flasks"),{})),
   runes:object(first(read(root,"runes","runeBonuses"),{})),gems:object(first(read(root,"gems","jewels"),{})),
   pets:sftools?sanitizeSftools(read(root,"units")||[]):object(first(read(root,"pets","petCollection"),{})),
   fortress:object(first(read(root,"fortress","underworld"),{})),
@@ -244,6 +278,13 @@ function renderItems(){
  const active=characters.find(c=>c.id===selectedId)||characters[0]||null;
  charSelect.innerHTML=characters.length?characters.map(c=>'<option value="'+esc(c.id)+'" '+(active&&c.id===active.id?"selected":"")+'>'+esc(c.name)+' · '+esc(c.world)+'</option>').join(""):'<option value="">Najpierw dodaj postać</option>';
  const c=characters.find(x=>x.id===charSelect.value)||active;
+
+ const inventory=$("#sftools-inventory");
+ if(inventory){
+  const rows=c?.inventoryItems||[];
+  const bySource=[["Plecak i skrzynia",rows.filter(x=>x.source==="backpackItems")],["Sklep Shakes",rows.filter(x=>x.source==="shakesItems")],["Sklep Fidget",rows.filter(x=>x.source==="fidgetItems")]];
+  inventory.innerHTML=c?.sftoolsRaw?'<div class="inventory-summary"><span>Łącznie przedmiotów: <b>'+rows.length+'</b></span><span>Plecak / skrzynia: <b>'+bySource[0][1].length+'</b></span><span>Shakes / Fidget: <b>'+(bySource[1][1].length+bySource[2][1].length)+'</b></span></div>'+bySource.map(([title,list])=>'<div class="inventory-group"><h4>'+title+' · '+list.length+'</h4>'+(list.length?'<div class="inventory-record-grid">'+list.map(x=>'<article class="inventory-record"><div class="inventory-record-identity"><img class="inventory-item-image" src="'+esc(x.image)+'" alt="" loading="lazy" onerror="this.hidden=true"><div><b>'+esc(x.name)+'</b><small>'+esc(x.position)+' · '+esc(x.rarity)+' · klasa '+x.itemClass+'</small></div></div><div class="inventory-record-stats"><span>Poziom: '+fmt(x.itemLevel)+'</span><span>Ulepszenia: '+fmt(x.upgradeLevel)+'</span><span>Obrażenia / pancerz: '+fmt(x.damageMin)+' / '+fmt(x.damageMax)+'</span>'+Object.entries(x.stats).map(([k,v])=>'<span>'+statLabel(k)+': '+fmt(v)+'</span>').join("")+'</div></article>').join("")+'</div>':'<p class="muted">Brak przedmiotów w tej sekcji eksportu.</p>')+'</div>').join(""):'<div class="notice"><b>Pełny magazyn SFTools</b><p>Zaimportuj Export JSON zawierający backpackItems, aby zobaczyć zawartość plecaka, skrzyni i oferty sklepu. Wartości pochodzą z rekordów przedmiotów.</p></div>';
+ }
  overview.innerHTML=c?'<div class="equipment-grid">'+EQUIPMENT_SLOTS.map(([slot,label])=>{const item=equippedItem(c,slot);return '<article class="equipment-slot"><div class="eyebrow">'+label.toUpperCase()+'</div>'+(item?'<b>'+esc(item.name)+'</b><small>'+esc(item.rarity||"Przedmiot")+(item.imported?' · z importu SFTools':'')+'</small><div class="slot-stats">'+statKeys().filter(k=>num(item.stats?.[k])!==null&&num(item.stats?.[k])!==0).map(k=>'<span>'+statLabel(k)+': <strong>'+fmt(item.stats[k])+'</strong></span>').join("")+'</div>'+(!item.imported?'<button class="text-button" data-unequip="'+slot+'">Zdejmij przedmiot</button>':''):'<div class="empty-slot">Puste miejsce</div>')+'</article>'}).join("")+'</div>':'<div class="notice"><b>Brak postaci</b><p>Dodaj lub zaimportuj postać, aby prowadzić jej ekwipunek.</p></div>';
  const filtered=items.filter(x=>(x.name+" "+slotLabel(x.slot)+" "+(x.rarity||"")).toLocaleLowerCase("pl").includes(itemSearch.toLocaleLowerCase("pl")));
  $("#item-count").textContent=items.length+" przedmiotów";
@@ -293,6 +334,85 @@ function calculateEconomy(){const cost=num($("#eco-cost")?.value)||0,value=num($
 function renderAssistant(){const root=$("#assistant-insights");if(!root)return;const c=activeCharacter(),a=[];if(!c)a.push(["Dodaj postać","Zaimportuj JSON z SFTools."]);else{if(c.level==null)a.push(["Brak poziomu","Wykonaj nowy eksport."]);if(c.honor==null)a.push(["Brak honoru","Odśwież eksport postaci."]);if(!Object.values(c.attributes||{}).some(v=>num(v)!==null))a.push(["Brak atrybutów","Sprawdź zapis saveVersion 2."]);const empty=EQUIPMENT_SLOTS.filter(([s])=>!equippedItem(c,s));if(empty.length)a.push(["Niepełny ekwipunek","Brak danych: "+empty.map(x=>x[1]).join(", ")]);if(!c.guildData)a.push(["Brak danych gildii","Zaimportuj grupy gildii."]);if(!c.pets||!Object.keys(c.pets).length)a.push(["Brak zwierząt","Sprawdź sekcję units."]);if(!a.length)a.push(["Profil wygląda kompletnie","Nie znaleziono oczywistych braków."])}root.innerHTML=a.map((x,i)=>'<article class="insight-card"><b>0'+(i+1)+' · '+esc(x[0])+'</b><p>'+esc(x[1])+'</p></article>').join("")}
 function renderAdvanced(n){if(n==="dungeons")renderDungeons();if(n==="optimizer")renderOptimizer();if(n==="economy")renderEconomy();if(n==="assistant")renderAssistant();if(n==="world")renderWorld()}
 
+
+function renderEngineBridge(){
+ const select=$("#engine-character"),button=$("#send-engine-simulator"),status=$("#engine-bridge-status");
+ if(!select||!button)return;
+ const eligible=characters.filter(c=>c.sftoolsRaw&&Array.isArray(c.sftoolsRaw.save)&&c.sftoolsRaw.prefix);
+ const current=eligible.find(c=>c.id===selectedId)||eligible[0];
+ select.innerHTML=eligible.length?eligible.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name)+' · '+esc(c.world)+'</option>').join(""):'<option value="">Brak profilu z surowym eksportem SFTools</option>';
+ if(current)select.value=current.id;
+ button.disabled=!eligible.length;
+ const teamA=$("#engine-guild-a"),teamB=$("#engine-guild-b");
+ const options=eligible.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name)+' · '+esc(c.guild||c.world)+'</option>').join("");
+ if(teamA&&teamB){teamA.innerHTML=options;teamB.innerHTML=options;
+  const guilds=[...new Set(eligible.map(c=>c.guild).filter(Boolean))];
+  if(guilds.length>=2){for(const c of eligible){if(c.guild===guilds[0])teamA.options[[...teamA.options].findIndex(o=>o.value===c.id)].selected=true;if(c.guild===guilds[1])teamB.options[[...teamB.options].findIndex(o=>o.value===c.id)].selected=true}}
+  else if(eligible.length>=2){teamA.options[0].selected=true;teamB.options[1].selected=true}
+ }
+ if(status)status.textContent=eligible.length?"Możesz przekazać bezpiecznie oczyszczony eksport do symulatorów.":"Zaimportuj plik Export JSON z SFTools, aby uruchomić most danych.";
+}
+function sendSelectedToSftoolsSimulator(){
+ const select=$("#engine-character"),status=$("#engine-bridge-status");
+ const character=characters.find(c=>c.id===select?.value);
+ const raw=character?.sftoolsRaw;
+ if(!raw||!Array.isArray(raw.save)||!raw.prefix){if(status)status.textContent="Wybrany profil nie zawiera kompletnego surowego eksportu SFTools.";return}
+ const payload=sanitizeSftools(raw);
+ const token=uid();
+ const targetUrl=new URL("./sftools/simulator.html",location.href);
+ targetUrl.searchParams.set("broadcast",token);
+ const target=window.open(targetUrl.href,"_blank");
+ if(!target){if(status)status.textContent="Przeglądarka zablokowała nowe okno. Zezwól na wyskakujące okna i spróbuj ponownie.";return}
+ let finished=false,timer;
+ const cleanup=()=>{window.removeEventListener("message",onMessage);if(timer)clearTimeout(timer)};
+ const onMessage=event=>{
+  if(event.origin!==location.origin||event.source!==target||event.data?.event!=="sftools-ready"||event.data.token!==token)return;
+  target.postMessage({event:"sftools-data",token,data:payload},location.origin);
+  finished=true;cleanup();
+  if(status)status.textContent="Dane postaci "+character.name+" przekazano do symulatora SFTools.";
+ };
+ window.addEventListener("message",onMessage);
+ timer=setTimeout(()=>{cleanup();if(!finished&&status)status.textContent="Symulator nie odpowiedział w ciągu 20 sekund. Spróbuj ponownie."},20000);
+ if(status)status.textContent="Oczekiwanie na uruchomienie symulatora…";
+}
+
+function sendSelectedToSftoolsGuilds(){
+ const teamA=$("#engine-guild-a"),teamB=$("#engine-guild-b"),status=$("#engine-guild-status");
+ const readTeam=select=>[...(select?.selectedOptions||[])].map(option=>characters.find(c=>c.id===option.value)).filter(c=>c?.sftoolsRaw&&Array.isArray(c.sftoolsRaw.save)&&c.sftoolsRaw.prefix).map(c=>sanitizeSftools(c.sftoolsRaw));
+ const a=readTeam(teamA),b=readTeam(teamB);
+ if(!a.length||!b.length){if(status)status.textContent="Wybierz co najmniej jedną postać w obu drużynach.";return}
+ const token=uid(),url=new URL("./sftools/guilds.html",location.href);url.searchParams.set("broadcast",token);
+ const target=window.open(url.href,"_blank");
+ if(!target){if(status)status.textContent="Przeglądarka zablokowała nowe okno. Zezwól na wyskakujące okna.";return}
+ let finished=false,timer;
+ const cleanup=()=>{window.removeEventListener("message",onMessage);if(timer)clearTimeout(timer)};
+ const onMessage=event=>{
+  if(event.origin!==location.origin||event.source!==target||event.data?.event!=="sftools-ready"||event.data.token!==token)return;
+  target.postMessage({event:"sftools-data",token,data:[a,b]},location.origin);finished=true;cleanup();
+  if(status)status.textContent="Przekazano "+a.length+" postaci do drużyny A i "+b.length+" do drużyny B.";
+ };
+ window.addEventListener("message",onMessage);
+ timer=setTimeout(()=>{cleanup();if(!finished&&status)status.textContent="Symulator gildii nie odpowiedział. Spróbuj ponownie."},20000);
+ if(status)status.textContent="Oczekiwanie na symulator gildii…";
+}
+async function sendSelectedToSftoolsDungeons(){
+ const select=$("#engine-character"),status=$("#engine-dungeon-status"),fallback=$("#dungeon-transfer-fallback");
+ const character=characters.find(c=>c.id===select?.value),raw=character?.sftoolsRaw;
+ if(!raw||!Array.isArray(raw.save)||!raw.prefix){if(status)status.textContent="Wybrany profil nie zawiera surowego eksportu SFTools.";return}
+ const payload=JSON.stringify(sanitizeSftools(raw));
+ const target=window.open("./sftools/dungeons.html","_blank");
+ if(!target){if(status)status.textContent="Przeglądarka zablokowała nowe okno. Zezwól na wyskakujące okna.";return}
+ try{
+  if(!navigator.clipboard?.writeText)throw new Error("Clipboard API unavailable");
+  await navigator.clipboard.writeText(payload);
+  if(fallback){fallback.hidden=true;fallback.value=""}
+  if(status)status.textContent="Skopiowano dane "+character.name+". W zakładce Lochy wklej je do pola importu (Ctrl+V lub Wklej).";
+ }catch{
+  if(fallback){fallback.hidden=false;fallback.value=payload;fallback.focus();fallback.select()}
+  if(status)status.textContent="Nie udało się skopiować automatycznie. Skopiuj zaznaczony tekst poniżej i wklej go w zakładce Lochy.";
+ }
+}
+
 document.addEventListener("change",e=>{if(e.target.id==="equipment-character"){const c=characters.find(x=>x.id===e.target.value);if(c)selectedId=c.id;renderItems()}if(e.target.id==="compare-item-a"||e.target.id==="compare-item-b"){} });
 document.addEventListener("input",e=>{if(e.target.id==="item-search"){itemSearch=e.target.value;renderItems();const f=$("#item-search");if(f){f.focus();f.setSelectionRange(f.value.length,f.value.length)}}if(e.target.id==="character-search"){characterSearch=e.target.value;render();const field=$("#character-search");if(field){field.focus();field.setSelectionRange(field.value.length,field.value.length)}}if(e.target.id==="sftools-payload")previewSftoolsPayload();if(e.target.id==="guild-search"){guildSearch=e.target.value;const pos=e.target.selectionStart;renderGuild();const f=$("#guild-search");if(f){f.focus();f.setSelectionRange(pos,pos)}}});
 document.addEventListener("click",e=>{const nav=e.target.closest("[data-view]");if(nav)pickView(nav.dataset.view);const go=e.target.closest("[data-goto]");if(go)pickView(go.dataset.goto);if(e.target.closest("#import-top,#hero-import,#empty-import,#characters-import"))openImport();const rem=e.target.closest("[data-remove]");if(rem){characters=characters.filter(c=>c.id!==rem.dataset.remove);if(selectedId===rem.dataset.remove)selectedId=characters[0]?.id||null;save()}const sel=e.target.closest("[data-select]");if(sel){selectedId=sel.dataset.select;render()}if(e.target.closest("#delete-selected")){characters=characters.filter(c=>c.id!==selectedId);selectedId=characters[0]?.id||null;save()}if(e.target.closest("#sync-top")){pickView("characters");openImport()}if(e.target.closest("#export-characters"))exportAll();if(e.target.closest("#add-item"))openItemEditor();if(e.target.closest("#close-item-editor"))closeItemEditor();if(e.target.closest("#save-new-item"))saveNewItem();const eq=e.target.closest("[data-equip]");if(eq)equipItem(eq.dataset.equip);const uneq=e.target.closest("[data-unequip]");if(uneq)unequipItem(uneq.dataset.unequip);const delItem=e.target.closest("[data-delete-item]");if(delItem&&confirm("Usunąć ten przedmiot z bazy?")){items=items.filter(x=>x.id!==delItem.dataset.deleteItem);characters.forEach(c=>{if(c.loadout)Object.keys(c.loadout).forEach(k=>{if(c.loadout[k]===delItem.dataset.deleteItem)delete c.loadout[k]})});saveItems();save()}if(e.target.closest("#compare-items"))compareItems();if(e.target.closest("#edit-selected"))openProfileEditor();if(e.target.closest("#close-profile-editor"))closeProfileEditor();if(e.target.closest("#save-profile-editor"))saveProfileEditor();if(e.target.closest("#import-sftools"))openSftoolsImport();if(e.target.closest("#close-sftools-import"))closeSftoolsImport();if(e.target.closest("#confirm-sftools-import")){if(importText($("#sftools-payload").value))closeSftoolsImport();}if(e.target.closest("#import-batch")){$("#json-file").multiple=true;$("#json-file").click()}});
@@ -301,4 +421,4 @@ $("#compare").addEventListener("click",()=>{const a=Number($("#item-a-stat").val
 addEnhancements();render();renderItems();if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 
 document.addEventListener("change",e=>{if(e.target.id==="world-character")renderWorld();if(e.target.id==="dungeon-character")renderDungeons();if(e.target.id==="optimizer-character")renderOptimizer()});
-document.addEventListener("click",e=>{const w=e.target.closest("[data-world]");if(w){activeWorldTab=w.dataset.world;renderWorld()}if(e.target.closest("#compare-encounter"))runEncounter();if(e.target.closest("#run-optimizer"))runOptimizer();if(e.target.closest("#calculate-economy"))calculateEconomy();if(e.target.closest("#refresh-insights"))renderAssistant();if(e.target.closest("#save-ledger")){const name=$("#ledger-name")?.value.trim(),value=num($("#ledger-value")?.value);if(!name||value===null){alert("Podaj nazwę i wartość.");return}const a=loadLedger();a.unshift({name,value,at:new Date().toISOString()});localStorage.setItem(LEDGER_STORE,JSON.stringify(a.slice(0,100)));renderEconomy()}const d=e.target.closest("[data-ledger-delete]");if(d){const a=loadLedger();a.splice(Number(d.dataset.ledgerDelete),1);localStorage.setItem(LEDGER_STORE,JSON.stringify(a));renderEconomy()}});
+document.addEventListener("click",e=>{if(e.target.closest("#send-engine-simulator"))sendSelectedToSftoolsSimulator();if(e.target.closest("#send-engine-guilds"))sendSelectedToSftoolsGuilds();if(e.target.closest("#send-engine-dungeons"))sendSelectedToSftoolsDungeons();const w=e.target.closest("[data-world]");if(w){activeWorldTab=w.dataset.world;renderWorld()}if(e.target.closest("#compare-encounter"))runEncounter();if(e.target.closest("#run-optimizer"))runOptimizer();if(e.target.closest("#calculate-economy"))calculateEconomy();if(e.target.closest("#refresh-insights"))renderAssistant();if(e.target.closest("#save-ledger")){const name=$("#ledger-name")?.value.trim(),value=num($("#ledger-value")?.value);if(!name||value===null){alert("Podaj nazwę i wartość.");return}const a=loadLedger();a.unshift({name,value,at:new Date().toISOString()});localStorage.setItem(LEDGER_STORE,JSON.stringify(a.slice(0,100)));renderEconomy()}const d=e.target.closest("[data-ledger-delete]");if(d){const a=loadLedger();a.splice(Number(d.dataset.ledgerDelete),1);localStorage.setItem(LEDGER_STORE,JSON.stringify(a));renderEconomy()}});
