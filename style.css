@@ -50,3 +50,11 @@ footer{border-color:#4b3925;color:#947e5d}
 @media(max-width:900px){.module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.hero{min-height:270px;padding:25px 22px}.hero-art{width:68%;opacity:.48;right:-12%;}.hero:after{background:linear-gradient(90deg,#1c160f 0%,#1d1710ee 52%,#1d171077 100%)}.hero-copy{max-width:100%}.hero-ribbon{font-size:8px}.module-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.module-card{min-height:142px;padding:13px}.module-title{font-size:13px}.module-card small{font-size:10px}}
 @media(max-width:420px){.module-grid{grid-template-columns:1fr 1fr}.hero{padding:22px 18px}.hero h2{font-size:27px}}
+
+
+/* 0.11.1 — licensed fantasy icon set */
+.module-icon img{width:29px;height:29px;object-fit:contain;display:block;filter:drop-shadow(0 2px 3px #0008)}
+.module-icon{width:46px;height:46px;border-radius:10px;background:linear-gradient(145deg,#604522,#24180e);border-color:#b38a4e;box-shadow:inset 0 1px #fff3,0 4px 12px #0007;transition:transform .18s,box-shadow .18s}
+.module-card{border-color:#755630;background-image:linear-gradient(145deg,#3a2a19,#1c150f)}
+.module-card:after{content:"";position:absolute;inset:auto 12px 10px auto;width:58px;height:58px;border:1px solid #d5ad6822;border-radius:50%;pointer-events:none}
+.module-card:hover .module-icon{transform:translateY(-2px);box-shadow:0 0 18px #d5ad6840}
