@@ -425,10 +425,23 @@ document.addEventListener("click",e=>{if(e.target.closest("#send-engine-simulato
 
 
 // Native SFTools PlayerModel bridge — runs inside the already loaded same-origin engine iframe.
-async function analyzeSelectedWithNativePlayerModel(){
- const select=$("#engine-character"),status=$("#engine-model-result"),button=$("#analyze-engine-player"),frame=$("#sftools-engine-frame");
- const character=characters.find(c=>c.id===select?.value);
- if(!character?.sftoolsRaw){if(status)status.textContent="Wybrany profil nie zawiera surowego eksportu SFTools.";return}
+async function analyzeSelectedWithNativePlayerModel(usePastedExport=false){
+ const select=$("#engine-character"),status=$("#engine-model-result"),button=usePastedExport?$("#test-pasted-player"):$("#analyze-engine-player"),frame=$("#sftools-engine-frame");
+ let raw=null,expectedName=null;
+ if(usePastedExport){
+  const parsed=parseImportJson($("#native-player-json")?.value);
+  if(!parsed)throw new Error("Wklej poprawny eksport JSON.");
+  const players=extractPlayers(parsed);
+  if(!players.length)throw new Error("Nie znaleziono postaci. Oczekuję eksportu zawierającego players[].");
+  const ownPlayers=players.filter(p=>read(p,"own")===1||read(p,"own")===true);
+  const candidates=ownPlayers.length?ownPlayers:players;
+  if(candidates.length!==1)throw new Error("Eksport zawiera "+candidates.length+" możliwych postaci. Do tego testu użyj eksportu jednej postaci własnej.");
+  raw=candidates[0];expectedName=String(read(raw,"name")||"");
+ }else{
+  const character=characters.find(c=>c.id===select?.value);
+  if(!character?.sftoolsRaw){if(status)status.textContent="Wybrany profil nie zawiera surowego eksportu SFTools.";return}
+  raw=character.sftoolsRaw;expectedName=character.name;
+ }
  if(!frame){if(status)status.textContent="Nie znaleziono ramki silnika SFTools.";return}
  if(button)button.disabled=true;
  if(status)status.textContent="Uruchamiam natywny model SFTools…";
@@ -437,39 +450,22 @@ async function analyzeSelectedWithNativePlayerModel(){
   if(!isEnginePage()){
    const loaded=new Promise((resolve,reject)=>{
     const timer=setTimeout(()=>reject(new Error("Silnik SFTools nie załadował się w ciągu 20 sekund.")),20000);
-    frame.addEventListener("load",()=>{
-     clearTimeout(timer);
-     if(isEnginePage())resolve();
-     else reject(new Error("Silnik SFTools otworzył nieoczekiwaną stronę."));
-    },{once:true});
+    frame.addEventListener("load",()=>{clearTimeout(timer);if(isEnginePage())resolve();else reject(new Error("Silnik SFTools otworzył nieoczekiwaną stronę."));},{once:true});
     frame.src=frame.dataset.src||"./sftools/index.html";
    });
    await loaded;
   }
   const bridge=frame.contentWindow?.SFIntelligenceBridge;
-  if(!bridge||bridge.version!==1||typeof bridge.createPlayerModel!=="function"||typeof bridge.summarizePlayer!=="function"){
-   throw new Error("Most SFIntelligenceBridge nie jest dostępny. Odśwież aplikację po zakończeniu publikacji silnika.");
-  }
-  const safeRaw=sanitizeSftools(character.sftoolsRaw);
+  if(!bridge||bridge.version!==1||typeof bridge.createPlayerModel!=="function"||typeof bridge.summarizePlayer!=="function")throw new Error("Most SFIntelligenceBridge nie jest dostępny. Odśwież aplikację i spróbuj ponownie.");
+  const safeRaw=sanitizeSftools(raw);
   const model=bridge.createPlayerModel(safeRaw);
   const summary=bridge.summarizePlayer(model);
-  if(!summary||summary.name!==character.name)throw new Error("Model zwrócił niezgodną tożsamość postaci.");
-  const lines=[
-   "TEST NATYWNEGO PLAYERMODEL: OK",
-   "Postać: "+summary.name+" · "+summary.prefix,
-   "Poziom: "+summary.level+" | Honor: "+summary.honor+" | Pozycja: "+summary.rank,
-   "Klasa ID: "+summary.classId+" | Pancerz: "+summary.armor,
-   "Siła: "+summary.attributes.strength,
-   "Zręczność: "+summary.attributes.dexterity,
-   "Inteligencja: "+summary.attributes.intelligence,
-   "Wytrzymałość: "+summary.attributes.constitution,
-   "Szczęście: "+summary.attributes.luck,
-   "Sloty przedmiotów: "+summary.equipmentSlots+" | Plecak: "+summary.backpackItems,
-   "Lochy — światło: "+summary.dungeonProgress.light+", cień: "+summary.dungeonProgress.shadow+", klasa: "+summary.dungeonProgress.class+", wieża: "+summary.dungeonProgress.tower
-  ];
+  if(!summary||summary.name!==expectedName)throw new Error("Model zwrócił niezgodną tożsamość postaci.");
+  const host=normalize(raw,"test-player.json","native-model-test");
+  const checks=[["Poziom",summary.level,host.level],["Honor",summary.honor,host.honor],["Ranking",summary.rank,host.rank],["Pancerz",summary.armor,host.armor],["Siła",summary.attributes.strength,host.attributes.strength],["Zręczność",summary.attributes.dexterity,host.attributes.dexterity],["Inteligencja",summary.attributes.intelligence,host.attributes.intelligence],["Wytrzymałość",summary.attributes.constitution,host.attributes.constitution],["Szczęście",summary.attributes.luck,host.attributes.luck]];
+  const lines=["TEST NATYWNEGO PLAYERMODEL: OK","Postać: "+summary.name+" · "+summary.prefix,"Klasa ID: "+summary.classId+" | Pancerz: "+summary.armor,"","PORÓWNANIE Z DOTYCHCZASOWYM IMPORTEREM:",...checks.map(([label,nativeValue,hostValue])=>label+": SFTools="+nativeValue+" | importer="+(hostValue??"brak")+" | "+(nativeValue===hostValue?"ZGODNE":"RÓŻNICA")),"","Sloty przedmiotów: "+summary.equipmentSlots+" | Plecak: "+summary.backpackItems,"Lochy — światło: "+summary.dungeonProgress.light+", cień: "+summary.dungeonProgress.shadow+", klasa: "+summary.dungeonProgress.class+", wieża: "+summary.dungeonProgress.tower,"","Eksport przetestowano w pamięci. Nie zapisano go w profilu ani repozytorium. Pola poufne zostały pominięte przed przekazaniem do mostu."];
   if(status)status.textContent=lines.join("\n");
- }catch(error){
-  if(status)status.textContent="TEST NIEUDANY: "+(error instanceof Error?error.message:String(error));
- }finally{if(button)button.disabled=false}
+ }catch(error){if(status)status.textContent="TEST NIEUDANY: "+(error instanceof Error?error.message:String(error));}
+ finally{if(button)button.disabled=false}
 }
-document.addEventListener("click",event=>{if(event.target.closest("#analyze-engine-player"))analyzeSelectedWithNativePlayerModel()});
+document.addEventListener("click",event=>{if(event.target.closest("#analyze-engine-player"))analyzeSelectedWithNativePlayerModel(false);if(event.target.closest("#test-pasted-player"))analyzeSelectedWithNativePlayerModel(true)});
