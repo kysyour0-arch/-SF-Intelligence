@@ -1,0 +1,81 @@
+name: Deploy S&F Intelligence preview to Cloudflare Pages
+
+on:
+  push:
+    branches:
+      - refactor/sftools-as-core
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-pages-preview
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository with SFTools submodule
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.6
+
+      - name: Install Rust and WebAssembly target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Validate S&F Intelligence host
+        run: |
+          node --check app.js
+          node --check sw.js
+
+      - name: Install SFTools dependencies
+        working-directory: vendor/sf-tools
+        run: bun install --frozen-lockfile
+
+      - name: Type-check SFTools
+        working-directory: vendor/sf-tools
+        run: bun run typecheck
+
+      - name: Run SFTools tests
+        working-directory: vendor/sf-tools
+        run: bun run test
+
+      - name: Build SFTools for Cloudflare Pages root
+        working-directory: vendor/sf-tools
+        run: bunx vite build --base=/sftools/
+
+      - name: Assemble complete S&F Intelligence preview
+        run: |
+          mkdir -p site/sftools
+          cp index.html app.js style.css sw.js manifest.webmanifest site/
+          cp -a icons assets site/
+          cp -a vendor/sf-tools/dist/. site/sftools/
+          test -f site/index.html
+          test -f site/sftools/index.html
+          test -f site/sftools/simulator.html
+          test -f site/sftools/dungeons.html
+          test -f site/sftools/inventory.html
+          grep -q 'sftools-engine-frame' site/index.html
+          grep -q '/sftools/' site/sftools/index.html
+
+      - name: Deploy preview only (never production)
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy site --project-name=sf-intelligence --branch=refactor/sftools-as-core
