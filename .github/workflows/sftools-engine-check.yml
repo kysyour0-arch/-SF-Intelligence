@@ -3,6 +3,8 @@ name: SFTools engine integration check
 on:
   push:
     branches: [integration/sftools-full]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
