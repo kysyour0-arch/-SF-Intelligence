@@ -89,3 +89,7 @@ To jest adapter dla struktur JSON o znanym kształcie, a nie potwierdzona integr
 Potwierdzono strukturę eksportu z korzeniem `players` i `groups`. Adapter zapisuje lokalnie pola postaci i zachowuje dostępne tablice danych (m.in. `equippedItems`, `backpackItems`, `dungeons`, `achievements`, `resources`, `potions`, `scrapbook`, `dailyTasks`, `deedProgress`). Dane grupy są łączone z profilem na podstawie referencji wyłącznie w pamięci importu. Pola `webshopid`, `identifier` oraz typowe nazwy sekretów/sesji są odfiltrowywane rekurencyjnie przed zapisem.
 
 Nie dekodujemy jeszcze pozycji tablic `save`, `equippedItems`, `backpackItems`, `fidgetItems` i `shakesItems` na konkretne statystyki przedmiotów. Są przechowywane jako dane źródłowe, bez zgadywania semantyki. Poziom i honor nie są wyliczane z nieudokumentowanej tablicy `save`.
+
+
+## Moduł Analityka gildii — 0.12.0
+Panel wykorzystuje dane grupy `groups` z eksportu SFTools: nazwę, ranking, listę nazw członków i opis. Dane członków są łączone z lokalnymi profilami po nazwie postaci. Wartości statystyk są prezentowane tylko wtedy, gdy profil został osobno zaimportowany. Tablice `knights` i inne spakowane pola nie są interpretowane bez potwierdzonej specyfikacji.
