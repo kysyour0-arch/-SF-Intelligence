@@ -41,7 +41,7 @@ jobs:
       - name: Validate S&F Intelligence host
         run: |
           node --check app.js
-          node --check sw.js
+          node --check sw.js\n          test -f functions/api/assistant.ts
 
       - name: Install SFTools dependencies
         working-directory: vendor/sf-tools
@@ -89,7 +89,7 @@ jobs:
         run: |
           mkdir -p site/sftools
           cp index.html legacy.html app.js style.css sw.js manifest.webmanifest site/
-          cp -a icons assets data integration site/
+          cp -a icons assets data integration site/\n          cp -a functions site/functions
           cp -a vendor/sf-tools/dist/. site/sftools/
           # Show startup errors on the SFTools page instead of leaving a blank screen.
           python3 - <<'PY'
