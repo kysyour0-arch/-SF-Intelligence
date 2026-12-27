@@ -1,0 +1,1220 @@
+{
+    "general": {
+        "no": "Onay",
+        "yes": "Esyay",
+        "class1": "Arriorway",
+        "class2": "Agemay",
+        "class3": "Outscay",
+        "class4": "Assassinway",
+        "class5": "Attlebay Agemay",
+        "class6": "Erserkerbay",
+        "class7": "Emonday Unterhay",
+        "class8": "Uiddray",
+        "class9": "Ardbay",
+        "mask1": "Earbay",
+        "mask2": "Atcay",
+        "instrument0": "Arphay",
+        "instrument1": "Utelay",
+        "instrument2": "Uteflay",
+        "attribute1": "Engthstray",
+        "attribute2": "Exterityday",
+        "attribute3": "Intelligenceway",
+        "attribute4": "Onstitutioncay",
+        "attribute5": "Ucklay",
+        "life_potion": "Eternalway Ifelay",
+        "potion1": "Engthstray",
+        "potion2": "Exterityday",
+        "potion3": "Intelligenceway",
+        "potion4": "Onstitutioncay",
+        "potion5": "Ucklay",
+        "potion6": "Ifelay",
+        "rank1": "Eaderlay",
+        "rank2": "Officerway",
+        "rank3": "Embermay",
+        "rank4": "Invitedway"
+    },
+    "index": {
+        "toggle": "Oggletay editscray",
+        "roles": {
+            "admin": "Omeonesay ithway away otlay ofway eefray imetay",
+            "helper": "Elpershay - Esearchray, Estingtay, Eedbackfay, etcway.",
+            "tester": "Esterstay",
+            "wiki": "Iefchay Ikiway Anagermay",
+            "translator": "Anslatorstray",
+            "mention": "Otherway entionsmay"
+        },
+        "stats": {
+            "title": "Atisticsstay",
+            "desc": "Acktray ogresspray ofway ourselfyay andway ouryay uildgay"
+        },
+        "temp": {
+            "title": "Atisticsstay",
+            "desc": "Eatecray emporarytay instanceway ofway Atisticsstay",
+            "temporary": "Emporarytay"
+        },
+        "wiki": {
+            "title": "Ikiway",
+            "desc": "Owhay otay oday agicmay ithway ablestay andway uchmay oremay"
+        },
+        "runes": {
+            "title": "Uneray Onusesbay",
+            "desc": "Orago'szay uneray onusbay abletay"
+        },
+        "inventory": {
+            "title": "Inventoryway Anagermay",
+            "desc": "Omparecay itemsway, alculatecay upgradesway & oremay"
+        },
+        "idle": {
+            "title": "Arenaway Anagermay",
+            "desc": "Eckchay ethay oductionpray ofway ouryay Arenaway Anagermay"
+        },
+        "calendar": {
+            "title": "Etpay Alendarcay",
+            "desc": "Ooklay atway enwhay ouyay ancay atchcay etspay"
+        },
+        "players": {
+            "title": "Ightfay Imulatorsay",
+            "desc": "Imulatesay ethay obablepray outcomeway ofway away PvPAY attlebay"
+        },
+        "guild": {
+            "title": "Uildgay Imulatorsay",
+            "desc": "Imulatesay ethay obablepray outcomeway ofway away uildgay attlebay"
+        },
+        "pets": {
+            "title": "Etpay Imulatorsay",
+            "desc": "Imulatesay ethay obablepray outcomeway ofway away etpay attlebay"
+        },
+        "dungeons": {
+            "title": "Ungeonday Imulatorsay",
+            "desc": "Imulatesay ethay obablepray outcomeway ofway away ungeonday attlebay"
+        },
+        "underworld": {
+            "title": "Underworldway",
+            "desc": "Imulatesay ethay obablypray outcomeway ofway anway underworldway attlebay"
+        },
+        "fights": {
+            "title": "Ightfay iewervay",
+            "desc": "Isplayday allway PVPAY ightsfay oredstay ithinway archiveway ilefay"
+        },
+        "digest": {
+            "title": "Ossbay iewervay",
+            "desc": "Isplayday allway EPVAY ightsfay oredstay ithinway archiveway ilefay"
+        },
+        "atts": {
+            "title": "Oldgay & Experienceway",
+            "desc": "Urvescay & alculatorscay"
+        },
+        "smith": {
+            "title": "Acksmithblay Upgradesway",
+            "desc": "Atwhay itway ostscay andway atwhay etsgay ostlay"
+        },
+        "hydra": {
+            "title": "Ydrahay Imulatorsay",
+            "desc": "Imulatesay ichwhay uildgay etpay assclay isway estbay againstway urrentcay ydrahay."
+        }
+    },
+    "404": {
+        "title": "404",
+        "text": "Otnay uresay atwhay ou'reyay ookinglay orfay utbay itway oesday otnay existway"
+    },
+    "stats": {
+        "topbar": {
+            "temporary_flag": "Emporarytay",
+            "players": "Ayersplay",
+            "guilds": "Uildsgay",
+            "browse": "Owsebray",
+            "scripts": "Iptsscray",
+            "files": "Ilesfay",
+            "settings": "Ettingssay",
+            "temporary": "Emporarytay essionsay",
+            "changelog": "Angelogchay",
+            "profile": "Ofilepray"
+        },
+        "files": {
+            "titles": {
+                "filters": "Iltersfay",
+                "io": "Importway / Exportway"
+            },
+            "timestamp": "Imestamptay",
+            "timestamps": "Imestampstay",
+            "prefix": "Efixpray",
+            "name": "Amenay",
+            "group": "Oupgray",
+            "groups": "Oupsgray",
+            "origin": "Originway",
+            "players": "Ayersplay",
+            "version": "Ersionvay",
+            "import": {
+                "file": "Importway omfray Ilefay",
+                "shared": "Importway Aredshay",
+                "game": "Importway omfray Amegay"
+            },
+            "export": {
+                "all": "Exportway allway",
+                "selected": "Exportway electedsay"
+            },
+            "selected": {
+                "text": "itemway(say) electedsay",
+                "no": "Onay"
+            },
+            "hide": {
+                "label": "Idehay",
+                "tooltip": "Orksway independentlyway inway implesay & advancedway odemay!",
+                "migrate": "Arkmay ilesfay ithway allway iddenhay ayersplay asway iddenhay"
+            },
+            "merge": {
+                "selected": "Ergemay electedsay"
+            },
+            "delete": {
+                "all": "Eleteday allway",
+                "selected": "Eleteday electedsay"
+            },
+            "options": {
+                "title": "Ilefay optionsway",
+                "advanced": "Owshay advancedway ilefay istlay",
+                "hidden": "Owshay iddenhay ayersplay"
+            },
+            "tags": {
+                "single": "Agtay",
+                "multiple": "Agstay",
+                "all": "Allway",
+                "none": "Onenay"
+            },
+            "filters": {
+                "any": "Anyway",
+                "n_unique": "uniqueway",
+                "expression": "Expressionway",
+                "expression_placeholder": "Ouryay expressionway",
+                "timestamp": "Imestamptay",
+                "player": "Ayerplay",
+                "group": "Uildgay",
+                "prefix": "Efixpray",
+                "tags": "Agstay",
+                "type": "Ypetay",
+                "type_all": "Owshay allway aracterschay",
+                "type_own": "Owshay onlyway ownway aracterschay",
+                "type_other": "Owshay onlyway otherway aracterschay",
+                "origin": "Originway",
+                "hidden": "Iddenhay"
+            },
+            "online": {
+                "title": "Ilefay aringshay",
+                "prompt": "Enterway ouryay odecay:",
+                "invalid": "Invalidway orway expiredway odecay!",
+                "cancel": "Ancelcay",
+                "ok": "Okway"
+            }
+        },
+        "copy": {
+            "image": "Avesay asway imageway",
+            "basic": "Opycay abletay",
+            "fight": "Opycay abletay orfay ightfay imulatorsay",
+            "player": "Opycay",
+            "player_companions": "Opycay ithway ompanionscay"
+        },
+        "context": {
+            "hide": "Owshay / Idehay",
+            "remove": "Emoveray ermanentlypay"
+        },
+        "profiles": {
+            "players": "Ayersplay",
+            "groups": "Uildsgay",
+            "primary": "Imarypray ilterfay",
+            "secondary": "Econdarysay ilterfay",
+            "none": "Onenay",
+            "create": "Eatecray ewnay ofilepray",
+            "between": "etweenbay",
+            "and": "andway"
+        },
+        "filters": {
+            "c": "Ayerplay assclay, useway ullfay assclay amenay inway owerlay asecay (e.g.: erserkerbay, attlebay agemay)",
+            "p": "Ayerplay amenay",
+            "g": "Uildgay amenay",
+            "s": "Erversay",
+            "e": "Ustomcay expressionway",
+            "#": "Owshay onlyway ayersplay ithway ecifiedspay agstay",
+            "l": "Owshay onlyway atestlay",
+            "f": "Owshay onlyway irstfay orway irstfay nay entriesway",
+            "r": "Orcefay ecalculationray ofway obalglay ariablesvay",
+            "x": "Enableway imulatorsay (argumentway isway umbernay ofway iterationsway)",
+            "h": "Owshay iddenhay",
+            "o": "Owshay ownway",
+            "a": "Owshay allway",
+            "d": "Owshay otherway",
+            "q": "Ustomcay ettingssay (eparatesay eaderhay amesnay ithway ommacay)",
+            "t": "Owshay onlineway emplatetay irectlyday",
+            "sr": "Ortsay ybay ustomcay expressionway",
+            "qc": "Owshay onlyway electedsay ategoriescay"
+        },
+        "scripts": {
+            "settings": "Ettingssay",
+            "templates": "Emplatestay",
+            "sidebar": {
+                "wiki": "Ikiway",
+                "scripts": "Iptsscray",
+                "templates": "Emplatestay",
+                "save": "Avesay",
+                "copy": "Opycay",
+                "undo": "Undoway",
+                "redo": "Edoray",
+                "close": "Oseclay",
+                "apply": "Applyway",
+                "remove": "Emoveray",
+                "save_apply": "Avesay & Applyway"
+            },
+            "types": {
+                "me": "Emay",
+                "players": "Ayersplay",
+                "guilds": "Uildsgay",
+                "tracker": "Ackertray Onfigurationcay",
+                "default": "Efaultday"
+            },
+            "online": {
+                "not_available": "Onay iptsscray availableway"
+            }
+        },
+        "players": {
+            "other": "Owshay otherway ayersplay",
+            "hidden": "Owshay iddenhay"
+        },
+        "guilds": {
+            "other": "Owshay otherway uildsgay",
+            "hidden": "Owshay iddenhay",
+            "missing": "Ayerplay ataday isway issingmay orfay ollowingfay embersmay:"
+        },
+        "browse": {
+            "hidden": "Owshay iddenhay"
+        },
+        "fast_export": {
+            "label": "Areshay",
+            "title": "Exportway optionsway",
+            "all": "Allway",
+            "latest": "Atestlay",
+            "latest5": "Atestlay 5",
+            "selected": "Electedsay",
+            "selected_both": "Electedsay & Eferenceray"
+        },
+        "share": {
+            "title": "Ilefay aringshay",
+            "options": "Optionsway",
+            "code": "Ouryay odecay",
+            "get": "Etgay odecay",
+            "ok": "Okway",
+            "expire": "Ethay odecay illway automaticallyway expireway afterway 2 aysday.",
+            "single_use": "Inglesay useway onlyway",
+            "single_use_notice": "Easeplay onsidercay eepingkay isthay optionway enabledway unlessway ouyay anplay otay areshay ethay ilefay ithway ultiplemay eoplepay."
+        },
+        "online_templates": {
+            "title": "Ublicpay iptsscray",
+            "description": "Escriptionday",
+            "author": "Authorway",
+            "created_on": "Eatedcray onway",
+            "loading": "Etchingfay iptsscray"
+        },
+        "templates": {
+            "title": "Emplatestay",
+            "loading": "Ommittingcay angeschay",
+            "form": {
+                "changed_on": "Angedchay onway",
+                "version": "Ooltay Ersionvay",
+                "compatibility": "Ompatibilitycay",
+                "published_on": "Ublishedpay onway",
+                "code": "Odecay",
+                "publish": "Ublishpay",
+                "publish_tooltip": "Ublishpay emplatetay",
+                "unpublish_tooltip": "Unpublishway emplatetay",
+                "update": "Updateway",
+                "update_tooltip": "Updateway emplatetay ithway urrentcay iptscray",
+                "remove": "Emoveray",
+                "remove_tooltip": "Emoveray emplatetay"
+            },
+            "quick_swap": "Ickquay apsway ustomcay emplatestay"
+        },
+        "group": {
+            "compared_to": "omparedcay otay"
+        },
+        "player": {
+            "attributes": "Attributesway",
+            "basis": "Asisbay",
+            "miscellaneous": "Iscmay",
+            "armor": "Armorway",
+            "damage": "Amageday",
+            "health": "Ealthhay",
+            "potions": "Otionspay",
+            "guild": "Uildgay",
+            "name": "Amenay",
+            "role": "Oleray",
+            "joined_on": "Oinedjay onway",
+            "bonuses": "Onusesbay",
+            "scrapbook": "Apbookscray",
+            "achievements": "Achievementsway",
+            "mount": "Ountmay",
+            "heath_bonus": "Ealthhay Onusbay",
+            "damage_bonus": "Amageday Onusbay",
+            "treasure": "Easuretray",
+            "instructor": "Instructorway",
+            "pet": "Etpay",
+            "knights": "Allhay ofway Ightsknay",
+            "extras": {
+                "title": "Extrasway",
+                "registered": "Egisteredray"
+            },
+            "runes": {
+                "title": "Unesray",
+                "gold": "Oldgay",
+                "experience": "Experienceway",
+                "epic": "Epicway Ancechay",
+                "quality": "Itemway Alityquay",
+                "health": "Ealthhay",
+                "fire_damage": "Irefay Amageday",
+                "cold_damage": "Oldcay Amageday",
+                "lightning_damage": "Ightninglay Amageday",
+                "fire_resist": "Irefay Esistanceray",
+                "cold_resist": "Oldcay Esistanceray",
+                "lightning_resist": "Ightninglay Esistanceray"
+            },
+            "fortress": {
+                "title": "Ortressfay",
+                "upgrades": "Upgradesway",
+                "rank": "Ankray",
+                "honor": "Onorhay",
+                "building1": "Ortressfay",
+                "building2": "Artersquay",
+                "building3": "Oodcutterway",
+                "building4": "Arryquay",
+                "building5": "Emgay Inemay",
+                "building6": "Academyway",
+                "building7": "Archeryway Uildgay",
+                "building8": "Arracksbay",
+                "building9": "Agemay Owertay",
+                "building10": "Easurytray",
+                "building11": "Ithysmay",
+                "building12": "Ortificationsfay",
+                "working": "Uildingbay"
+            }
+        },
+        "settings": {
+            "title": "Obalglay onfigurationcay",
+            "always_prev": "Omparecay eviouspray (uildsgay)",
+            "empty_groups": "Owshay emptyway oupsgray",
+            "obfuscated": "Idehay ayerplay amesnay",
+            "insecure": "Allowway insecureway htmlay agstay",
+            "insecure_error#": "Isthay abletay asway otnay isplayedday ecausebay itway ontainscay HTMLAY agstay atthay areway ohibitedpray.<br/>Easeplay emoveray emthay omfray ouryay ettingssay andway ytray againway.",
+            "terms": "Acceptway Ermstay ofway Ervicesay",
+            "tab": "Efaultday abtay",
+            "preload": "Eloadpray owsray",
+            "actions": {
+                "title": "Actionsway",
+                "reset": "Esetray actionsway",
+                "ignore": "Ignoreway angeschay",
+                "save": "Avesay actionsway"
+            }
+        }
+    },
+    "pets": {
+        "generate": {
+            "tooltip": "Enerategay away evellay / adiatorglay uccesssay apmay. Onlyway ossiblepay ithway ownway etpay againstway away ungeonday ossbay.",
+            "one": "Enerategay",
+            "five": "Enerategay extnay 5",
+            "ten": "Enerategay extnay 10"
+        },
+        "simulate": "Imulatesay",
+        "results": "Esultsray",
+        "poll": "Ollpay avedsay aracterschay",
+        "map": {
+            "gladiator": "Adglay"
+        },
+        "types": {
+            "0": "Adowshay",
+            "1": "Ightlay",
+            "2": "Earthway",
+            "3": "Irefay",
+            "4": "Aterway"
+        },
+        "names": {
+            "0": "Urpslay",
+            "1": "Igmolday",
+            "2": "Ootheytay",
+            "3": "Okultacleway",
+            "4": "Idorspay",
+            "5": "Ackobujay",
+            "6": "Impflyshray",
+            "7": "Eaprimray",
+            "8": "Etdacatpay",
+            "9": "Ykonmay",
+            "10": "Ishorrfay",
+            "11": "Uckoolycay",
+            "12": "Attlutterbay",
+            "13": "Inklynxpay",
+            "14": "Aramummphay",
+            "15": "Instarrnay",
+            "16": "Uchtablonglay",
+            "17": "Angrackway",
+            "18": "Evilsattday",
+            "19": "Oisnakepay",
+            "20": "Aggyllshay",
+            "21": "Ellclopsjay",
+            "22": "Incktay",
+            "23": "Oudningclay",
+            "24": "Evorfullnay",
+            "25": "Utoidplay",
+            "26": "Inntonicdjay",
+            "27": "Axtablay",
+            "28": "Ampcesslay",
+            "29": "Eslarrtay",
+            "30": "Unnyasay",
+            "31": "Uckfoxionbay",
+            "32": "Irdychirpbay",
+            "33": "Eyeorwhatway",
+            "34": "Esmeritmay",
+            "35": "Antlarway",
+            "36": "Iphantlay",
+            "37": "Ilightknay",
+            "38": "Eraldonhay",
+            "39": "Unikorway",
+            "40": "Amotonmay",
+            "41": "Onkorragemay",
+            "42": "Aponycksmay",
+            "43": "Ittnutzbay",
+            "44": "Oarearray",
+            "45": "Uscudonmay",
+            "46": "Apstickway",
+            "47": "Orrningtonhay",
+            "48": "Oaringgbay",
+            "49": "Amelothmay",
+            "50": "Eynoohrhay",
+            "51": "Ockastonnray",
+            "52": "Edwoofoxray",
+            "53": "Ilbeatzuplay",
+            "54": "Orrorfay",
+            "55": "Ipprabsnay",
+            "56": "Armoruckway",
+            "57": "Anoclecay",
+            "58": "Icerawoodtray",
+            "59": "Outhrexormay",
+            "60": "Irimpfay",
+            "61": "Ullpsgay",
+            "62": "Yrophibuspay",
+            "63": "Amechirrflay",
+            "64": "Ectospittay",
+            "65": "Yroplantpay",
+            "66": "Okofirekay",
+            "67": "Eppryonpay",
+            "68": "Oomywoomybay",
+            "69": "Ikirickytay",
+            "70": "Atchlitmay",
+            "71": "Irblazeybay",
+            "72": "Infernoxway",
+            "73": "Umbuzzishhay",
+            "74": "Agopyrdray",
+            "75": "Antiflamemay",
+            "76": "Innettlefay",
+            "77": "Etrockway",
+            "78": "Azingtonguesblay",
+            "79": "Evastorday",
+            "80": "Oldygay",
+            "81": "Orcahleway",
+            "82": "Ocodileway",
+            "83": "Enguwaterpay",
+            "84": "Alrophinway",
+            "85": "Olsnailcay",
+            "86": "Aquaphantway",
+            "87": "Aarnay",
+            "88": "Octobossway",
+            "89": "Ewilgrynway",
+            "90": "Eapardsay",
+            "91": "Ellzyshay",
+            "92": "Inghomay",
+            "93": "Angbiteway",
+            "94": "Ermoidmay",
+            "95": "Atnakeway",
+            "96": "Annoturtlecay",
+            "97": "Unhereway",
+            "98": "Itostingtray",
+            "99": "Ydrospirhay"
+        },
+        "bulk": {
+            "toast": {
+                "title": "Artingstay imulationsay",
+                "matches": "Atchesmay:",
+                "not_possible": "Otnay ossiblepay"
+            }
+        },
+        "editor": {
+            "none": "Onenay",
+            "type": "Ypetay",
+            "pet": "Etpay",
+            "habitat": "Abitathay",
+            "health": "Ealthhay",
+            "attribute": "Attributeway",
+            "defense": "Efenseday",
+            "skip": "Ipskay Ancechay",
+            "crit": "Iticalcray Ancechay",
+            "damage": "Amageday",
+            "critical_bonus": "Iticalcray",
+            "at100": {
+                "title": "Atway 100 - 149",
+                "placeholder": "Etspay atway 100 - 149"
+            },
+            "at150": {
+                "title": "Atway 150 - 199",
+                "placeholder": "Etspay atway 150 - 199"
+            },
+            "at200": {
+                "title": "Atway 200",
+                "placeholder": "Etspay atway 200"
+            },
+            "pack": {
+                "title": "Ackpay",
+                "placeholder": "Etspay ouyay aughtcay"
+            }
+        }
+    },
+    "dungeons": {
+        "simulate": "Imulatesay",
+        "simulate_remaining": "Emainingray",
+        "simulate_all": "Allway",
+        "player": "Ayerplay",
+        "enemy": "Enemyway",
+        "yourself": "Ouyay",
+        "bert": "Ertbay",
+        "mark": "Arkmay",
+        "kunigunde": "Unigundekay",
+        "open": "Urrentlycay openway ungeonsday",
+        "poll": "Ollpay avedsay aracterschay",
+        "graph": {
+            "y": "HPAY Eftlay",
+            "x": "- Istributionday orfay electedsay amountway ofway iestray -"
+        },
+        "results": "Esultsray",
+        "cheats": {
+            "title": "Eatchay Enumay",
+            "subtitle": "Electsay ichwhay eatschay otay applyway andway ollpay ouryay aracterchay",
+            "enable": "Enableway eatschay",
+            "general": "Eneralgay",
+            "enchantments": "Allway enchantmentsway",
+            "runes": "Aximummay unesray",
+            "pets": "Aximummay etspay",
+            "potions": "Otionspay (axmay 3)",
+            "class": "Angechay assclay",
+            "keep_original": "Eepkay originalway"
+        }
+    },
+    "simulator": {
+        "paste_target#": "Ickclay erehay andway esspray <b>CTRL&nbsp;+&nbsp;V</b> otay astepay intoway ethay imulatorsay",
+        "threads": "Imulatorsay eadsthray. Eepkay isthay umbernay ELOWBAY ouryay ocessorpray orecay ountcay!",
+        "iterations": "Amountway ofway iterationsway erpay eadthray."
+    },
+    "editor": {
+        "name": "Amenay",
+        "class": "Assclay",
+        "level": "Evellay",
+        "mask": "Askmay",
+        "instrument": "Instrumentway",
+        "armor": "Armorway",
+        "armor_placeholder": "Armorway ointspay",
+        "min": "Inmay",
+        "min_placeholder": "Itemway Inmay",
+        "max": "Axmay",
+        "max_placeholder": "Itemway Axmay",
+        "weapon_enchant": "Itcray",
+        "rune": "Uneray",
+        "portal_damage": "Ortalpay Amageday",
+        "portal_health": "Ortalpay Ealthhay",
+        "rune_health": "Uneray Ealthhay",
+        "block": "Ockblay %",
+        "fire": "Irefay",
+        "cold": "Oldcay",
+        "lightning": "Ightninglay",
+        "gladiator": "Adiatorglay (0 - 15)",
+        "life_potion": "Ifelay Otionpay",
+        "hand_enchant": "Adowshay ofway ethay Owboycay",
+        "smart_change": "Artsmay assclay angechay",
+        "copy": "Opycay",
+        "none": "Onenay"
+    },
+    "endpoint": {
+        "username": "Usernameway",
+        "password": "Asswordpay",
+        "mode": {
+            "own": "Apturecay ownway aracterchay",
+            "default": "Apturecay ownway + electedsay aracterschay",
+            "guild": "Apturecay ownway + uildgay aracterschay",
+            "friends": "Apturecay ownway + iendfray aracterschay"
+        },
+        "cancel": "Ancelcay",
+        "continue": "Ontinuecay",
+        "step2": {
+            "title": "Oadinglay Endpointway"
+        },
+        "step3": {
+            "title": "Electsay ayersplay otay ebay importedway"
+        },
+        "step4": {
+            "title": "Ontactingcay ethay erversay orfay informationway",
+            "message": "Etchingfay ataday"
+        },
+        "user_error": {
+            "title": "Ouryay userway amenay orway asswordpay isway otnay alidvay",
+            "message": "Easeplay eckchay ouryay usernameway andway asswordpay andway ytray againway."
+        },
+        "credentials_error": "Ongwray usernameway orway asswordpay",
+        "download_error": "Ownloadday ailedfay"
+    },
+    "database": {
+        "open_error": {
+            "title": "Atabaseday ouldcay otnay ebay openedway",
+            "message": "Easeplay erifyvay atthay ouyay areway otnay inway incognitoway odemay andway ouryay owserbray upportssay Indexedway DBAY"
+        },
+        "import_error": "Anway errorway ashay occuredway ilewhay importingway ilefay",
+        "fatal_error#": "Ouryay owserbray oesday otnay upportsay allway eaturesfay equiredray ybay isthay agepay!</br>Isthay issueway ancay ebay alsoway ausedcay ybay useway ofway ivatepray odemay.",
+        "update_info": {
+            "title": "Away atabaseday updateway isway inway ogresspray",
+            "message": "Easeplay oday otnay exitway ethay agepay untilway oadinglay opsstay. Isthay aymay aketay away ilewhay ependingday onway ethay izesay ofway ouryay atabaseday."
+        }
+    },
+    "dialog": {
+        "delete_all": {
+            "title": "Eleteday allway",
+            "notice": "Areway ouyay uresay ouyay antway otay eleteday allway oredstay ayerplay ataday?"
+        },
+        "delete_script": {
+            "title": "Emoveray iptscray",
+            "notice": "Areway ouyay uresay ouyay antway otay ermanentlypay emoveray urrentlycay appliedway iptscray?"
+        },
+        "warning": {
+            "title": "Anway issueway ashay occuredway!",
+            "continue": "Ontinuecay"
+        },
+        "error": {
+            "title": "Away atalfay errorway ashay occuredway!",
+            "notice#": "Isthay errorway ightmay avehay alsoway eenbay ausedcay ybay ouryay urrentcay ofilepray.<br>Ickclay ethay evertray uttonbay elowbay otay evertray ackbay otay efaultday ofilepray.",
+            "refresh": "Ickclay erehay orway efreshray ethay agepay",
+            "revert": "Evertray ackbay otay efaultday ofilepray"
+        },
+        "changelog": {
+            "release": "Eleaseray",
+            "continue": "Ontinuecay"
+        },
+        "file_edit": {
+            "title": "Editway ilefay",
+            "timestamp": "Imestamptay",
+            "cancel": "Ancelcay",
+            "save": "Avesay"
+        },
+        "save_online_script": {
+            "title": "Importway emplatetay",
+            "loader": "Eparingpray Ilesfay",
+            "author": "Authorway",
+            "created_updated": "Eatedcray/Updatedway",
+            "name": "Amenay",
+            "name_placeholder": "Emplatetay amenay",
+            "error": "Ethay equestedray emplatetay isway otnay availableway!",
+            "cancel": "Ancelcay",
+            "save": "Avesay"
+        },
+        "edit_file_tag": {
+            "title": "Editway agstay",
+            "current": "Urrentcay agstay",
+            "replacement": "Eplacementray agtay",
+            "none": "Onenay",
+            "cancel": "Ancelcay",
+            "save": "Avesay"
+        },
+        "profile_create": {
+            "title": "Eatecray/Editway ofilepray",
+            "id": "IDWAY",
+            "name": "Amenay",
+            "slot": "Otslay",
+            "index": "Indexway",
+            "operation": "Operationway",
+            "equals": "Equalsway",
+            "above": "Aboveway",
+            "below": "Elowbay",
+            "between": "Etweenbay",
+            "value": "Aluevay",
+            "secondary": "Econdarysay ilterfay",
+            "cancel": "Ancelcay",
+            "save": "Avesay",
+            "default": "Efaultday",
+            "profile": "Ofilepray",
+            "none": "Onenay",
+            "ast": {
+                "primary": "Imarypray ASTWAY expressionway",
+                "secondary": "Econdarysay ASTWAY expressionway",
+                "optional": "optionalway"
+            },
+            "player": {
+                "primary": "Imarypray ilterfay onfigurationcay",
+                "secondary": "Econdarysay ilterfay onfigurationcay"
+            },
+            "group": {
+                "primary": "Iamrypray oupgray ilterfay onfigurationcay",
+                "secondary": "Econdarysay oupgray ilterfay onfigurationcay"
+            }
+        },
+        "template_save": {
+            "title": "Avesay emplatetay",
+            "select_existing": "Electsay existingway emplatetay",
+            "select_new": "Eatecray ewnay emplatetay",
+            "or": "orway",
+            "name": "Emplatetay amenay",
+            "cancel": "Ancelcay",
+            "save": "Avesay"
+        },
+        "confirm": {
+            "cancel": "Ancelcay",
+            "ok": "Okway",
+            "wait_n_seconds": "Aitway %1 econdssay ..."
+        }
+    },
+    "dungeon_enemies": {
+        "shadow": "Adowshay",
+        "1": {
+            "name": "Esecratedday Atacombscay",
+            "1": "Ostghay",
+            "2": "Eletonskay",
+            "3": "Undeadway",
+            "4": "Eviousday Ampirevay",
+            "5": "Ightnay Oulghay",
+            "6": "Ansheebay",
+            "7": "Eletonskay Oldiersay",
+            "8": "Oodoovay Astermay",
+            "9": "Eshflay Olemgay",
+            "10": "Ordlay ofway Arknessday"
+        },
+        "2": {
+            "name": "Ethay Inesmay ofway Oriaglay",
+            "1": "Aterway Ompfglay",
+            "2": "Etiyay",
+            "3": "Eletonskay",
+            "4": "Uglyway Emlingray",
+            "5": "Onestay Iantgay",
+            "6": "Irefay Elementalway",
+            "7": "Onestay Olltray",
+            "8": "Edlightray Uccubussay",
+            "9": "Abhorrentway Emonday",
+            "10": "Ellhay Eastbay"
+        },
+        "3": {
+            "name": "Ethay Uinsray ofway Arkgnay",
+            "1": "Ewersay Atray",
+            "2": "Ustyday Atbay",
+            "3": "Errortay Arantulatay",
+            "4": "Owdyray Obberray",
+            "5": "Irtyday Ottenray Oundrelscay",
+            "6": "Imgray Olfway",
+            "7": "Adbay Anditbay",
+            "8": "Eastiebay",
+            "9": "Avegray Obberray",
+            "10": "Obberray Iefchay"
+        },
+        "4": {
+            "name": "Ethay Utthroatcay Ottogray",
+            "1": "Indway Elementalway",
+            "2": "Iratepay Arkday Eardbay",
+            "3": "Owdyray Obberray",
+            "4": "Adowshay Alligatorway",
+            "5": "Urdystay Ashbucklersway",
+            "6": "Eanmay Onstermay Abbitray",
+            "7": "Utthroatcay",
+            "8": "Iratepay Oodblay Osenay",
+            "9": "Octopusway",
+            "10": "Iratepay Eaderlay"
+        },
+        "5": {
+            "name": "Ethay Emeraldway Alescay Altarway",
+            "1": "Attlingray Obracay",
+            "2": "Ashingslay Aurussay",
+            "3": "Oaringray Aptorray",
+            "4": "Ampsway Arriorway",
+            "5": "Eengray Exray",
+            "6": "Aurussay Ogueray",
+            "7": "Ampsway Agondray",
+            "8": "Ampsway Orgongay",
+            "9": "Oxictay Agondray",
+            "10": "Ingkay Aurussay"
+        },
+        "6": {
+            "name": "Ethay Oxictay Eetray",
+            "1": "Oxictay Eetray",
+            "2": "Uglyway Emlingray",
+            "3": "Abidray Olfway",
+            "4": "Imeslay Obblay",
+            "5": "Eenishgray Emlingray",
+            "6": "Infectedway Ownbray Earbay",
+            "7": "Eedygray Emlingray",
+            "8": "Ampsway Unchermay",
+            "9": "Uelcray Emlingray",
+            "10": "Erribletay Oxictay Emlingray"
+        },
+        "7": {
+            "name": "Ethay Agmamay Eamstray",
+            "1": "Irefay Orpionscay",
+            "2": "Irefay Asiliskbay",
+            "3": "Avalay Obblay",
+            "4": "Avalay Iantgay",
+            "5": "Agondray ofway Arknessday",
+            "6": "Ellhay Yclopscay",
+            "7": "Irefay Elementalway",
+            "8": "Avalay Iantgay",
+            "9": "Iantgay Agondray",
+            "10": "Ostghay ofway ethay Olcanovay"
+        },
+        "8": {
+            "name": "Ethay Ostfray Oodblay Empletay",
+            "1": "Etiyay",
+            "2": "Ackblay Antomphay",
+            "3": "Agondray ofway Oldcay",
+            "4": "Unholyway Onkmay",
+            "5": "Ellhay Alienway",
+            "6": "Ethay Extraterrestrialway",
+            "7": "Agondray ofway Adnessmay",
+            "8": "Ilighttway Alienway",
+            "9": "Outway ofway Atestay Alienway",
+            "10": "Illingkay Achinemay"
+        },
+        "9": {
+            "name": "Ethay Yramidspay ofway Adnessmay",
+            "1": "Avecay Yclopscay",
+            "2": "Andstormsay",
+            "3": "Ellhay Alienway",
+            "4": "Igfootbay",
+            "5": "Ostghay",
+            "6": "Immytay Uprinosay",
+            "7": "Emoralizingday Emonday",
+            "8": "Inkpay Onstermay Abbitray",
+            "9": "Ansheebay"
+        },
+        "10": {
+            "name": "Ackblay Ullskay Ortressfay",
+            "1": "Arkday Iderray",
+            "2": "Eletonskay Arriorway",
+            "3": "Ackblay Ullskay Arriorway",
+            "4": "Ightnay Olltray",
+            "5": "Antherpay",
+            "6": "Anmay-Eaterway",
+            "7": "Ampsway Agondray",
+            "8": "Ackblay Ullskay Arriorway",
+            "9": "Agondray ofway Arknessday",
+            "10": "Ightknay ofway ethay Ackblay Ullskay"
+        },
+        "11": {
+            "name": "Ircuscay ofway Errortay",
+            "1": "Appyhay Appyslay ethay Ownclay",
+            "2": "Ethay Indblay Ifeknay Owerthray",
+            "3": "Iniaturemay Omegnay",
+            "4": "Ethay Eardedbay Adylay",
+            "5": "Ethay Ychopsay Ugglerjay",
+            "6": "Iamesesay Instway",
+            "7": "Oncobray ethay Okerjay",
+            "8": "Ethay Akesnay-anmay",
+            "9": "Adamemay Ystiquemay",
+            "10": "Ozobay ethay Errortay Ownclay"
+        },
+        "12": {
+            "name": "Ellhay",
+            "1": "Estlessray Oulsay",
+            "2": "Uriousfay Oulsay",
+            "3": "Oldway Oulsay",
+            "4": "Estpay",
+            "5": "Oulsay Umpclay",
+            "6": "Ourgescay",
+            "7": "Ellhoundhay",
+            "8": "Ethay Uehrer'sfay Eaphay",
+            "9": "Ethay Evil'sday Advocateway",
+            "10": "Eelzebossbay"
+        },
+        "13": {
+            "name": "13thay Oorflay",
+            "1": "Ellgorehay ethay Ellishhay",
+            "2": "Enryhay ethay Agicmay Airyfay",
+            "3": "Etjay ethay Antypay Aiderray",
+            "4": "Apperclay anvay Ellsinghay",
+            "5": "Ethay Omakay Ommanderkay",
+            "6": "Oughianray ethay Uthlessray",
+            "7": "Enbay ethay Arketeermay",
+            "8": "Ectorhay ethay Ontractorcay",
+            "9": "Otumay ithway away Ubclay",
+            "10": "Ackjay ethay Ammererhay",
+            "11": "Esithay ethay Erribletay",
+            "12": "Eterpay ethay Impalerway",
+            "13": "Ertgay ethay Astlyghay",
+            "14": "Eanderlay, Ordlay ofway Ieslay",
+            "15": "Annahhay ethay Ellishhay",
+            "16": "Alexway, Angelway ofway Abyssway",
+            "17": "Anjay ethay Ackerhay",
+            "18": "Ourfay-andedhay Eterpay",
+            "19": "Ethay Artistway Andreasway",
+            "20": "Arvmay ethay Inormay Evilway"
+        },
+        "14": {
+            "name": "Easterosway",
+            "1": "Obertray Unkatheondray",
+            "2": "Eftylay Ennisterlay",
+            "3": "Etyrpay ethay Imppay",
+            "4": "Olundorhay",
+            "5": "Ogodray ethay Eateningthray",
+            "6": "Ethay Ingergay Owwormslay",
+            "7": "Eenquay Othermay",
+            "8": "Ethay Iniaturemay Oodlepay",
+            "9": "Ethay Idingray Ountainrangemay",
+            "10": "Offreyjay ethay Idkay Espotday",
+            "11": "Oolcay Illainvay",
+            "12": "Ygittebray",
+            "13": "Owmansnay andway Adowshay Olfway",
+            "14": "Ethay Omanway inway Edray",
+            "15": "Oyishbay Iennebray",
+            "16": "Amsayray ethay Egraderday",
+            "17": "Acelessfay",
+            "18": "Iciousvay Omegnay",
+            "19": "Ethay Otectorpray",
+            "20": "Ethay Ardhay otay Urnbay"
+        },
+        "16": {
+            "name": "Imetay-onoredhay Oolschay ofway Agicmay",
+            "1": "Eloquentway Athay",
+            "2": "Oursay Argusway",
+            "3": "Uffyflay Iendfray",
+            "4": "Away. anvay Ameblay",
+            "5": "Onyphay Ockylay",
+            "6": "Illerkay Arestay",
+            "7": "Adbay Isserkay",
+            "8": "Uardiangay ofway ethay Oldengay Eggway",
+            "9": "Entlegay Iantgay",
+            "10": "Edigreepay Adbay Oybay",
+            "11": "Unrepentantway Enitentpay",
+            "12": "Ethay Iftedgay Oneway (andway Onray)",
+            "13": "Umbledoorstay",
+            "14": "Eteypay Atray",
+            "15": "Iabolicalday Oloresday",
+            "16": "Inconvenientlyway Infiniteway Inferiway",
+            "17": "Ellabay ethay Eastlybay",
+            "18": "Uciuslay ethay Urepay-Oodblay",
+            "19": "Utsiecay Uddlercay",
+            "20": "Ouyay Ouldshay Owknay Owhay ..."
+        },
+        "17": {
+            "name": "Emorridorhay",
+            "1": "Orcway onway Argway",
+            "2": "Olltray Iotray",
+            "3": "Ethay Ingkay",
+            "4": "Ollumsmay",
+            "5": "Idersspay againway",
+            "6": "Orcway Ossbay",
+            "7": "Ezogbay",
+            "8": "Ouldersmay",
+            "9": "Azgulsnay...Azgulsesnay?",
+            "10": "Onstermay inway ethay Akelay",
+            "11": "Alaraukarvay",
+            "12": "Urcsiway ethay Urukway",
+            "13": "Ompterpray Ittonguesplay",
+            "14": "Amowarsay ethay Alepay",
+            "15": "Oliphauntway Amertay",
+            "16": "Undeadway Armyway",
+            "17": "Elantulashay",
+            "18": "Ulerray ofway ethay Inenay",
+            "19": "Auron'smay Awmay",
+            "20": "Ethay Ecromancernay"
+        },
+        "19": {
+            "name": "Ordicnay Odsgay",
+            "1": "Eimdallhay",
+            "2": "Alkyriesvay",
+            "3": "Elhay",
+            "4": "Orthay",
+            "5": "Odinway",
+            "6": "Okilay",
+            "7": "Irymay",
+            "8": "Idgardmay Erpentsay",
+            "9": "Enrisfay Olfway",
+            "10": "Urtrsay"
+        },
+        "20": {
+            "name": "Ountmay Olympusway",
+            "1": "Ingingsay Irenssay",
+            "2": "Olyphemuspay ethay Yclopscay",
+            "3": "Erberuscay",
+            "4": "Edusamay",
+            "5": "Athenaway",
+            "6": "Erculeshay",
+            "7": "Aresway",
+            "8": "Oseidonpay",
+            "9": "Adeshay",
+            "10": "Euszay"
+        },
+        "21": {
+            "name": "Averntay ofway ethay Arkday Oppelgangersday",
+            "1": "Ancingday Ushroommay",
+            "2": "Esertedday Itycay Uardgay",
+            "3": "Anefulbay Artenderbay",
+            "4": "Epulchralsay Ammerscay",
+            "5": "Utalbray Acksmithblay",
+            "6": "Ilyway Itchway",
+            "7": "Inistersay Alesmansay",
+            "8": "Atrociousway Abawuwuway",
+            "9": "Ullsplitterskay Akesshay",
+            "10": "Ighteningfray Idgetfay"
+        },
+        "201": {
+            "name": "Owertay",
+            "1": "Ivinglay Akecay Anmay",
+            "2": "Eengray Airyfay Inkerbelldray",
+            "3": "Invalidtay",
+            "4": "Armlesshay Eddytay Earbay",
+            "5": "Owerlinaflay",
+            "6": "Oothtay Airyfay",
+            "7": "Uglyway Ickchay",
+            "8": "Arblingway Irdiebay",
+            "9": "Ellway-Eaningmay Airyfay",
+            "10": "Ickeribook'stray Eatinchildchay",
+            "11": "Ingingsay Umplingday",
+            "12": "Uppeteer'spay Ightray",
+            "13": "Inninggray Atcay",
+            "14": "Ambitiousway Ogfray",
+            "15": "Inociwhatsitpay",
+            "16": "3xay3 Ishesway",
+            "17": "Ootleggedbay Usspay",
+            "18": "Ottyday omfray Ansaskay",
+            "19": "Ethay Astlay Airgazerway",
+            "20": "Away Abbitray andway away Edgehoghay",
+            "21": "Olgerhay Ilssonnay",
+            "22": "Ighhay-Iritedspay Ostghay",
+            "23": "Oodblay-Edray Idingray Oodhay",
+            "24": "Owflakesnay",
+            "25": "Arstay Oneymay",
+            "26": "Issmay Atchmay",
+            "27": "Iceway Eenquay",
+            "28": "Adlybay Aisedray Oysbay",
+            "29": "Ambikinslay andway Ishyfay",
+            "30": "Onkeyday Otshay",
+            "31": "Eetstray Iefthay ithway Onkeymay",
+            "32": "Aliceway inway Onderway",
+            "33": "Enterabbitpay",
+            "34": "Ynamicday Eterpay",
+            "35": "Oolishfay Incesspray",
+            "36": "Easureplay Addictway",
+            "37": "Amnastasiaway Ubliovkaray",
+            "38": "Uselessway Ivestocklay",
+            "39": "Umptyhay Umptyday",
+            "40": "Ingkay Inbeardchay",
+            "41": "Andmansay",
+            "42": "Ohnjay orway Omtay?",
+            "43": "Arecrowscay",
+            "44": "Irroredmay Oolfay",
+            "45": "Eethray Ittlelay Igspay",
+            "46": "Oosegay inway Ucklay",
+            "47": "Implemindedsay Ickenchay Iefthay",
+            "48": "Ababay Agayay",
+            "49": "Erlinmay",
+            "50": "Uliojay andway Omyray",
+            "51": "Incepray inway Epherd'sshay Inskay",
+            "52": "Obinray ethay Edistributorray",
+            "53": "Aliway ethay Esamesay Openerway",
+            "54": "Eshlyfray Esseddray Emperorway",
+            "55": "Umboday",
+            "56": "Anselhay andway Etelgray",
+            "57": "Earbay Earfay",
+            "58": "Okerhontaspay",
+            "59": "Assmay Yflay Urderermay",
+            "60": "Inderellacay",
+            "61": "Ethay Enchantingway Eniegay",
+            "62": "Onycornbray",
+            "63": "Uldahay ethay Oudclay Airyfay",
+            "64": "Eprechorelay",
+            "65": "Obberray Opsenplopshay",
+            "66": "Ornythay Ionlay",
+            "67": "Aquirellaway ethay Azzlerday",
+            "68": "Incepray Armingchay",
+            "69": "BAY. Oway. Olfway",
+            "70": "Eterpay ethay Olfway",
+            "71": "Eautifulbay Incesspray",
+            "72": "Earlessfay Andererway",
+            "73": "Edray&Itewhay Oreverfay",
+            "74": "Iendlyfray Owmansnay",
+            "75": "Arsifalpay",
+            "76": "Otherbray Arflybay",
+            "77": "Ingkay Arthurway",
+            "78": "Igisay Uscleheadmay",
+            "79": "Iedpay Iperpay",
+            "80": "Ethay Uysgay omfray Ozway",
+            "81": "'Ittle'lay Ohnjay",
+            "82": "Ethay Easterway Unnybay",
+            "83": "Oneyhay Obbearray",
+            "84": "Irkshay ethay Ogreway",
+            "85": "Ozycay Earbay",
+            "86": "Umbernay Ipnay",
+            "87": "Eethray Ungryhay Earsbay",
+            "88": "Evensay Ostageshay",
+            "89": "Evensay Arfsdway",
+            "90": "Espectableray Agondray Ayerslay",
+            "91": "Ucatday Onkeyday",
+            "92": "Eanbay Ountercay",
+            "93": "Appyhay Agondray",
+            "94": "Ockheadedshay Ackjay",
+            "95": "Apapay Ostfray",
+            "96": "Eamdray Ouplecay",
+            "97": "Eethray Ostsghay",
+            "98": "Eepyslay Incesspray",
+            "99": "Anobotnay Orridgepay",
+            "100": "Arbpunzelbay"
+        },
+        "202": {
+            "name": "Ontinuouscay Ooplay ofway Idolsway",
+            "1": "OctorBenxday",
+            "2": "Akreblezay",
+            "3": "Oldengay Ianpygay",
+            "4": "Illyrexway",
+            "5": "Alvaroway845",
+            "6": "Aulpay Erratay",
+            "7": "Ieletrendspay",
+            "8": "Attyfay Illowpay",
+            "9": "Impergay",
+            "10": "Ungeway",
+            "11": "EysJorekay",
+            "12": "Aypierreway",
+            "13": "Andziomay",
+            "14": "Oruciakbay",
+            "15": "Ifqofay",
+            "16": "Ozezsay",
+            "17": "EboPLzay",
+            "18": "Alucarddhay",
+            "19": "Earliboyway",
+            "20": "Ateskay702",
+            "21": "Orzerday"
+        },
+        "203": {
+            "name": "Istertway",
+            "486": "Eygray Oulghay",
+            "658": "Oodblay Occultistway",
+            "711": "Agoshgray ethay Estroyerday",
+            "777": "Uppeteer'spay Ightray",
+            "830": "Ewersay Atray",
+            "867": "Irtyday Atbay",
+            "868": "Irtyday Atbay",
+            "869": "Irtyday Atbay",
+            "870": "Irtyday Atbay",
+            "871": "Irtyday Atbay",
+            "872": "Irtyday Atbay",
+            "873": "Irtyday Atbay",
+            "874": "Irtyday Atbay",
+            "875": "Atbay Outway ofway ellhay",
+            "876": "Undeadway",
+            "877": "Estlessray Oulsay",
+            "939": "Agondray ofway Ellhay",
+            "947": "Ynamicday Eterpay",
+            "954": "Unglejay Orpionscay",
+            "962": "Iniaturemay Omegnay",
+            "981": "Uttheadbay",
+            "990": "Eethray Ostsghay",
+            "998": "Evorfullnay",
+            "999": "Ampsway Ymphomaniacnay",
+            "1000": "Ivashnay"
+        },
+        "204": {
+            "name": "Averntay",
+            "5": "Iderstray",
+            "10": "iceway ugbay ixfay"
+        }
+    }
+}

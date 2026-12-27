@@ -1,0 +1,2586 @@
+{
+    "general": {
+        "no": "Nem",
+        "yes": "Igen",
+        "none": "Egyik sem",
+        "min": "Min",
+        "max": "Max",
+        "class1": "Harcos",
+        "class2": "Mágus",
+        "class3": "Felderítő",
+        "class4": "Orgyilkos",
+        "class5": "Harci mágus",
+        "class6": "Háborgó",
+        "class7": "Démonvadász",
+        "class8": "Druida",
+        "class9": "Bárd",
+        "class10": "Nekromanta",
+        "class11": "Paladin",
+        "class12": "Plague Doctor",
+        "class13": "Blood Weaver",
+        "mask0": "Sas",
+        "mask1": "Medve",
+        "mask2": "Tigris",
+        "instrument0": "Hárfa",
+        "instrument1": "Lant",
+        "instrument2": "Fuvola",
+        "life_potion": "Örök élet",
+        "attribute1": "Erő",
+        "attribute2": "Ügyesség",
+        "attribute3": "Értelem",
+        "attribute4": "Kitartás",
+        "attribute5": "Szerencse",
+        "potion1": "Erő",
+        "potion2": "Ügyesség",
+        "potion3": "Értelem",
+        "potion4": "Kitartás",
+        "potion5": "Szerencse",
+        "potion6": "Élet",
+        "rank1": "Vezető",
+        "rank2": "Tisztviselő",
+        "rank3": "Tag",
+        "rank4": "Meghívott",
+        "level": "Szint",
+        "gold": "Arany",
+        "wood": "Fa",
+        "stone": "Kő",
+        "souls": "Lélek",
+        "time": "Idő",
+        "gem": "Drágakő",
+        "fight": "Harc",
+        "wood_cap": "Fa tárhely",
+        "stone_cap": "Kő tárhely",
+        "buildings": {
+            "time": "Építési idő",
+            "hourly": "Óránkénti term.",
+            "capacity": "Kapacitás",
+            "full": "Teljes",
+            "storage": "Teljes tárhely",
+            "lure_count": "Csalogatások",
+            "lure_bonus": "Csalogatási bónusz",
+            "knights": "Lovagok csarnoka",
+            "goblins": "Goblinok",
+            "trolls": "Trollok",
+            "warriors": "Katonák",
+            "archers": "Íjászok",
+            "mages": "Mágusok",
+            "backpack_size": "Hátizsák mérete",
+            "critical_bonus": "Kritikus sebzésbónusz",
+            "thirst_free": "Napi ingyenes kalandvágy",
+            "thirst_usable": "Napi tárolható kalandvágy",
+            "fortress1": "Erőd",
+            "fortress2": "Munkások negyede",
+            "fortress3": "Favágókunyhó",
+            "fortress4": "Kőfejtő",
+            "fortress5": "Drágakőbánya",
+            "fortress6": "Akadémia",
+            "fortress7": "Íjászok céhe",
+            "fortress8": "Laktanya",
+            "fortress9": "Mágusok tornya",
+            "fortress10": "Kincstár",
+            "fortress11": "Kovácsműhely",
+            "fortress12": "Védművek",
+            "underworld1": "A sötétség szíve",
+            "underworld2": "Az alvilág kapuja",
+            "underworld3": "Aranybánya",
+            "underworld4": "Lélekkitépő",
+            "underworld5": "Goblintárna",
+            "underworld6": "Kínzókamra",
+            "underworld7": "Gladiátorkiképző",
+            "underworld8": "Trollblokk",
+            "underworld9": "Adventuromatic",
+            "underworld10": "Őrző"
+        },
+        "reduction": "Csökkentés",
+        "race1": "Ember",
+        "race2": "Elf",
+        "race3": "Törpe",
+        "race4": "Gnóm",
+        "race5": "Ork",
+        "race6": "Sötét Elf",
+        "race7": "Goblin",
+        "race8": "Démon",
+        "gender1": "Férfi",
+        "gender2": "Nő",
+        "attack0": "Normál",
+        "attack1": "Kritikus",
+        "attack2": "Katapult",
+        "attack10": "Tűzgolyó",
+        "attack11": "Csatlós idézés",
+        "attack12": "Csatlós",
+        "attack13": "Lecsapás",
+        "attack14": "Újraélesztés",
+        "attack15": "Csatlós kritikus támadás",
+        "attack16": "Kritikus Lecsapás",
+        "attack17": "Tincture Throw",
+        "attack18": "Tincture Throw Critical",
+        "attack19": "Poison",
+        "attack20": "Poison Critical",
+        "attack21": "Ritual Dagger",
+        "attack22": "Ritual Dagger Critical",
+        "attack23": "Seal of Death",
+        "attack24": "Blood Scythe",
+        "attack25": "Blood Scythe Critical",
+        "attack100": "Normál",
+        "attack101": "Kritikus",
+        "defense3": "Kivédés",
+        "defense4": "Kitérés",
+        "defense5": "Mágikus Kivédés",
+        "defense6": "Kivédés & Gyógyítás",
+        "gt_background1": "Arany",
+        "gt_background2": "Ezüst",
+        "gt_background3": "Bronz",
+        "item1": "Fegyver",
+        "item2": "Pajzs",
+        "item3": "Mellvért",
+        "item4": "Cipő",
+        "item5": "Kesztyű",
+        "item6": "Sisak",
+        "item7": "Öv",
+        "item8": "Nyaklánc",
+        "item9": "Gyűrű",
+        "item10": "Talizmán",
+        "item11": "Kulcs",
+        "item12": "Bájital",
+        "item13": "Gyűjtőalbum",
+        "item14": "Tekercs",
+        "item15": "Drágakő",
+        "item16": "Tojás",
+        "item17": "Homokóra",
+        "item18": "Szív",
+        "item19": "Kerék",
+        "rune1": "Arany",
+        "rune2": "Esély Epikusra",
+        "rune3": "Tárgyminőség",
+        "rune4": "Tapasztalatpont/TP",
+        "rune5": "Életerő",
+        "rune6": "Tűzállóság",
+        "rune7": "Jégállóság",
+        "rune8": "Villámállóság",
+        "rune9": "Teljes Ellenállóság",
+        "rune10": "Tűzsebzés",
+        "rune11": "Jégsebzés",
+        "rune12": "Villámsebzés",
+        "action0": "Tétlen",
+        "action1": "Dolgozik",
+        "action2": "Küldetésen",
+        "action3": "Kazamata",
+        "gem1": "Erő",
+        "gem2": "Ügyesség",
+        "gem3": "Értelem",
+        "gem4": "Kitartás",
+        "gem5": "Szerencse",
+        "gem6": "Fekete",
+        "gem7": "Legendás",
+        "companion1": "Bertram",
+        "companion2": "Markwart",
+        "companion3": "Kunigunda",
+        "companion1_full": "#{player} Bertramja",
+        "companion2_full": "#{player} Markwartja",
+        "companion3_full": "#{player} Kunigundája",
+        "dungeon_shadow": "Shadow",
+        "dungeon_yourself": "Yourself"
+    },
+    "index": {
+        "toggle": "Kreditek váltása",
+        "manage": "Manage favorites",
+        "manage_done": "Done managing favorites",
+        "author": "#{author}'s",
+        "groups": {
+            "simulators": "Game simulators",
+            "planning": "Planning & management",
+            "community": "Community tools",
+            "info": "Info"
+        },
+        "roles": {
+            "admin": "Akinek sok szabadideje van",
+            "helper": "Segítők - Kutatók, Tesztelők, Visszajelzők stb.",
+            "tester": "Tesztelők",
+            "wiki": "Vezető Wiki menedzser",
+            "translator": "Fordítók",
+            "mention": "Egyéb említések"
+        },
+        "footer": {
+            "beta": "Check out public beta",
+            "kofi": "Give mar some shrooms",
+            "crowdin": "Help with translations",
+            "webshop#": "Use code <b class=\"text-white\">SFTOOLS</b> in the Webshop",
+            "notice#": "Distributed <b>AS IS</b>. This site is not affiliated with <b>Playa Games</b> in any way."
+        },
+        "stats": {
+            "title": "Statisztikák",
+            "desc": "Track and visualise progress through your character scans"
+        },
+        "wiki": {
+            "title": "Wiki",
+            "desc": "Learn how to build your own Statistics tables and more"
+        },
+        "inventory": {
+            "title": "Hátizsák kezelő",
+            "desc": "Compare items from your backpack and the shops with your gear"
+        },
+        "scrapbook": {
+            "title": "Scrapbook",
+            "desc": "See what is missing from your Scrapbook"
+        },
+        "dungeon_break": {
+            "title": "Dungeon Break",
+            "desc": "See what you can reach after ending your dungeon pause"
+        },
+        "build_planner": {
+            "title": "Build Planner",
+            "desc": "Plan your Fortress and Underworld builds step by step"
+        },
+        "bestiary": {
+            "title": "Bestiary",
+            "desc": "Browse through all dungeon and expedition enemies"
+        },
+        "hell_raids": {
+            "title": "Hell Raid Planner",
+            "desc": "Split your guild to defeat as many Hellevator raids as possible"
+        },
+        "portal": {
+            "title": "Solo Portal Simulator",
+            "desc": "See how many days you need to beat a portal"
+        },
+        "idle": {
+            "title": "Aréna menedzser",
+            "desc": "See how to optimize your Arena Manager progress"
+        },
+        "calendar": {
+            "title": "Kisállat naptár",
+            "desc": "See which pets you can catch and on which days"
+        },
+        "simulator": {
+            "title": "Fight Simulator",
+            "desc": "See what chances players have against each other"
+        },
+        "guilds": {
+            "title": "Guild Simulator",
+            "desc": "Simulate attacks between two guilds"
+        },
+        "pets": {
+            "title": "Kedvencharc szimulátor",
+            "desc": "See what chances your pets have against habitats"
+        },
+        "dungeons": {
+            "title": "Kazamata szimulátor",
+            "desc": "See what your chances are to defeat dungeons"
+        },
+        "underworld": {
+            "title": "Underworld Simulator",
+            "desc": "See chances of your Underworld units against another player"
+        },
+        "analyzer": {
+            "title": "Fight Analyzer",
+            "desc": "Load fights from a file and see every hit in detail"
+        },
+        "attributes": {
+            "title": "Gold & Experience",
+            "desc": "Look up gold and XP rewards and costs at any level"
+        },
+        "blacksmith": {
+            "title": "Blacksmith Upgrades",
+            "desc": "Find out what upgrading an item costs and what you get back"
+        },
+        "hydra": {
+            "title": "Hydra szimulátor",
+            "desc": "Find the best guild pet class against Hydra"
+        },
+        "fortress": {
+            "title": "Erőd szimulátor",
+            "desc": "See what chances units have to raid a fortress"
+        },
+        "changelog": {
+            "title": "Változtatások jegyzéke",
+            "desc": "See what changed in each SFTools update"
+        },
+        "sf_discord": {
+            "title": "Official Discord",
+            "desc": "Join the official Shakes & Fidget Discord server"
+        },
+        "sf_tavern": {
+            "title": "S&F's Tavern",
+            "desc": "See a huge library of guides and chat with other players"
+        },
+        "hellevator": {
+            "title": "Hellevator szimulátor",
+            "desc": "Check how many Hellevator floors you can beat"
+        },
+        "raids": {
+            "title": "Raid Simulator",
+            "desc": "Simulate your guild's chance to beat a raid"
+        },
+        "hellevator_rewards": {
+            "title": "Hellevator",
+            "desc": "See the rewards and enemy stats of every Hellevator floor"
+        },
+        "smith_simulator": {
+            "title": "Smith Simulator",
+            "desc": "Simulate dismantling and upgrading items at the Blacksmith"
+        },
+        "portrait_maker": {
+            "title": "Portrait Maker",
+            "desc": "Design a custom portrait for your character"
+        },
+        "top_list": {
+            "title": "Top List",
+            "desc": "Browse Hall of Fame scans and compare players over time"
+        },
+        "sf_poradnik": {
+            "title": "SF Poradnik",
+            "desc": "Read guides and tips for every part of the game"
+        },
+        "rune_bonuses": {
+            "title": "Rune Bonuses",
+            "desc": "See how many runes you need for each rune bonus"
+        },
+        "gold_pit": {
+            "title": "Gold Pit",
+            "desc": "Calculate Gold Pit production and plan for the gold event"
+        },
+        "ld_gadget": {
+            "title": "LD Gadget",
+            "desc": "Calculate the damage you can take in the Legendary Dungeon"
+        },
+        "enfants_du_chaos": {
+            "title": "Enfants du Chaos",
+            "desc": "Read French guides, enemy sheets and item lists"
+        },
+        "sfsimulator": {
+            "title": "SFSimulator",
+            "desc": "Simulate how your character progresses over time"
+        },
+        "aura_calculator": {
+            "title": "Aura Calculator",
+            "desc": "Calculate the mana and days you need to reach Aura 400"
+        },
+        "guide_hub": {
+            "title": "S&F Guide Hub",
+            "desc": "Guides, calculators and infographics"
+        }
+    },
+    "404": {
+        "title": "404",
+        "text": "Nem tudom mire vagy kiváncsi, de valószínűleg itt nem létezik"
+    },
+    "terms": {
+        "title": "Terms and Conditions",
+        "button": {
+            "accept_full": "I understand & accept these terms"
+        }
+    },
+    "stats": {
+        "topbar": {
+            "temporary_flag": "Átmeneti",
+            "players_grid": "Players",
+            "players": "Browse",
+            "groups_grid": "Guilds",
+            "groups": "Browse (Guilds)",
+            "scripts": "Szkriptek",
+            "files": "Fájlok",
+            "settings": "Beállítások",
+            "temporary": "Átmeneti állapot",
+            "changelog": "Változtatások jegyzéke",
+            "profile": "Profiles"
+        },
+        "files": {
+            "titles": {
+                "filters": "Szűrők",
+                "io": "Importálás / Exportálás"
+            },
+            "timestamp": "Időpont",
+            "timestamps": "Időpontok",
+            "prefix": "Előtag",
+            "name": "Név",
+            "type": "Tipus",
+            "group": "Csoport",
+            "groups": "Csoportok",
+            "players": "Játékosok",
+            "version": "Verzió",
+            "import": {
+                "file": "Importálás fájlból",
+                "shared": "Megosztott tartalom importálása",
+                "game": "Importálás játékból"
+            },
+            "export": {
+                "all": "Összes exportálása",
+                "selected": "Választottak exportálása"
+            },
+            "selected": {
+                "text": "Kiválasztott elem(ek)",
+                "no": "Nem"
+            },
+            "hide": {
+                "label": "Elrejt",
+                "tooltip": "Önállóan működik egyszerű és haladó módban!",
+                "migrate": "Jelölje meg az összes rejtett játékost tartalmazó fájlokat rejtettként"
+            },
+            "merge": {
+                "selected": "Kiválasztottak összevonása"
+            },
+            "delete": {
+                "all": "Összes törlése",
+                "selected": "Kiválasztott törlése"
+            },
+            "options": {
+                "title": "Fájl tulajdonságok",
+                "advanced": "Speciális fájllista mutatása",
+                "advanced_title": "Manage players and groups individually",
+                "hidden": "Mutasd a rejtett bejegyzéseket",
+                "export_public_only": "Csak nyilvános adatokat exportálása",
+                "export_public_only_title": "All exports from this site will contain only public data (no private data will be included)",
+                "export_bundle_groups": "Bundle groups with players",
+                "export_bundle_groups_title": "Includes groups for every player selected when exporting via advanced file list"
+            },
+            "tags": {
+                "single": "Címke",
+                "multiple": "Címkék",
+                "all": "Összes",
+                "none": "Semmi"
+            },
+            "filters": {
+                "any": "Bármely",
+                "none": "None",
+                "n_unique": "egyedi",
+                "expression": "Kifejezés",
+                "expression_placeholder": "Kifejezésed",
+                "timestamp": "Időpont",
+                "player": "Játékos",
+                "group": "Céh",
+                "prefix": "Előtag",
+                "tags": "Címkék",
+                "type": "Típus",
+                "ownership": "Ownership",
+                "ownership_all": "Show all",
+                "ownership_own": "Show only own",
+                "ownership_other": "Show only other",
+                "hidden": "Rejtett"
+            },
+            "online": {
+                "title": "Fájlmegosztás",
+                "prompt": "Írd be a kódodat:",
+                "invalid": "Érvénytelen vagy lejárt kód!",
+                "cancel": "Mégse",
+                "ok": "Ok"
+            }
+        },
+        "copy": {
+            "image": "Mentés képként",
+            "csv": "Save as CSV",
+            "basic": "Tábla másolása",
+            "fight": "Tábla másolása harc szimulátorba",
+            "player": "Másolás",
+            "player_companions": "Másolás társaival"
+        },
+        "context": {
+            "title": "Apply action to selected items",
+            "hide": "Megjelenítés / Elrejtés",
+            "remove": "Végleges eltávolítás",
+            "remove_current": "Remove current entry permanently",
+            "link_players": "Merge / split characters",
+            "link_groups": "Merge / split guilds",
+            "unselect": "Deselect all"
+        },
+        "profiles": {
+            "players": "Játékosok",
+            "groups": "Céhek",
+            "primary": "Elsődleges szűrő",
+            "secondary": "Másodlagos szűrő",
+            "none": "Semmi",
+            "create": "Új profil létrehozása",
+            "between": "közötte",
+            "and": "és"
+        },
+        "filters": {
+            "types": {
+                "players": "A játékosok szűrése szerver, osztály, céh és/vagy felhasználónév alapján",
+                "groups": "Filter groups by server or name"
+            }
+        },
+        "query": {
+            "clear": "Clear the filter",
+            "history": "Starred and recent filters",
+            "info": "Filter syntax",
+            "shortcut": "Ctrl + Space",
+            "starred": "Starred",
+            "recent": "Recent",
+            "starred_empty": "Star a recent filter to keep it here.",
+            "recent_empty": "Press Enter in the field to keep a filter here.",
+            "star": "Star this filter",
+            "unstar": "Remove the star",
+            "keys": {
+                "class": "Class is one of these, separated by commas",
+                "name": "Name contains one of these, \"Name\" is exact",
+                "guild": "Guild name contains one of these, \"Name\" is exact",
+                "server": "Server contains one of these, \"Server\" is exact",
+                "tag": "Has one of these tags",
+                "eval": "One of these table script expressions is true",
+                "sort": "Sort by a header or table script expression, - for highest first",
+                "first": "Only the first n entries",
+                "latest": "Only entries from the selected snapshot",
+                "hidden": "Show hidden entries too",
+                "own": "Only your own entries",
+                "recalculate": "Force recalculation of global variables",
+                "columns": "Show these headers instead of the table script",
+                "template": "Show an online template by its code",
+                "others": "Show entries of other characters too",
+                "all": "Show hidden entries and other characters too"
+            }
+        },
+        "scripts": {
+            "settings": "Beállítások",
+            "name": "Currently edited script",
+            "list": "Select script",
+            "list_add": "Add new script",
+            "list_search": "Search available scripts ...",
+            "target": "Current table",
+            "script": "Current script",
+            "quick_swap": "Quick swap script",
+            "targets": {
+                "none": "None"
+            },
+            "targets_category": {
+                "default": "Defaults",
+                "existing": "Assigned tables"
+            },
+            "tooltip": {
+                "pin": "Pin script to the top of the list",
+                "unpin": "Unpin script",
+                "assigned": "This script is assigned to current table",
+                "remote": "This script is published",
+                "remote_verified": "This script is published and verified",
+                "remote_copy": "Click here to copy the code"
+            },
+            "sidebar": {
+                "wiki": "Wiki",
+                "manual": "Manual",
+                "scripts": "Online scripts",
+                "assign": "Assign selected script to current table",
+                "unassign": "Unassign script from current table",
+                "save": "Mentés",
+                "copy": "Másolás",
+                "archive": "Archived scripts",
+                "recover": "Load version v#{version}",
+                "edit": "Edit name or description",
+                "remote_add": "Publish selected script",
+                "remote_update": "Publish new version of selected script",
+                "remote_refresh": "Refresh status of selected script",
+                "remote_mark_public": "Mark script as public",
+                "remote_mark_private": "Mark script as private",
+                "remote_remove": "Unpublish selected script",
+                "close": "Return back",
+                "shortcuts": "Shortcuts",
+                "remove": "Eltávolítás",
+                "reset": "Discard changes",
+                "export": "Export",
+                "import": "Import",
+                "header": {
+                    "actions": "Actions",
+                    "modify": "Script",
+                    "library": "Libraries",
+                    "help": "Help"
+                }
+            },
+            "info": {
+                "deprecated": "Use of <b>#{name1}</b> is deprecated; use <b>#{name2}</b> instead"
+            },
+            "remote_action_error": "Action was not successful",
+            "remote_copy_toast": {
+                "title": "Copy",
+                "message": "Code has been copied"
+            },
+            "remote_author_missing": {
+                "title": "You must set your user name before you can publish scripts",
+                "message": "Please head over to Settings and set your 'author name for published scripts'"
+            }
+        },
+        "players": {
+            "other": "Többi játékos megjelenítése",
+            "hidden": "Elrejtett megjelenítése"
+        },
+        "guilds": {
+            "other": "Többi céh megjelenítése",
+            "hidden": "Elrejtett megjelenítése",
+            "empty": "Üres csoportok megjelenítése",
+            "missing": "Az alábbi játékosok adatai hiányoznak:",
+            "browse": "View guilds in a table"
+        },
+        "browse": {
+            "hidden": "Elrejtett megjelenítése"
+        },
+        "share": {
+            "title": "File export",
+            "title_short": "Export",
+            "options": "Opciók",
+            "code": "Kódod",
+            "file": "Selection",
+            "format": "Format",
+            "get": "Export",
+            "ok": "Ok",
+            "public": "Export only public data (regardless of your current global setting)",
+            "expire": "A kód 2 nap múlva automatikusan lejár.",
+            "single_use": "Csak egyszer használatos",
+            "single_use_notice": "Fontold meg ennek az opciónak az engedélyezését, hacsak nem szeretnéd több személlyel megosztani a fájlt.",
+            "files": {
+                "all": "All",
+                "last": "Latest",
+                "last5": "Latest 5",
+                "current": "Selected",
+                "currentWithReference": "Selected & Reference"
+            },
+            "formats": {
+                "json": "JSON file",
+                "code": "Online code (1 use or 2 days)",
+                "code_reusable": "Online code (2 days)"
+            }
+        },
+        "player": {
+            "attributes": "Tulajdonságok",
+            "basis": "Alap",
+            "miscellaneous": "Egyéb",
+            "armor": "Páncél",
+            "damage": "Sebzés",
+            "health": "Életerő",
+            "average_item_level": "Average Item Level",
+            "potions": "Bájitalok",
+            "guild": "Céh",
+            "name": "Név",
+            "role": "Szerep",
+            "joined_on": "Csatlakozott",
+            "bonuses": "Bónuszok",
+            "scrapbook": "Fejlesztőnapló",
+            "achievements": "Mérföldkövek",
+            "mount": "Hátas",
+            "heath_bonus": "Bónusz Életerő",
+            "damage_bonus": "Bónusz Sebzés",
+            "treasure": "Kincs",
+            "gladiator": "Gladiator",
+            "instructor": "Instructor",
+            "pet": "Kedvenc",
+            "knights": "Dicsőség csarnoka",
+            "level": "Level #{level}",
+            "xp": "#{xp} / #{next} XP",
+            "potion": "#{name} Potion",
+            "rank": "Rank",
+            "honor": "Honor",
+            "hall_of_fame": "Hall of Fame",
+            "underworld": "Underworld",
+            "guild_rank": "Guild Rank",
+            "chart_title": "#{name} #{column}",
+            "tabs": {
+                "overview": "Overview",
+                "attributes": "Attributes",
+                "items": "Items",
+                "deeds": "Deeds & Titles"
+            },
+            "columns": {
+                "attribute": "Attribute",
+                "total": "Total",
+                "base": "Base",
+                "items": "Items",
+                "upgrades": "Upgrades",
+                "gems": "Gems",
+                "class": "Class",
+                "potion": "Potion",
+                "pets": "Pets"
+            },
+            "items": {
+                "empty": "Empty",
+                "empty_socket": "Empty Socket",
+                "enchanted": "Enchanted",
+                "block_chance": "Block Chance",
+                "all_attributes": "All Attributes",
+                "upgrades": "Upgrades",
+                "gem": "#{name} Gem"
+            },
+            "pets": {
+                "title": "Pets",
+                "collected": "Collected",
+                "total_level": "Total Level",
+                "rank": "Pet Rank",
+                "honor": "Pet Honor"
+            },
+            "toilet": {
+                "title": "Toilet",
+                "aura": "Aura",
+                "fill": "Fill"
+            },
+            "deeds": {
+                "glory": "Glory",
+                "points": "Points",
+                "trophies": "Trophies",
+                "titles": "Hero Titles",
+                "title": "Title",
+                "unlocked": "Unlocked",
+                "shelf": "Glory Shelf",
+                "required": "Required: #{value}",
+                "progress": "Progress",
+                "values": {
+                    "SoulsCollected": "Souls Collected",
+                    "ArenaWins": "Arena Wins",
+                    "DungeonFloors": "Dungeon Floors",
+                    "IdolFloors": "Idol Floors",
+                    "ArenaStreaks": "Arena Streaks",
+                    "FortressBuildingLevels": "Fortress Building Levels",
+                    "StoneKnockedOff": "Stone Knocked Off",
+                    "LevelReached": "Level Reached",
+                    "GuardHours": "Guard Hours",
+                    "ThirstHeroism": "Thirst Heroism",
+                    "ThirstOn42Heroism": "Thirst on 42 Heroism",
+                    "BeersDrunk": "Beers Drunk",
+                    "StrengthAndConstitution": "Strength and Constitution",
+                    "DexterityAndConstitution": "Dexterity and Constitution",
+                    "IntelligenceAndConstitution": "Intelligence and Constitution",
+                    "TwisterFloors": "Twister Floors",
+                    "GoldPitGold": "Gold Pit Gold",
+                    "FlawlessLegendaryDungeons": "Flawless Legendary Dungeons",
+                    "HellAttacks": "Hell Attacks",
+                    "AchievementsEarned": "Achievements Earned",
+                    "PotionsBrewed": "Potions Brewed",
+                    "FiveOfAKind": "Five of a Kind",
+                    "EquipmentUpgradeLevel": "Equipment Upgrade Level",
+                    "GroupFightParticipations": "Guild Fight Participations",
+                    "PetsAt200": "Pets at 200",
+                    "EpicsReceived": "Epics Received",
+                    "Aura": "Aura",
+                    "ScrapbookFilled": "Scrapbook Filled",
+                    "MaximumRunes": "Maximum Runes",
+                    "UnderworldUnitUpgrades": "Underworld Unit Upgrades",
+                    "RedGems": "Red Gems",
+                    "GoldReached": "Gold Reached",
+                    "CauldronItems": "Cauldron Items",
+                    "MushroomsFound": "Mushrooms Found",
+                    "DailyTasks": "Daily Tasks",
+                    "MountGold": "Mount Gold",
+                    "HeroOfTheDay": "Hero of the Day",
+                    "PetWins": "Pet Wins",
+                    "HonorReached": "Honor Reached",
+                    "MushroomsFoundWithoutDealer": "Mushrooms Found Without Dealer"
+                }
+            },
+            "extras": {
+                "title": "Extrák",
+                "registered": "Regisztrált",
+                "webshopid": "Webshop ID",
+                "webshopid_placeholder": "Hover to display"
+            },
+            "runes": {
+                "title": "Rúnák"
+            },
+            "fortress": {
+                "title": "Erőd",
+                "upgrades": "Fejlesztések",
+                "rank": "Helyezés",
+                "honor": "Becsület",
+                "building1": "Erőd",
+                "building2": "Munkások negyede",
+                "building3": "Favágó",
+                "building4": "Kőfejtő",
+                "building5": "Drágakőbánya",
+                "building6": "Akadémia",
+                "building7": "Íjászok céhe",
+                "building8": "Laktanya",
+                "building9": "Mágusok tornya",
+                "building10": "Kincstár",
+                "building11": "Kovácsműhely",
+                "building12": "Védművek",
+                "working": "Épület"
+            }
+        },
+        "settings": {
+            "title": "Globális beállítások",
+            "always_prev": "Összehasonlítás az előzővel (céhek)",
+            "empty_groups": "Üres csoportok megjelenítése",
+            "unsafe_delete": "Törölt fájlok esetén a megerősítés átugrása",
+            "backup_reminder_frequency": "Remind me about a backup",
+            "script_author": "Author name for published scripts",
+            "table_sticky_header": "Enable sticky table headers",
+            "skip_grid_if_single_entry_present": "Skip to player/group detail if alone in grid",
+            "terms": "ÁSZF elfogadása",
+            "players_portraits": "Show character portraits on player cards",
+            "tab": "Alapértelmezett fül",
+            "preload": "Sorelőtöltés",
+            "actions": {
+                "title": "Műveletek",
+                "discard": "Mentetlen változtatások elvetése",
+                "save": "Műveletek mentése"
+            },
+            "backup_reminder_frequency_values": {
+                "0": "Never",
+                "1": "Monthly",
+                "2": "Weekly"
+            },
+            "recovery": {
+                "title": "Helyreállítás",
+                "import": "Adat importálása",
+                "export": "Adat letöltése",
+                "description#": "A lent található opció segítségével a weboldalon tárolt adatokat exportálhatod, importálhatod.<br>Ajánlott havi egyszer exportálni az adataidat, ezzel elkerülheted az adatvesztést.",
+                "toast": "Recovery process just started. Please keep in mind that this can take a long time depending on the size of your recovery file.",
+                "notice": "Are you sure you want to recover SFTools from this file?<br><br>This operation will erase all of your existing data in order to proceed!"
+            },
+            "links": {
+                "title": "Player / guild merges",
+                "export": "Export",
+                "import": "Import",
+                "import_title": "Are you sure you want to import all merges?",
+                "reset": "Reset",
+                "reset_title": "Are you sure you want to reset all merges?"
+            }
+        }
+    },
+    "pets": {
+        "generate": {
+            "iterations": "Amount of iterations per thread when generating a pet map.",
+            "tooltip": "Generate a level / gladiator success map. Only possible with own pet against a dungeon boss.",
+            "one": "Generate",
+            "five": "Generate next 5",
+            "ten": "Generate next 10"
+        },
+        "simulate": "Simulate",
+        "simulate_dungeons": "Simulate all remaining dungeons",
+        "results": "Results",
+        "win_chance": "Win chance",
+        "copy_image": "Copy as image",
+        "copy_image_toast": {
+            "title": "Copy",
+            "message": "Image has been copied"
+        },
+        "details": {
+            "level": "Level #{level}",
+            "boss": "Habitat boss #{position}"
+        },
+        "csv": {
+            "position": "Position",
+            "win_rate": "Win rate %"
+        },
+        "picker": {
+            "search": "Search pets",
+            "empty": "No pets found"
+        },
+        "calendar": {
+            "collected": "Collected",
+            "available": "Available",
+            "locked": "Locked",
+            "footer#": "Event times might not be accurate. Please verify within the game."
+        },
+        "map": {
+            "gladiator": "Glad",
+            "description": "#{pet}, Level #{level}",
+            "versus": "vs",
+            "legend": {
+                "zero": "0%",
+                "low": "Under 5%",
+                "medium": "5 - 10%",
+                "high": "10 - 25%",
+                "top": "25% and more"
+            }
+        },
+        "types": {
+            "0": "Árnyék",
+            "1": "Fény",
+            "2": "Föld",
+            "3": "Tűz",
+            "4": "Víz"
+        },
+        "bulk": {
+            "not_possible": "Not possible",
+            "toast": {
+                "title": "Starting simulation",
+                "matches": "Matches:"
+            }
+        },
+        "editor": {
+            "none": "None",
+            "type": "Type",
+            "pet": "Pet",
+            "habitat": "Habitat",
+            "habitat_boss": "Habitat boss",
+            "health": "Health",
+            "attribute": "Attribute",
+            "defense": "Defense",
+            "skip": "Skip Chance",
+            "crit": "Critical Chance",
+            "damage": "Damage",
+            "critical_bonus": "Critical",
+            "at100": {
+                "title": "At 100 - 149",
+                "placeholder": "Pets at 100 - 149"
+            },
+            "at150": {
+                "title": "At 150 - 199",
+                "placeholder": "Pets at 150 - 199"
+            },
+            "at200": {
+                "title": "At 200",
+                "placeholder": "Pets at 200"
+            },
+            "pack": {
+                "title": "Pack",
+                "placeholder": "Pets you caught"
+            }
+        }
+    },
+    "hellevator": {
+        "range": {
+            "start": "Start at floor",
+            "end": "End at floor",
+            "theme": "Theme"
+        },
+        "element": "Element",
+        "theme": {
+            "0": "Lust",
+            "1": "Treachery",
+            "2": "Fraud",
+            "3": "Gluttony",
+            "4": "Greed",
+            "5": "Heresy",
+            "6": "Limbo",
+            "7": "Violence",
+            "8": "Wrath"
+        },
+        "win": {
+            "all": "All #{count} floors were defeated with 100% chance",
+            "none": "All #{count} floors are impossible to defeat",
+            "first": "First #{count} floors were defeated with 100% chance",
+            "last": "Last #{count} floors are impossible to defeat",
+            "title": "Individual chances"
+        },
+        "footer#": "Based on <a target=\"_blank\" class=\"pointer-events-all\" href=\"https://hellevatorrewards.12hp.de/\">Hellevator Floor Rewards &amp; Monster Stats</a> from ÐonMuErte."
+    },
+    "dungeons": {
+        "simulate_one": "Simulate",
+        "simulate_remaining": "Remaining",
+        "simulate_all": "All",
+        "simulate_next": "More",
+        "player": "Player",
+        "enemy": "Enemy",
+        "find_boss": "Find boss",
+        "find_boss_search": "Search by boss or dungeon",
+        "find_boss_empty": "No boss matches the search",
+        "open": "Nyitott kazamaták",
+        "sync_waiting": "Waiting",
+        "sync_pause": "Pause game updates",
+        "sync_resume": "Paused. Click to resume with the latest game data.",
+        "sync_off": "Turn off sync",
+        "sync_on": "Turn on sync",
+        "graph": {
+            "y": "HP Left",
+            "x": "- Elosztás a kiválasztott számú próbálkozásra -",
+            "winrate": "Nyerési esély: #{rate}% (#{score} a #{tries}-ból)",
+            "player": "Player & Companions"
+        },
+        "results": "Eredmények",
+        "experience": "Teljes: #{experience} XP",
+        "win_chance": "Win chance",
+        "mushrooms": "Mushrooms",
+        "mushrooms_info": {
+            "average": "Left: mushrooms needed on average.",
+            "certain": "Right: mushrooms for a 90% chance to win."
+        },
+        "show_mushrooms": "Show estimated mushroom cost",
+        "copy_image": "Copy as image",
+        "copy_image_toast": {
+            "title": "Copy",
+            "message": "Image has been copied"
+        },
+        "csv": {
+            "dungeon": "Dungeon",
+            "position": "Position",
+            "enemy": "Enemy",
+            "level": "Level",
+            "class": "Class",
+            "companions": "With companions",
+            "damage_rune": "Damage rune",
+            "damage_rune_value": "Damage rune %",
+            "win_rate": "Win rate %",
+            "wins": "Wins",
+            "tries": "Tries",
+            "experience": "Experience",
+            "mushrooms_average": "Mushrooms (average)",
+            "mushrooms_certain": "Mushrooms (90%)"
+        },
+        "cheats": {
+            "title": "Csalás menü",
+            "subtitle": "Válaszd ki melyik csalást engedélyezed, és szavazz a karakteredről",
+            "enable": "Elérhető csalások",
+            "general": "Általános",
+            "enchantments": "Összes varázslat",
+            "runes": "Maximum rúnák",
+            "pets": "Maximum kisállatok",
+            "potions": "Bájitalok (max 3)",
+            "class": "Osztály változtatás",
+            "keep_original": "Eredeti megtartása"
+        },
+        "simulate_next_info": {
+            "title": "A küszöbön belül nincs legyőzhető kazamata (#{threshold_min} - #{threshold_max} %)",
+            "message#": "Használja az <b>Összes</b> funkciót az összes nyitott kazamata szimulálásához"
+        }
+    },
+    "dungeon_break": {
+        "setup": "Setup",
+        "summary": "Summary",
+        "groups_label": "Dungeon groups",
+        "mushrooms": "Mushrooms to spend",
+        "mushrooms_all": "All",
+        "threshold": "Minimum chance",
+        "simulation": "Threads & Iterations",
+        "simulate": "Simulate",
+        "modifiers": {
+            "enchantments": "Apply enchantments & potions",
+            "equipment": "Apply your equipment to companions",
+            "levels": "Level",
+            "attributes": "Base attributes"
+        },
+        "zones": {
+            "current": {
+                "title": "Current",
+                "description": "Your character and companions as they are now. Edit any value or swap items in the Character tab."
+            },
+            "future": {
+                "title": "Future",
+                "description#": "Changes added on top when you simulate, to see what more levels or gear would get you. Leave as is if you are planning to stop your dungeon pause now. Best used with <a target=\"_blank\" class=\"text-accent hover:underline\" href=\"https://sfsimulator.xyz/\">SFSimulator</a>."
+            },
+            "budget": {
+                "title": "Budget",
+                "description": "How many mushrooms to spend and how likely a fight has to be won to count."
+            },
+            "outcome": {
+                "title": "Outcome",
+                "description": "Remaining counts every floor you have not beaten yet, Beatable only the ones won at or above the minimum chance and paid for by your mushrooms. Untick a world or dungeon to leave it out, open a world card to see its floors, and follow the fight order from the top for the most levels per mushroom."
+            }
+        },
+        "cost": {
+            "label": "Mushroom cost",
+            "average": "On average",
+            "certain": "90% sure"
+        },
+        "tiles": {
+            "remaining": "Remaining levels",
+            "remaining_xp": "Remaining XP",
+            "beatable": "Beatable levels",
+            "beatable_xp": "Beatable XP",
+            "mushrooms": "Mushrooms needed"
+        },
+        "groups": {
+            "light": "Light World",
+            "shadow": "Shadow World",
+            "idols": "Loop of Idols",
+            "twister": "Twister",
+            "sandstorm": "Sandstorm"
+        },
+        "card": {
+            "open": "#{count} dungeons open",
+            "open_locked": "#{count} open · #{locked} locked",
+            "floor": "Floor #{position} of #{total}",
+            "done": "All done",
+            "levels": "lvl",
+            "remaining": "Remaining",
+            "beatable": "Beatable",
+            "mushrooms": "mushrooms",
+            "for": "for #{won} out of #{total} floors",
+            "left": "#{count} floors left"
+        },
+        "table": {
+            "include": "Include #{name} in the plan",
+            "dungeon": "Dungeon",
+            "next": "Next floor",
+            "floors": "Floors",
+            "remaining": "Remaining XP",
+            "beatable": "Beatable XP",
+            "levels": "Lvl",
+            "mushrooms": "Mushrooms",
+            "boss": "##{position} #{name}",
+            "level": "lvl #{level}",
+            "progress": "#{done} done, #{won} of #{total} left beatable",
+            "progress_pending": "#{done} done, #{total} left"
+        },
+        "status": {
+            "win": "Beatable",
+            "budget": "Over budget",
+            "blocked": "Below minimum chance",
+            "never": "Never won",
+            "none": "Not simulated",
+            "locked": "Locked",
+            "rest": "Not possible or not simulated",
+            "pending": "Not simulated yet"
+        },
+        "unlock": {
+            "level": "Level #{level}",
+            "after": "After #{name}",
+            "after_range": "After dungeons #{from}-#{to}",
+            "floors": "#{count} floors of #{name}",
+            "open": "#{name} open",
+            "level_after": "Level #{level}, after #{name}",
+            "level_open": "Level #{level}, #{name} open"
+        },
+        "floors": {
+            "include": "Include in the plan",
+            "floor": "Floor",
+            "level": "Level",
+            "chance": "Win chance",
+            "experience": "XP"
+        },
+        "chart": {
+            "title": "Levels per mushroom",
+            "levels": "levels gained",
+            "mushrooms": "mushrooms spent",
+            "marker": "#{mushrooms} mushrooms · +#{levels} lvl",
+            "description": "Levels gained against mushrooms spent, #{levels} levels for all #{mushrooms} mushrooms",
+            "empty": "Shows up when the simulation finishes.",
+            "nothing": "No floor reaches the minimum chance."
+        },
+        "order": {
+            "title": "Fight order",
+            "subtitle": "#{count} fights, cheapest levels first",
+            "empty": "Shows up when the simulation finishes.",
+            "nothing": "No floor reaches the minimum chance.",
+            "number": "#",
+            "floor": "Floor",
+            "spent": "Mushrooms spent"
+        }
+    },
+    "underworld": {
+        "goblin_pit": "Goblintárna",
+        "goblin_upgrades": "Goblinok fjelesztése",
+        "troll_block": "Trollblock",
+        "troll_upgrades": "Trollok fejlesztése",
+        "keeper": "Őrző",
+        "keeper_upgrades": "Őrző fejlesztése",
+        "shield_mode": "Engedélyezze az alvilági egységeknek a pajzs használatát",
+        "toast": {
+            "start": {
+                "title": "Szimuláció indítása",
+                "message#": "<b>Blokkméret:</b> #{blockSize}<br/><b>Iterációk:</b> #{iterations}<br/><b>Szálak száma:</b> #{blocks}"
+            },
+            "end": {
+                "title": "A szimulációból #{done} / #{total} kész",
+                "message#": "<b>Idő:</b> #{time} másodperc"
+            }
+        }
+    },
+    "analyzer": {
+        "topbar": {
+            "import": "Import",
+            "clear": "Clear",
+            "export": "Export",
+            "options": "Options"
+        },
+        "form": {
+            "fight_group": "Select group",
+            "fight_list": "Select fight",
+            "editable_data": "Editable data"
+        },
+        "group_card": {
+            "fight": "1 fight",
+            "fights": "#{count} fights"
+        },
+        "players": "Players",
+        "damages_and_chances": "Damage & chances",
+        "preview": "Fight preview",
+        "export": "Export fights",
+        "autofill": "Fill editable data in from predefined list",
+        "analyze": "Statistical analysis",
+        "gladiator": "Gladiator not reduced",
+        "armor": "Force armor to maximum value",
+        "clear_changes": "Reset to original state",
+        "simulate": "Open simulator with current data",
+        "table": {
+            "select": "#{index} - #{rounds} rounds - #{nameA} - #{nameB} - Winner: #{winner}",
+            "select_terminated": "Terminated",
+            "rage": "Rage",
+            "attacker": "Attacker",
+            "target": "Target",
+            "type": "Type",
+            "health": "Health left",
+            "damage": "Damage",
+            "damage_base": "Base damage",
+            "terminated": "Fight terminated"
+        },
+        "toast_import_error": {
+            "title": "Import failed",
+            "message": "Ensure that you are importing a valid HAR or fight JSON"
+        },
+        "special_state": {
+            "druid_rage": "Druid is enraged",
+            "berserker_rage": "Berserker is enraged",
+            "bard_song": "Bard has played a song",
+            "necromancer_minion_1": "Summoned Skeleton is affecting the player",
+            "necromancer_minion_2": "Summoned Hound is affecting the player",
+            "necromancer_minion_3": "Summoned Golem is affecting the player",
+            "paladin_stance_1": "Neutral",
+            "paladin_stance_2": "Defensive",
+            "paladin_stance_3": "Offensive",
+            "plague_doctor_tincture": "Tincture is affecting the player",
+            "blood_weaver_pact": "Blood Pact applied",
+            "blood_weaver_revived": "Seal of Death"
+        },
+        "sidebar": {
+            "toggles": {
+                "damages": "Show damage ranges"
+            },
+            "damages": {
+                "weapon1_range_base": "Input range",
+                "weapon2_range_base": "Input range (secondary)",
+                "weapon1_range": "Normal range",
+                "weapon2_range": "Normal range (secondary)",
+                "weapon1_range_critical": "Critical range",
+                "weapon2_range_critical": "Critical range (secondary)",
+                "weapon1_range_swoop": "Swoop range",
+                "weapon1_range_swoop_critical": "Critical swoop range",
+                "weapon1_fist_damage": "Fist damage",
+                "weapon2_fist_damage": "Fist damage (secondary)"
+            },
+            "states": {
+                "druid_rage": "Rage",
+                "paladin_stance_1": "Neutral stance",
+                "paladin_stance_2": "Defensive stance",
+                "paladin_stance_3": "Offensive stance",
+                "bard_song_1": "Song 1",
+                "bard_song_2": "Song 2",
+                "bard_song_3": "Song 3",
+                "necromancer_minion_1": "Skeleton",
+                "necromancer_minion_2": "Hound",
+                "necromancer_minion_3": "Golem",
+                "plague_doctor_throw": "Tincture throw",
+                "plague_doctor_tincture_1": "Tincture round 1",
+                "plague_doctor_tincture_2": "Tincture round 2",
+                "plague_doctor_tincture_3": "Tincture round 3",
+                "blood_weaver_dagger": "Ritual Dagger",
+                "blood_weaver_scythe": "Blood Scythe",
+                "blood_weaver_revived": "Seal of Death"
+            },
+            "chances": {
+                "first_strike": "First strike",
+                "critical": "Critical chance",
+                "skip": "Block / evade chance",
+                "chain": "Extra attack chance",
+                "revive": "Revive chance",
+                "swoop": "Swoop chance",
+                "stance_change": "Stance change chance",
+                "song_1": "Song level 1",
+                "song_2": "Song level 2",
+                "song_3": "Song level 3",
+                "summon": "Summon chance",
+                "minion_1": "Skeleton summoned",
+                "minion_2": "Hound summoned",
+                "minion_3": "Golem summoned",
+                "minion_revive": "Skeleton revive chance",
+                "tincture": "Tincture throw chance",
+                "dagger": "Ritual Dagger chance",
+                "scythe": "Blood Scythe chance"
+            },
+            "longest_chain": "Longest chain",
+            "longest_chain_fight": "Fight #{index}"
+        }
+    },
+    "players": {
+        "gladiator_mode": "A Gladiátor beállításaitól függetlenül 15-ös lesz",
+        "ihof_mode": "IHOF mód: a Gladiátor nem csökken!",
+        "fireball_mode": "Tűzgolyójavítást alkalmaz Háborgó, Démonvadász, Druida és Bárdok számára",
+        "no_attribute_reduction_mode": "Az elsődleges tulajdonságot nem csökkenti az ellenfél védelme",
+        "mode": {
+            "all": "Mindenki mindneki ellen",
+            "attack": "Egy mindenki ellen",
+            "defend": "Mindenki egy ellen",
+            "tournament": "Bajnokság"
+        },
+        "toast": {
+            "start": {
+                "title": "Szimuláció indítása",
+                "message#": "<b>Blokkméret:</b> #{blockSize}<br/><b>Iterációk:</b> #{iterations}<br/><b>Szálak száma:</b> #{blocks}"
+            },
+            "end": {
+                "title": "A szimulációból #{done} / #{total} kész",
+                "message#": "<b>Idő:</b> #{time} másodperc"
+            },
+            "tournament": {
+                "title": "Létra előkészítése",
+                "message#": "<b>Játékosok:</b> #{count}"
+            }
+        }
+    },
+    "guilds": {
+        "gladiator_mode": "A Gladiátor beállításaitól függetlenül 15-ös lesz",
+        "guild1": "Céh A",
+        "guild2": "Céh B",
+        "toast": {
+            "start": {
+                "title": "Szimuláció indítása",
+                "message#": "<b>Iterations:</b> #{iterations}<br/><b>Thread cnt:</b> #{blocks}"
+            },
+            "end": {
+                "title": "Simulation thread #{done} / #{total} finished",
+                "message#": "<b>Idő:</b> #{time} másodperc"
+            }
+        }
+    },
+    "fortress": {
+        "warrior_count": "Warriors",
+        "warrior_level": "Harcos szint",
+        "archer_count": "Íjászok",
+        "archer_level": "Archer Level",
+        "mage_count": "Mages",
+        "mage_level": "Mage Level",
+        "units": {
+            "remaining": "Average remaning units:",
+            "player": "Warriors",
+            "target": "Defenses"
+        }
+    },
+    "hydra": {
+        "footer#": "Based on <a target=\"_blank\" class=\"pointer-events-all\" href=\"https://github.com/Timhot3p/GuildPet\">Timhot3p's GuildPet</a> project.",
+        "player_count": "Player Count",
+        "main": "Main",
+        "side1": "Side 1",
+        "side2": "Side 2",
+        "hydra": "Hydra",
+        "iterations": {
+            "label": "Iterations:",
+            "popup": "Amount of iterations per pet class."
+        },
+        "result": {
+            "health": "#{health}% HP left",
+            "fights_single": "#{count} fight",
+            "fights_multiple": "#{count} fights"
+        },
+        "names": {
+            "1": "Egyfejű Hidra",
+            "2": "Kétfejű Hidra",
+            "3": "Háromfejű Hidra",
+            "4": "Négyfejű Hidra",
+            "5": "Ötfejű Hidra",
+            "6": "Hatfejű Hidra",
+            "7": "Hétfejű Hidra",
+            "8": "Nyolcfejű Hidra",
+            "9": "Kilencfejű Hidra",
+            "10": "Tízfejű Hidra",
+            "11": "Tizenegy fejű Hidra",
+            "12": "Tizenkét fejű Hidra",
+            "13": "Tizenhárom fejű Hidra (Alacsony pontosság)",
+            "14": "Tizennégy fejű Hidra",
+            "15": "Tizenöt fejű Hidra",
+            "16": "Tizenhat fejű Hidra (Alacsony pontosság)",
+            "17": "Tizenhét fejű Hidra (Alacsony pontosság)",
+            "18": "Tizennyolc fejű Hidra",
+            "19": "Tizenkilenc fejű Hidra",
+            "20": "Megszámlálhatatlan fejű Hidra"
+        }
+    },
+    "integration": {
+        "file": "File",
+        "game": "Log in to the game",
+        "search": "Search player...",
+        "search_guild": "Search guild...",
+        "search_world": "Search in #{world}...",
+        "search_server": "Search server...",
+        "choose": "Choose your character",
+        "login": "Log in to the game",
+        "import": "Import a file",
+        "load": {
+            "character": "Load character",
+            "player": "Load player",
+            "guild": "Load guild"
+        },
+        "member": "#{count} member",
+        "members": "#{count} members",
+        "empty": "Nothing imported yet. Log in to the game or import a file to add some.",
+        "no_match": "Nothing matches your search.",
+        "modify": "Modify",
+        "modify_title": "Modify what you load",
+        "tooltip": {
+            "cheats": "Apply modifications to characters",
+            "options": "Configure integration"
+        },
+        "hide": {
+            "label": "Hide from this list",
+            "title": "Are you sure you want to hide this character?",
+            "message": "You will be able to display it again by clicking on the cog icon and removing it from the ignored players and guilds list"
+        }
+    },
+    "simulator": {
+        "paste_target#": "Click here and press <b>CTRL&nbsp;+&nbsp;V</b> to paste into the simulator",
+        "threads": "Simulator threads. Keep this number BELOW your processor core count!",
+        "iterations": "Amount of iterations per thread.",
+        "add": "Add",
+        "save": "Save",
+        "simulate": "Simulate",
+        "fight_as_player": "Fight as this player",
+        "configure": "Szimulátor konfigurálása",
+        "information": "Important notice!",
+        "configure_copy": "Mindenki másolása, beleértve az aktuális konfigurációt is",
+        "configure_insert": "Insert sample data",
+        "configure_insert_custom": "Specify values manually",
+        "configure_log": "Run simulation with logging enabled",
+        "configure_log_file": "Save to file",
+        "configure_log_broadcast": "Open with analyzer",
+        "debug_enable": "Enable debug mode",
+        "debug_disable": "Disable debug mode",
+        "clipboard": {
+            "copy_all": "Mindenki másolása",
+            "paste_mode": "Kapcsolja be a Hozzáadás/Csere beszúrási módot"
+        },
+        "snack_apply_all": "Apply current snack to all players",
+        "snack_apply_all_toast_title": "Snack copy",
+        "snack_apply_all_toast_message": "Snack and snack strength was applied to all player",
+        "win_chance": "Nyerés %",
+        "min_chance": "Min %",
+        "max_chance": "Max %",
+        "avg_chance": "Avg %",
+        "player": "Player",
+        "player_level": "Level #{level}",
+        "toast": {
+            "title": "Simulation finished",
+            "message": "Simulation took #{duration}"
+        }
+    },
+    "editor": {
+        "name": "Név",
+        "class": "Osztály",
+        "level": "Szint",
+        "mask": "Maszk",
+        "instrument": "Hangszer",
+        "armor": "Páncélzat",
+        "health": "Health",
+        "snack": "Snack",
+        "snack_potency": "Snack Strength",
+        "snacks": {
+            "1": "Chocolate Chili Peppers",
+            "2": "Peppermint Chocolate",
+            "3": "Electroshock",
+            "4": "Chili Ice Cream",
+            "5": "Crackling Chewing Gum",
+            "6": "Peppermint Chewing Gum",
+            "7": "Beer Biscuit",
+            "8": "Gingerbread Heart",
+            "9": "Fortune Cookie",
+            "10": "Canned Spinach",
+            "11": "Stone Biscuit",
+            "12": "Organic Granola Bar",
+            "13": "Chocolate Gold Coin",
+            "14": "Protein Shake"
+        },
+        "armor_placeholder": "Páncélzat pontjai",
+        "min": "Min",
+        "min_placeholder": "Tárgy minimum",
+        "max": "Max",
+        "max_placeholder": "Tárgy maximum",
+        "weapon_enchant": "Kritikus",
+        "rune": "Rúna",
+        "portal_damage": "Portál Sebzés",
+        "portal_health": "Portál Életerő",
+        "rune_health": "Életerő Rúna",
+        "block": "Kivédés %",
+        "fire": "Tűz",
+        "cold": "Hideg",
+        "lightning": "Villám",
+        "auto": "Auto",
+        "gladiator": "Gladiator",
+        "life_potion": "Életerő bájital",
+        "hand_enchant": "Shadow of the Cowboy",
+        "smart_change": "Smart class change",
+        "smart_change_unavailable": "Not available in Character mode",
+        "fighters": "Fighters",
+        "mode": {
+            "raw": "Raw",
+            "character": "Character"
+        },
+        "copy": "Copy",
+        "none": "None",
+        "equipment": {
+            "equipment": "Equipment",
+            "swap_mannequin": "Swap with Mannequin",
+            "more": "More options",
+            "reset_all": "Reset to current",
+            "best_all": {
+                "Epic": "Best in slot 3-stat",
+                "EpicAll": "Best in slot 5-stat"
+            },
+            "empty": "Empty",
+            "none": "None",
+            "reset_to": "Change back to #{item}",
+            "details": "Rune, gem and enchantment",
+            "extras_from": "Extras from",
+            "extras_from_description": "Copies its upgrades, gem, rune and enchantment. Fields you change below win over it.",
+            "own_extras": "Its own extras",
+            "no_extras": "No upgrades, gem, rune or enchantment",
+            "copied_from_equipped": "Copied from equipped",
+            "enchanted": "Enchanted",
+            "all_attributes": "All attributes",
+            "rune": "Rune",
+            "gem": "Gem",
+            "enchantment": "Enchantment",
+            "upgrades": "Upgrades",
+            "rune_value": "Rune value",
+            "gem_value": "Gem value",
+            "potions": "Potions",
+            "pets": "Pet bonus",
+            "slot": {
+                "Head": "Helmet",
+                "Body": "Breastplate",
+                "Hand": "Gloves",
+                "Feet": "Boots",
+                "Neck": "Amulet",
+                "Belt": "Belt",
+                "Ring": "Ring",
+                "Misc": "Talisman",
+                "Wpn1": "Weapon",
+                "Wpn2": "Off-hand"
+            },
+            "pool": {
+                "equipped": "Equipped",
+                "backpack": "Backpack",
+                "shop": "Weapon & Magic shop",
+                "dummy": "Mannequin",
+                "best": "Best in slot"
+            },
+            "best": {
+                "Epic": "Best 3-stat Epic",
+                "EpicAll": "Best 5-stat Epic"
+            }
+        }
+    },
+    "endpoint": {
+        "login": "Log in to your S&F Account",
+        "username": "Username",
+        "password": "Password",
+        "capture": {
+            "title": "Also capture",
+            "note": "Your character is always captured",
+            "note_multiple": "Your characters are always captured",
+            "manual": "Manual",
+            "hall_of_fame": "Top 50 HoF",
+            "guild": "Your guild",
+            "friends": "Your friends"
+        },
+        "hall_of_fame": {
+            "title": "Select players or guilds",
+            "search": "Search by name or rank",
+            "players": "Players",
+            "guilds": "Guilds",
+            "selected": "Selected (#{count})",
+            "level": "Level",
+            "loading": "Loading",
+            "empty": "Nothing selected yet",
+            "remove": "Remove #{name}",
+            "kind": {
+                "players": "Player",
+                "guilds": "Guild"
+            },
+            "not_found": {
+                "title": "Nothing found",
+                "message": "No player or guild matches this name or rank."
+            }
+        },
+        "temporary": "Discard capture when page is closed",
+        "remember": "Remember me",
+        "another_account": "Use another account",
+        "cancel": "Cancel",
+        "continue": "Continue",
+        "selection": {
+            "title": "Selection",
+            "one": "One",
+            "multiple": "Multiple"
+        },
+        "step2": {
+            "title": "Loading Endpoint"
+        },
+        "step4": {
+            "title": "Contacting the server for information",
+            "message": "Fetching data"
+        },
+        "step7": {
+            "title": "Select your character",
+            "search": "Search by name or server"
+        },
+        "warnings": {
+            "title": "Some characters could not be fully captured",
+            "entry": "#{player} (#{server}): #{error}",
+            "entry_target": "#{player} (#{server}), #{target}: #{error}"
+        },
+        "user_error": {
+            "title": "Your user name or password is not valid",
+            "message": "Please check your username and password and try again."
+        },
+        "remember_expired": {
+            "title": "Remembered login expired",
+            "message": "Please log in to your S&F Account again."
+        },
+        "errors": {
+            "error_unreachable": "Server cannot be reached",
+            "error_malformed_url": "Server URL is not valid",
+            "error_wrong_pass": "Incorrect password",
+            "error_player_not_found": "Character was not found on the server",
+            "error_sessionid_invalid": "Session expired or interrupted by another device",
+            "error_login_only_with_sf_account_allowed": "You need to login with your account in order to access this character",
+            "error_server_has_been_merged": "You need to login into appropriate fusion server as this server has been merged and is no longer available",
+            "playa_account_login_no_credentials_set": "You need to add an email address to your account in order to log in on other platforms",
+            "playa_account_login_unknown_or_wrong_credentials": "Wrong account name or password",
+            "playa_account_not_active": "Your account is not active",
+            "playa_account_empty": "Your account has no characters",
+            "playa_account_blocked": "Your account has been permanently locked",
+            "playa_account_blocked_temporary": "Your account has been temporarily locked",
+            "an_error_occurred": "Server is not available, please try again later"
+        }
+    },
+    "database": {
+        "open_error": {
+            "title": "Database could not be opened",
+            "message": "Please verify that you are not in incognito mode and your browser supports Indexed DB"
+        },
+        "import_error": "An error has occured while importing file",
+        "fatal_error#": "Your browser does not support all features required by this page!</br>This issue can be also caused by use of private mode.",
+        "update_info": {
+            "title": "A database update is in progress",
+            "message": "Please do not exit the page until loading stops. This may take a while depending on the size of your database."
+        }
+    },
+    "request": {
+        "title": "is requesting your character data",
+        "notice#": "Please select a character that you wish to share with the website.<br>No personal data will be shared!",
+        "access": "Click here to grant this domain access to your characters",
+        "access_hint": "Please note that using ad or tracker blockers might prevent you from loading all of your stored characters",
+        "error": {
+            "title": "Request error",
+            "notice#": "A website has requested your character data but did not specify required parameters"
+        }
+    },
+    "dialog": {
+        "shared": {
+            "cancel": "Cancel",
+            "continue": "Continue",
+            "save": "Save",
+            "close": "Close",
+            "ok": "Ok",
+            "apply": "Apply",
+            "submit": "Submit",
+            "pin": "Disable closing by outside click",
+            "unpin": "Enable closing by outside click"
+        },
+        "backup_reminder": {
+            "title": "Backup Reminder",
+            "message": "Hello. This is a reminder for you to backup your data regularly.<br><br><i>You can disable or change the frequency of this reminder in the settings.</i>",
+            "close": "Close",
+            "save": "Download backup"
+        },
+        "manage_link": {
+            "title": "Manage player / guild merge",
+            "link": {
+                "heading1": "Merge following objects",
+                "heading2": "Into",
+                "warning": "Please note that any <b>script assignments</b> and <b>trackers</b> will be merged into the target object. This action cannot be reversed!"
+            },
+            "unlink": {
+                "heading1": "Split following object",
+                "heading2": "Into",
+                "warning": "Please note that any <b>script assignments</b> and <b>trackers</b> will remain under the source object."
+            }
+        },
+        "dungeons_options": {
+            "title": "Simulator options",
+            "threshold": {
+                "title": "More simulation threshold",
+                "description": "More only keeps floors with a win chance in this range. When a floor falls outside it, the rest of that dungeon is skipped.",
+                "label": "Threshold % - Any dungeon enemy outside this threshold will be skipped",
+                "more": "Additional dungeons in More mode",
+                "more_description": "Include Twister, Sandstorm, Tower or Class dungeons when using the More mode",
+                "include_twister": "Include Twister",
+                "include_sandstorm": "Include Sandstorm",
+                "include_tower": "Include Tower",
+                "include_class_dungeons": "Include Class dungeons"
+            },
+            "limits": {
+                "title": "Simulation limits",
+                "description": "Limit how many floors are simulated when using the Remaining mode",
+                "twister": "Twister",
+                "sandstorm": "Sandstorm"
+            },
+            "precision": "Decimal places shown for the win chance",
+            "image_background": {
+                "label": "Results image background",
+                "dark": "Dark",
+                "white": "White"
+            }
+        },
+        "simulator_options": {
+            "title": "Simulator options",
+            "precision": "Decimal places shown for the win chance"
+        },
+        "analyzer_autofill": {
+            "title": "Available data",
+            "enemies": "Enemies",
+            "players": "Players",
+            "enemy": "Enemy",
+            "player": "Player",
+            "enemy_placeholder": "Select an enemy",
+            "player_placeholder": "Select a player"
+        },
+        "editor_shortcuts": {
+            "title": "Editor shortcuts",
+            "shortcuts": {
+                "ctrl_s": {
+                    "key": "Ctrl + S",
+                    "description": "Save script"
+                },
+                "ctrl_shift_s": {
+                    "key": "Ctrl + Shift + S",
+                    "description": "Save script and return back"
+                },
+                "tab": {
+                    "key": "Tab",
+                    "description": "Add indent to selected lines<br>Move to next field"
+                },
+                "shift_tab": {
+                    "key": "Shift + Tab",
+                    "description": "Remove indent from selected lines<br>Move to previous field"
+                },
+                "ctrl_shift_x": {
+                    "key": "Ctrl + Shift + X",
+                    "description": "Comment or uncomment selected lines"
+                },
+                "ctrl_space": {
+                    "key": "Ctrl + Space",
+                    "description": "Show suggestions"
+                },
+                "ctrl_c": {
+                    "key": "Ctrl + C",
+                    "description": "Copy selection"
+                },
+                "ctrl_v": {
+                    "key": "Ctrl + V",
+                    "description": "Paste"
+                },
+                "ctrl_x": {
+                    "key": "Ctrl + X",
+                    "description": "Cut selection"
+                }
+            }
+        },
+        "script_manual": {
+            "title": "Reference manual",
+            "deprecated": "deprecated",
+            "heading": {
+                "header": "Headers for all characters",
+                "header_protected": "Headers for own guild members",
+                "header_group": "Headers for all guilds",
+                "header_private": "Headers for own characters",
+                "header_scoped": "Accessors for objects",
+                "function": "Functions",
+                "enum": "Enumerations",
+                "constant": "Default constants",
+                "variable": "Variables",
+                "command": "Commands"
+            },
+            "description": {}
+        },
+        "analyzer_options": {
+            "title": "Analyzer Options",
+            "option": {
+                "rage_display_mode": {
+                    "title": "Rage display mode",
+                    "value": {
+                        "decimal": "Decimal",
+                        "percentage": "Percentage",
+                        "fraction": "Fractional"
+                    }
+                },
+                "type_display_mode": {
+                    "title": "Attack type display mode",
+                    "value": {
+                        "text": "Name",
+                        "text_with_id": "Name with ID",
+                        "id": "ID"
+                    }
+                },
+                "base_damage_error_margin": {
+                    "title": "Acceptable base error"
+                },
+                "group_sort": {
+                    "title": "Sort groups by",
+                    "value": {
+                        "default": "Default",
+                        "fight_count": "Fight count",
+                        "fighter_b_level": "Level of player B"
+                    }
+                }
+            }
+        },
+        "fight_statistical_analysis": {
+            "title": "Statistical analysis",
+            "selector": "Filter expression",
+            "count": "Count",
+            "add": "Add new counter",
+            "variables": "Available variables:"
+        },
+        "script_edit": {
+            "title": {
+                "edit": "Edit script",
+                "create": "Add new script"
+            },
+            "name": "Name",
+            "description": "Description",
+            "source": "Content",
+            "tables": "Compatible tables",
+            "content": {
+                "empty": "Empty",
+                "current": "Current editor content"
+            },
+            "category": {
+                "defaults": "Duplicate default script",
+                "clone": "Duplicate existing script"
+            },
+            "error_title": "Warning",
+            "error_name_blank": "Script name may not be blank"
+        },
+        "script_archive": {
+            "title": "Archived scripts",
+            "filter": "Filter by type",
+            "clear": "Delete all items from archive",
+            "copy_toast": "Script has been copied",
+            "unknown": "Unknown",
+            "types": {
+                "all": "Display all changes",
+                "create": "Script created",
+                "overwrite": "Script overwritten by new version",
+                "save": "Script saved",
+                "remove": "Script removed",
+                "discard": "Script changes were discarded"
+            },
+            "item": {
+                "description": "Archived: #{change}. Expires: #{expire}",
+                "temporary": "in temporary mode"
+            }
+        },
+        "script_repository": {
+            "title": "Online scripts",
+            "search": "Search ...",
+            "list_add": "Add published script to your list",
+            "list_add_key": "Code",
+            "list_add_create": "Save as new script",
+            "list_add_accept": "Add to my list",
+            "list": {
+                "about": "Created by #{author}",
+                "about_with_uses": "Created by #{author}; #{uses} uses",
+                "no_description": "No description",
+                "remove": "Remove script from your list",
+                "private": "This script is private",
+                "public": "This script is public",
+                "default": "This script is available to everyone locally",
+                "new": "New!"
+            },
+            "error_fetch": {
+                "title": "There was an error while fetching scripts",
+                "message": "Please wait few moments and try again"
+            }
+        },
+        "statistics_integration_options": {
+            "title": "Statistics Integration Options",
+            "slot": "Database slot",
+            "limit": {
+                "title": "Maximum amount of entries to be displayed",
+                "placeholder": "Use 0 to disable"
+            },
+            "ignored_duration": {
+                "title": "Ignore entries older than",
+                "0": "None",
+                "86400000": "> 1 day",
+                "604800000": "> 1 week",
+                "2592000000": "> 1 month",
+                "7776000000": "> 3 months"
+            },
+            "ignored_identifiers": {
+                "title": "Ignored players and groups"
+            }
+        },
+        "delete_all": {
+            "title": "Delete all",
+            "notice": "Are you sure you want to delete all stored player data?"
+        },
+        "delete_script": {
+            "title": "Remove script",
+            "notice": "Are you sure you want to permanently remove selected script?",
+            "notice_bonus_remote": "<br><br>This will not unpublish your script and you will lose edit access to it!",
+            "notice_bonus_used": "<br><br>This script is currently applied to following tables: #{tables}"
+        },
+        "delete_remote_script": {
+            "title": "Unpublish script",
+            "message": "This action will revoke the code associated with this script and it will be deleted permanently! Are you sure you want to continue?"
+        },
+        "remote_script_verification": {
+            "title": "Script verification",
+            "message": "Your script has to be verified before it is made available in the public repository. By proceeding with this action you will automatically request verification.<br><br>The verification process may take up to several days."
+        },
+        "warning": {
+            "title": "An issue has occured!",
+            "continue": "Continue"
+        },
+        "error": {
+            "title": "A fatal error has occured!",
+            "notice#": "This error might have also been caused by your current profile.<br>Click the revert button below to revert back to default profile.",
+            "refresh": "Click here or refresh the page",
+            "temporary": "Open page in temporary mode",
+            "revert": "Revert back to default profile"
+        },
+        "changelog": {
+            "release": "Release",
+            "continue": "Continue"
+        },
+        "file_edit": {
+            "title": "Edit file",
+            "timestamp": "Timestamp",
+            "cancel": "Cancel",
+            "save": "Save"
+        },
+        "edit_file_tag": {
+            "title": "Edit tags",
+            "current": "Tags",
+            "cancel": "Cancel",
+            "clear": "Remove all tags",
+            "color": {
+                "background": "Background",
+                "foreground": "Foreground",
+                "invalid": "Enter 6 hex digits"
+            },
+            "insert": {
+                "title": "Add new tag",
+                "placeholder": "Tag name",
+                "tooltip": "Add new tag"
+            }
+        },
+        "profile_create": {
+            "title": "Create/Edit profile",
+            "id": "ID",
+            "name": "Name",
+            "slot": "Slot",
+            "index": "Index",
+            "operation": "Operation",
+            "equals": "Equals",
+            "above": "Above",
+            "below": "Below",
+            "between": "Between",
+            "value": "Value",
+            "secondary": "Secondary filter",
+            "cancel": "Cancel",
+            "save": "Save",
+            "default": "Default",
+            "profile": "Profile",
+            "none": "None",
+            "ast": {
+                "primary": "Primary AST expression",
+                "secondary": "Secondary AST expression",
+                "optional": "optional"
+            },
+            "player": {
+                "primary": "Primary filter configuration",
+                "secondary": "Secondary filter configuration"
+            },
+            "group": {
+                "primary": "Primary group filter configuration",
+                "secondary": "Secondary group filter configuration"
+            }
+        },
+        "confirm": {
+            "cancel": "Cancel",
+            "ok": "Ok",
+            "wait_n_seconds": "Wait %1 seconds ..."
+        },
+        "input": {
+            "cancel": "Cancel",
+            "ok": "Ok"
+        },
+        "data_manage": {
+            "cancel": "Cancel",
+            "ok": "Delete",
+            "title": "Are you sure you want to delete these files, players or guilds?",
+            "skip_next": "Do not show next time",
+            "label": {
+                "group": "Following guild(s) will be removed:",
+                "player": "Following player(s) will be removed:",
+                "file": "Following file(s) will be removed:"
+            }
+        },
+        "simulator_debug": {
+            "cancel": "Cancel",
+            "fields": {
+                "CritBase": "Damage multiplier of a critical hit before any bonus.",
+                "CritGladiatorBonus": "Critical damage added for each Gladiator level above the opponent's.",
+                "CritEnchantmentBonus": "Critical damage added when a weapon has the critical hit enchantment.",
+                "Attribute": "Main attribute.",
+                "HealthMultiplier": "Health per Constitution point and level. Also scales the Battlemage fireball against this class.",
+                "WeaponMultiplier": "Scales the minimum weapon damage that comes from the level. Used when the equipped weapon is weaker.",
+                "DamageMultiplier": "Multiplies all damage this class deals.",
+                "MaximumDamageReduction": "Highest damage reduction armor can give, in %.",
+                "MaximumDamageReductionMultiplier": "Multiplies the damage reduction from armor, after the cap.",
+                "SkipChance": "Chance to skip (commonly block or evade) an attack.",
+                "SkipLimit": "Most skips in a row. The count resets when an attack hits.",
+                "SkipType": "What a skip does.",
+                "SkipVariant": "How a skipped attack is shown in fight logs.",
+                "UseBlockChance": "Uses the block chance set on the player instead of the skip chance.",
+                "BypassDamageReduction": "Ignores the opponent's armor.",
+                "BypassSkipChance": "Attacks can't be blocked or evaded.",
+                "BypassSpecial": "Turns off the opponent's class abilities, such as revives, summons and the fireball.",
+                "ReviveChance": "Chance to revive after dying.",
+                "ReviveChanceDecay": "Revive chance lost after each revive.",
+                "ReviveHealth": "Health after the first revive, in % of max health.",
+                "ReviveHealthMin": "Lowest health after a revive, in % of max health.",
+                "ReviveHealthDecay": "Revive health lost after each revive, in % of max health.",
+                "ReviveDamage": "Damage dealt before any revive, in % of normal damage.",
+                "ReviveDamageMin": "Lowest damage dealt after revives, in % of normal damage.",
+                "ReviveDamageDecay": "Damage lost after each revive, in % of normal damage.",
+                "ReviveMax": "Most revives per fight.",
+                "SwoopChance": "Chance of a swoop at the start of the fight. A swoop is an extra attack before the normal one.",
+                "SwoopChanceMin": "Lowest swoop chance.",
+                "SwoopChanceMax": "Highest swoop chance.",
+                "SwoopChanceDecay": "Swoop chance lost after each swoop. A negative value raises it.",
+                "SwoopBonus": "Added to the damage multiplier for a swoop.",
+                "CriticalSwoopBug": "Copies a game bug: a critical swoop adds the critical and swoop bonuses together instead of multiplying them.",
+                "EffectRounds": "Turns between songs. The first song plays on the first turn.",
+                "EffectBaseDuration": "Attacks a song lasts, for song levels 1 to 3.",
+                "EffectBaseChance": "How often each song level is picked, as weights for levels 1 to 3.",
+                "EffectValues": "Damage bonus of a song, for song levels 1 to 3.",
+                "CriticalSongBug": "Copies a game bug: a critical hit during a song adds the critical and song bonuses together instead of multiplying them.",
+                "SummonChance": "Chance to summon a minion when none is out.",
+                "SummonImmediateAttack": "The minion attacks on the turn it is summoned.",
+                "StanceInitial": "Stance at the start of the fight.",
+                "TinctureChance": "Chance to throw a tincture instead of a normal attack, when none is active.",
+                "TinctureReviveBug": "Copies a game bug: when the tincture poison kills an opponent who revives or uses Seal of Death, the normal attack after it keeps the tincture's damage.",
+                "DaggerChance": "Chance of a dagger attack after a normal attack, until Seal of Death is used.",
+                "DaggerSacrifice": "Current health lost on each dagger attack, in %.",
+                "PactStacksMax": "Most Blood Pact stacks. Each dagger attack adds one.",
+                "SealHealth": "Health after Seal of Death revives, in % of max health.",
+                "SealHealthPerStack": "Revive health added for each Blood Pact stack, in % of max health.",
+                "ScytheChance": "Chance of a scythe attack instead of a normal attack after Seal of Death."
+            },
+            "general": "General",
+            "groups": {
+                "Rage": "State the Druid enters for its next turn after evading an attack.",
+                "Summons": "Minions the Necromancer can summon. One is picked at random.",
+                "Stances": "Paladin stances. The Paladin switches through them in order.",
+                "TinctureThrow": "State used for the tincture throw. The Plague Doctor stays in it after a blocked throw until the next throw.",
+                "TinctureRounds": "Plague Doctor states while a tincture is active, by turns left. A landed throw starts at 3 turns left.",
+                "Dagger": "State used for the dagger attack.",
+                "Scythe": "State used for the scythe attack.",
+                "Revived": "State after Seal of Death revives the Blood Weaver."
+            },
+            "items": {
+                "Summons": "Summon #{index}",
+                "TinctureRounds": "Turns left: #{index}"
+            },
+            "ok": "Apply",
+            "opponents": {
+                "bonus": "Bonus (%)",
+                "description": "Changes the damage dealt to each class. The bonus is added to the damage multiplier, then the result is multiplied by the multiplier.",
+                "multiplier": "Multiplier"
+            },
+            "options": {
+                "skip_type": {
+                    "default": "Block or evade the attack",
+                    "control": "Take the opponent's turn"
+                },
+                "skip_variant": {
+                    "none": "None",
+                    "block": "Block",
+                    "evade": "Evade",
+                    "magic": "Magic",
+                    "block_heal": "Block and heal"
+                }
+            },
+            "reset": "Reset all",
+            "reset_field": "Reset to default",
+            "sections": {
+                "stats": "Stats",
+                "skip": "Skip",
+                "ability": "Ability",
+                "bugs": "Bugs",
+                "opponents": "Against classes"
+            },
+            "state_fields": {
+                "Duration": "Turns the minion stays.",
+                "DamageBonus": "Added to the damage multiplier in this state.",
+                "SkipChance": "Chance to block or evade an attack in this state.",
+                "SkipVariant": "How a skipped attack is shown in fight logs in this state.",
+                "CriticalBonus": "Critical damage added in this state.",
+                "CriticalChance": "Highest critical chance in this state.",
+                "CriticalChanceBonus": "Added to the critical chance from Luck in this state, before the cap.",
+                "ReviveCount": "Times the minion can come back.",
+                "ReviveDuration": "Turns the minion stays after coming back.",
+                "ReviveChance": "Chance the minion comes back when its time runs out.",
+                "DamageReductionBonus": "Damage reduction added to armor in this state, in %, before the cap.",
+                "MaximumDamageReductionBonus": "Added to the highest damage reduction from armor in this state, in %.",
+                "StanceChangeChance": "Chance to switch to the next stance at the start of each turn.",
+                "HealMultiplier": "Damage of a blocked attack healed instead, in %."
+            },
+            "title": "Simulator Configuration"
+        },
+        "simulator_custom_preset": {
+            "title": "Add custom preset",
+            "close": "Close",
+            "insert": "Insert preset"
+        }
+    },
+    "attributes": {
+        "tabs": {
+            "gold_exp": "Gold & Experience",
+            "fortress": "Erőd",
+            "underworld": "Underworld",
+            "gold_table": "Gold Table"
+        },
+        "float": {
+            "title": "Character values",
+            "quarters": "Munkások negyede"
+        },
+        "gold": {
+            "title": "Gold",
+            "group": "Guild bonus %",
+            "tower": "Tower bonus %",
+            "mine": "Gem Mine",
+            "pit": "Gold Pit",
+            "pit_cap": "Gold Pit capacity",
+            "pit_hr": "Hourly Gold Pit",
+            "pit_time": "Gold Pit time",
+            "rune": "Item Quality Rune",
+            "reward": "Environmental reward",
+            "guard_hr": "Hourly guard duty",
+            "dice_3": "Dice game (3 of a kind)",
+            "dice_4": "Dice game (4 of a kind)",
+            "dice_5": "Dice game (5 of a kind)",
+            "gem_s": "Small gem",
+            "gem_m": "Medium gem",
+            "gem_l": "Large gem",
+            "pot_10": "10% Potion",
+            "pot_15": "15% Potion",
+            "pot_25": "25% Potion",
+            "pot_w": "Witch Potion",
+            "pot_pm": "Mushroom PoEL",
+            "pot_pg": "Gold PoEL",
+            "scroll": "Witch Scroll",
+            "glass": "Quicksand Hourglass",
+            "glass_10": "10 Quicksand Hourglasses",
+            "calendar_1": "Calendar 1 bar",
+            "calendar_3": "Calendar 3 bars / Locked",
+            "arena": "Arena Max",
+            "reroll": "Fortress Reroll",
+            "tower_reward": "Tower (Level is enemy level)",
+            "twister_reward": "Twister (Level is enemy level)"
+        },
+        "experience": {
+            "title": "Experience",
+            "hydra": "Hydra heads",
+            "academy": "Academy",
+            "academy_hr": "Hourly Academy",
+            "academy_time": "Academy time",
+            "academy_cap": "Academy capacity",
+            "next": "Next level",
+            "arena": "Arena",
+            "daily": "Daily mission",
+            "dungeon": "Dungeon (Level is enemy level)",
+            "twister": "Twister (Level is enemy level)",
+            "wheel_1": "Wheel book",
+            "wheel_2": "Wheel books",
+            "calendar_1": "Calendar 1 book",
+            "calendar_2": "Calendar 2 books",
+            "calendar_3": "Calendar 3 books",
+            "habitat": "Habitat Boss"
+        },
+        "quests": {
+            "title": "Quests (Experimental)",
+            "notice": "* Final values represent smallest quest segment with no enchantments applied.",
+            "album": "Scrapbook %",
+            "group_exp": "Guild XP %",
+            "group_gold": "Guild Gold %",
+            "tower": "Tower",
+            "rune_exp": "Experience Rune",
+            "rune_gold": "Gold Rune",
+            "min_xp": "Minimum XP",
+            "max_xp": "Maximum XP",
+            "min_gold": "Minimum Gold",
+            "max_gold": "Maximum Gold",
+            "enchantment_exp": "XP Enchantment",
+            "enchantment_gold": "Gold Enchantment"
+        },
+        "expeditions": {
+            "title": "Expeditions (Experimental)",
+            "notice": "* Values represent 25 thirst expedition rewards",
+            "album": "Scrapbook %",
+            "group_exp": "Guild XP %",
+            "group_gold": "Guild Gold %",
+            "tower": "Tower",
+            "rune_exp": "Experience Rune",
+            "rune_gold": "Gold Rune",
+            "stars": "Stars",
+            "mount": {
+                "title": "Mount",
+                "none": "None",
+                "pig": "Pig / Cow",
+                "wolf": "Wolf / Horse",
+                "raptor": "Raptor / Tiger",
+                "griffin": "Griffin"
+            },
+            "enchantment_exp": "XP Enchantment",
+            "enchantment_gold": "Gold Enchantment",
+            "xp": "XP (Final)",
+            "gold_chest": "Gold (Chest)",
+            "gold_mid": "Gold (Mid)",
+            "gold": "Gold (Final)"
+        },
+        "misc": {
+            "title": "Miscellaneous",
+            "gate": "Underworld Gate",
+            "torture": "Torture Chamber",
+            "souls": "Souls (Level is enemy level)"
+        },
+        "calc": {
+            "title_at": "Calculate attribute price at",
+            "title_between": "Calculate attribute price between",
+            "attribute": "Attribute",
+            "cost": "Cost",
+            "from": "From",
+            "to": "To"
+        },
+        "gold_table": {
+            "copy": "Copy table",
+            "copy_comma": "Copy table (use comma as decimal separator)",
+            "level": "Attribute / Level",
+            "price": "Attribute Price",
+            "curve": "Gold Curve",
+            "mount": "Griffin",
+            "guard": "Guard Duty / Dice (3)"
+        }
+    },
+    "raids": {
+        "result": "Chance to defeat raid: #{chance}%",
+        "footer#": "Special thanks to Eggman & everyone else who went through the pain of gathering raid data for the greater good",
+        "raids": {
+            "hellevator_1": "HV 1: Highway to Hell",
+            "hellevator_2": "HV 2: Limbo",
+            "hellevator_3": "HV 3: Lust",
+            "hellevator_4": "HV 4: Gluttony",
+            "hellevator_5": "HV 5: Greed",
+            "hellevator_6": "HV 6: Wrath",
+            "hellevator_7": "HV 7: Heresy",
+            "hellevator_8": "HV 8: Violence",
+            "hellevator_9": "HV 9: Fraud",
+            "hellevator_10": "HV 10: Treachery",
+            "hellevator_11": "HV 11: Limbo II",
+            "hellevator_12": "HV 12: Highway to Hell II"
+        }
+    },
+    "hell_raids": {
+        "simulate_floors": "Simulate top floors",
+        "organize": "Auto organize",
+        "simulate_raids": "Simulate raids",
+        "drop": "Drag members here",
+        "raid_chance": "Min. chance in raid",
+        "floor_chance": "Min. chance in Hellevator",
+        "raid_limit": "Raids to clear",
+        "top_floor": "Top floor / Level",
+        "item_level": "Items #{level}",
+        "status": {
+            "beaten": "Floor #{floor}+, #{members}",
+            "lost": "Floor #{floor}+"
+        },
+        "members": {
+            "one": "#{count} member",
+            "many": "#{count} members"
+        },
+        "unallocated": "Unallocated",
+        "setup": {
+            "save": "Save setup",
+            "load": "Load setup",
+            "clear": "Clear setup"
+        },
+        "results": {
+            "copy": "Copy plan",
+            "raid": "Raid #{raid} (#{chance}%): #{members}",
+            "members": "Raid #{raid}: #{members}",
+            "unallocated": "Unallocated: #{members}"
+        }
+    },
+    "portal": {
+        "floor": "Floor",
+        "health": "Portal health",
+        "attacked_today": "Attacked today",
+        "not_beatable": "Not beatable within 4 weeks",
+        "damage": "Damage per attack: #{min}% - #{max}%, #{average}% on average",
+        "empty": "Load a character and press Simulate"
+    },
+    "idle": {
+        "title": "Arena Manager",
+        "topbar": {
+            "suggest": {
+                "0": "Next 1 + BP",
+                "1": "Only next 1",
+                "2": "Only breakpoint"
+            },
+            "number": {
+                "0": "Labeled",
+                "1": "Scientific"
+            }
+        },
+        "table": {
+            "building": "Building",
+            "upgrades": "Upgrades",
+            "level": "Szint",
+            "level_next": "Next Level",
+            "cycle_duration": "Cycle",
+            "cycle_money": "Money per Cycle",
+            "money_share": "Share",
+            "upgrade_money": "Cost",
+            "upgrade_estimation": "Estimation",
+            "money_spent": "Spent money",
+            "money_1h": "1 Hour",
+            "money_8h": "8 Hours",
+            "money_1d": "1 Day",
+            "money_7d": "7 Days",
+            "runes": "Runes"
+        },
+        "building": {
+            "seat": "Seat",
+            "popcorn_stand": "Popcorn Stand",
+            "parking_lot": "Parking Lot",
+            "trap": "Trap",
+            "drinks": "Drinks",
+            "deadly_trap": "Deadly Trap",
+            "vip_seat": "VIP Seat",
+            "snacks": "Snacks",
+            "straying_monsters": "Straying Monsters",
+            "toilet": "Toilet"
+        },
+        "upgrades": {
+            "0": "None",
+            "1": "Speed",
+            "2": "Gold",
+            "3": "Both",
+            "4": "Platinum"
+        }
+    },
+    "blacksmith": {
+        "item": {
+            "type": "Type",
+            "value": "Attribute",
+            "double": "Mage or Scout weapon?",
+            "types": {
+                "normal_1": "Normal (1 attribute)",
+                "normal_2": "Normal (2 attributes)",
+                "epic_3": "Epic (3 attributes)",
+                "epic_5": "Epic (5 attributes)"
+            }
+        },
+        "table": {
+            "total": "Total",
+            "bonus": "Bonus",
+            "lost": "Lost",
+            "reclaimable": "Reclaimable",
+            "required": "Required",
+            "invalid": "Please insert valid attribute value"
+        }
+    },
+    "validations": {
+        "empty": "This field is required",
+        "number_min": "Value has to be at least #{min}",
+        "number_max": "Value has to be at most #{max}"
+    },
+    "inventory": {
+        "tab": {
+            "inventory": "Inventory",
+            "resources": "Resources"
+        },
+        "section": {
+            "equipped": "Equipped items",
+            "backpack": "Backpack",
+            "player": "Player",
+            "shops": "Weapon & Magic shop",
+            "dummy": "Mannequin",
+            "storage": "Backpack",
+            "overview": "Overview",
+            "summary": "Summary"
+        },
+        "flip": "Flip All",
+        "ignore_gems": "Ignore gems",
+        "ignore_upgrades": "Ignore upgrades",
+        "tag": {
+            "enchanted": "Enchanted",
+            "washed": "Washed",
+            "socketed": "Socketed"
+        },
+        "rune_suffix": {
+            "1": "of Wealth",
+            "2": "of Epic Attraction",
+            "3": "of Quality",
+            "4": "of Knowledge",
+            "5": "of Health",
+            "6": "of Fire",
+            "7": "of Ice",
+            "8": "of Lightning",
+            "9": "of Elements",
+            "10": "of Fire",
+            "11": "of Ice",
+            "12": "of Lightning"
+        },
+        "item": {
+            "damage": "Damage range",
+            "upgrades": "Upgrades",
+            "sell": "Sell:",
+            "dismantle": "Dismantle:",
+            "upgrade": "Upgrade:",
+            "transmog": "T:"
+        },
+        "comparison": {
+            "no_rune": "No rune",
+            "no_socket": "No socket",
+            "empty_socket": "Empty Socket"
+        },
+        "stat": {
+            "health": "Health",
+            "armor": "Armor",
+            "reduction": "Max Reduction Level",
+            "range_min": "Minimum Range",
+            "range_max": "Maximum Range",
+            "range_average": "Average Range",
+            "critical": "Max Crit Chance Level",
+            "damage_min": "Minimum Damage",
+            "damage_max": "Maximum Damage",
+            "damage_average": "Average Damage"
+        },
+        "summary": {
+            "current": "Current resources",
+            "sold": "Sold resources",
+            "dismantled": "Dismantled resources",
+            "spendable": "Spendable resources",
+            "used": "Used resources"
+        }
+    },
+    "scrapbook": {
+        "tab": {
+            "items": "Items",
+            "legendaries": "Legendaries"
+        },
+        "unlock_level": "Unlock level",
+        "shared": "Shared",
+        "group": {
+            "normal": "Normal",
+            "epic": "Epic"
+        },
+        "note": {
+            "toilet": "Toilet",
+            "easter": "Easter event",
+            "halloween": "Halloween event",
+            "christmas": "Christmas event",
+            "twister_100": "Twister 100+",
+            "twister_250": "Twister 250+",
+            "twister_500": "Twister 500+",
+            "birthday": "S&F Birthday event",
+            "valentines": "Valentines event",
+            "football": "Football event",
+            "twitch": "Twitch drops",
+            "samurai": "Samurai event",
+            "bbq": "BBQ event",
+            "gloom": "Gloom event",
+            "viking": "Viking event"
+        },
+        "filter": {
+            "search": "Search",
+            "status": "Status",
+            "worn_by": "Worn by",
+            "any_class": "Any class",
+            "item_class": "Item class",
+            "kind": "Kind",
+            "rarity": "Rarity",
+            "origin": "Source"
+        },
+        "status": {
+            "missing": "Missing",
+            "collected": "Collected",
+            "marked": "Marked",
+            "all": "All"
+        },
+        "origin": {
+            "regular": "Regular",
+            "toilet": "Toilet",
+            "event": "Events",
+            "twister": "Twister",
+            "easter": "Easter",
+            "halloween": "Halloween",
+            "christmas": "Christmas",
+            "birthday": "Birthday",
+            "valentines": "Valentines",
+            "football": "Football",
+            "twitch": "Twitch",
+            "samurai": "Samurai",
+            "bbq": "BBQ",
+            "gloom": "Gloom",
+            "viking": "Viking",
+            "twister_100": "100+",
+            "twister_250": "250+",
+            "twister_500": "500+"
+        },
+        "empty": "This character has no scrapbook data.",
+        "nothing": "No items match these filters."
+    },
+    "build_planner": {
+        "tab": {
+            "fortress": "Fortress",
+            "underworld": "Underworld"
+        },
+        "reset": "Reset",
+        "add": "Add #{name}",
+        "insert": "Insert here",
+        "remove": "Remove step",
+        "build": "Build",
+        "skip": "Skip",
+        "resources": "Resources",
+        "max": "Max",
+        "needs": "Needs #{building} #{level}",
+        "removed": {
+            "title": "Steps removed",
+            "message": "#{count} steps can't be built anymore",
+            "message_one": "#{count} step can't be built anymore"
+        },
+        "copy_image": "Copy as image",
+        "save_image": "Save as image",
+        "copy_image_toast": {
+            "title": "Copy",
+            "message": "Image has been copied"
+        },
+        "link_error": {
+            "title": "Plan not loaded",
+            "message": "This link doesn't contain a Build Planner plan"
+        }
+    },
+    "bestiary": {
+        "groups": {
+            "light": "Light World",
+            "shadow": "Shadow World",
+            "tower": "Tower",
+            "idols": "Loop of Idols",
+            "twister": "Twister",
+            "sandstorm": "Sandstorm",
+            "portal": "Demon's Portal",
+            "class": "Class World",
+            "expeditions": "Expeditions"
+        },
+        "back": "Back",
+        "switch_shadow": "Switch to Shadow World",
+        "switch_light": "Switch to Light World",
+        "search": "Search",
+        "search_placeholder": "Search #{name}",
+        "level": "Level #{level}",
+        "health": "Health",
+        "weapon_range": "Weapon Range",
+        "copy": "Copy for simulator",
+        "rewards": {
+            "gold": "Gold",
+            "item": "Item",
+            "item_epic": "Epic item",
+            "item_epic_universal": "Epic item",
+            "wood": "Wood",
+            "stone": "Stone",
+            "metal": "Metal",
+            "arcane": "Arcane splinters",
+            "fruit_basket": "Fruit basket",
+            "any_class": "Any class"
+        },
+        "experience": "XP",
+        "footer#": "Special thanks to Milado"
+    }
+}

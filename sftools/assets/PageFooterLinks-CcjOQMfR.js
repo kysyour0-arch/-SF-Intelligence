@@ -1,0 +1,2 @@
+import{An as e,Dn as t,Gn as n,In as r,Ln as i,Nn as a,cn as o,dr as s,nr as c}from"./pages-DYQKoNoC.js";import{n as l,t as u}from"./FooterLink-Hnwihknv.js";var d=[`innerHTML`],f=i({name:`PageFooterLinks`,__name:`PageFooterLinks`,setup(i){let f=o(`index.footer`);return(i,o)=>(n(),a(t,null,[r(u,{icon:`basket-shopping`,href:`https://home.sfgame.net`},{default:c(()=>[e(`span`,{innerHTML:s(f)(`webshop#`)},null,8,d)]),_:1}),r(l)],64))}});export{f as t};
+//# sourceMappingURL=PageFooterLinks-CcjOQMfR.js.map

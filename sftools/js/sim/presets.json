@@ -1,0 +1,134 @@
+[
+  {
+    "name": "Generic - Level 500",
+    "suffix": "no span",
+    "data": {
+      "Armor": 50000,
+      "Level": 500,
+      "Strength": {
+        "Total": 100000
+      },
+      "Dexterity": {
+        "Total": 4000
+      },
+      "Intelligence": {
+        "Total": 4000
+      },
+      "Constitution": {
+        "Total": 100000
+      },
+      "Luck": {
+        "Total": 30000
+      },
+      "Dungeons": {
+        "Player": 50,
+        "Group": 50
+      },
+      "Fortress": {
+        "Gladiator": 0
+      },
+      "Potions": {
+        "Life": 25
+      },
+      "Runes": {
+        "Health": 15,
+        "ResistanceCold": 75,
+        "ResistanceFire": 75,
+        "ResistanceLightning": 75
+      },
+      "Items": {
+        "Hand": {
+          "HasEnchantment":false
+        },
+        "Wpn1": {
+          "AttributeTypes": {
+            "2": 40
+          },
+          "Attributes": {
+            "2": 60
+          },
+          "DamageMax": 1400,
+          "DamageMin": 1400,
+          "HasEnchantment":true
+        },
+        "Wpn2": {
+          "AttributeTypes": {
+            "2": 0
+          },
+          "Attributes": {
+            "2": 0
+          },
+          "DamageMax": 0,
+          "DamageMin": 0,
+          "HasEnchantment": true
+        }
+      }
+    }
+  },
+  {
+    "name": "Generic - Level 500 (Max Range)",
+    "suffix": "max span",
+    "data": {
+      "Armor": 50000,
+      "Level": 500,
+      "Strength": {
+        "Total": 100000
+      },
+      "Dexterity": {
+        "Total": 4000
+      },
+      "Intelligence": {
+        "Total": 4000
+      },
+      "Constitution": {
+        "Total": 100000
+      },
+      "Luck": {
+        "Total": 30000
+      },
+      "Dungeons": {
+        "Player": 50,
+        "Group": 50
+      },
+      "Fortress": {
+        "Gladiator": 0
+      },
+      "Potions": {
+        "Life": 25
+      },
+      "Runes": {
+        "Health": 15,
+        "ResistanceCold": 75,
+        "ResistanceFire": 75,
+        "ResistanceLightning": 75
+      },
+      "Items": {
+        "Hand": {
+          "HasEnchantment":false
+        },
+        "Wpn1": {
+          "AttributeTypes": {
+            "2": 40
+          },
+          "Attributes": {
+            "2": 60
+          },
+          "DamageMax": 2100,
+          "DamageMin": 700,
+          "HasEnchantment":true
+        },
+        "Wpn2": {
+          "AttributeTypes": {
+            "2": 0
+          },
+          "Attributes": {
+            "2": 0
+          },
+          "DamageMax": 0,
+          "DamageMin": 0,
+          "HasEnchantment": true
+        }
+      }
+    }
+  }
+]

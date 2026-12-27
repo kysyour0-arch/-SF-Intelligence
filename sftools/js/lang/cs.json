@@ -1,0 +1,2586 @@
+{
+    "general": {
+        "no": "Ne",
+        "yes": "Ano",
+        "none": "Žádný",
+        "min": "Min",
+        "max": "Max",
+        "class1": "Válečník",
+        "class2": "Kouzelník",
+        "class3": "Průzkumník",
+        "class4": "Nájemný vrah",
+        "class5": "Bojový Mág",
+        "class6": "Berserk",
+        "class7": "Lovec démonů",
+        "class8": "Druid",
+        "class9": "Bard",
+        "class10": "Nekromant",
+        "class11": "Paladin",
+        "class12": "Morový doktor",
+        "class13": "Krvavý mág",
+        "mask0": "Orel",
+        "mask1": "Medvěd",
+        "mask2": "Kočka",
+        "instrument0": "Harfa",
+        "instrument1": "Loutna",
+        "instrument2": "Flétna",
+        "life_potion": "Lektvar nesmrtelnosti",
+        "attribute1": "Síla",
+        "attribute2": "Obratnost",
+        "attribute3": "Inteligence",
+        "attribute4": "Výdrž",
+        "attribute5": "Štěstí",
+        "potion1": "Síla",
+        "potion2": "Obratnost",
+        "potion3": "INteligence",
+        "potion4": "Výdrž",
+        "potion5": "Štěstí",
+        "potion6": "Život",
+        "rank1": "Vůdce",
+        "rank2": "Důstojník",
+        "rank3": "Člen",
+        "rank4": "Pozvaný",
+        "level": "Úroveň",
+        "gold": "Zlato",
+        "wood": "Dřevo",
+        "stone": "Kámen",
+        "souls": "Duše",
+        "time": "Čas",
+        "gem": "Drahokam",
+        "fight": "Souboj",
+        "wood_cap": "Kapacita dřeva",
+        "stone_cap": "Kapacita kamení",
+        "buildings": {
+            "time": "Trvání",
+            "hourly": "Produkce za hod.",
+            "capacity": "Kapacita",
+            "full": "Plné za",
+            "storage": "Celková kapacita",
+            "lure_count": "Nalákání",
+            "lure_bonus": "Bonus k nalákání",
+            "knights": "Síň Rytířů",
+            "goblins": "Skřeti",
+            "trolls": "Trolové",
+            "warriors": "Vojáci",
+            "archers": "Lukostřelci",
+            "mages": "Kouzelníci",
+            "backpack_size": "Velikost batohu",
+            "critical_bonus": "Kritický Bonus",
+            "thirst_free": "Denní touha zdarma",
+            "thirst_usable": "Kapacita denní touhy",
+            "fortress1": "Pevnost",
+            "fortress2": "Dělnická ubikace",
+            "fortress3": "Dřevorubecká chýše",
+            "fortress4": "Kamenolom",
+            "fortress5": "Důl na drahokamy",
+            "fortress6": "Akademie",
+            "fortress7": "Lučištnický spolek",
+            "fortress8": "Kasárny",
+            "fortress9": "Magická věž",
+            "fortress10": "Pokladnice",
+            "fortress11": "Kovárna",
+            "fortress12": "Opevnění",
+            "underworld1": "Srdce temnoty",
+            "underworld2": "Brána do podsvětí",
+            "underworld3": "Zlatý důl",
+            "underworld4": "Extraktor duší",
+            "underworld5": "Skřetí jáma",
+            "underworld6": "Mučírna",
+            "underworld7": "Gladiátor cvičitel",
+            "underworld8": "Trolí blokáda",
+            "underworld9": "Aventuromat",
+            "underworld10": "Správce"
+        },
+        "reduction": "Redukce",
+        "race1": "Člověk",
+        "race2": "Elf",
+        "race3": "Trpaslík",
+        "race4": "Gnóm",
+        "race5": "Ork",
+        "race6": "Temný Elf",
+        "race7": "Goblin",
+        "race8": "Démon",
+        "gender1": "Muž",
+        "gender2": "Žena",
+        "attack0": "Běžný",
+        "attack1": "Kritický",
+        "attack2": "Katapult",
+        "attack10": "Tajemná kometa",
+        "attack11": "Vyvolání Nemrtvé bytosti",
+        "attack12": "Nemrtvá bytost",
+        "attack13": "Střemhlavý útok",
+        "attack14": "Záchrana",
+        "attack15": "Kritický zásah Nemrtvé bytosti",
+        "attack16": "Kritický zásah Střemhlavým útokem",
+        "attack17": "Tincture Throw",
+        "attack18": "Tincture Throw Critical",
+        "attack19": "Poison",
+        "attack20": "Poison Critical",
+        "attack21": "Ritual Dagger",
+        "attack22": "Ritual Dagger Critical",
+        "attack23": "Seal of Death",
+        "attack24": "Blood Scythe",
+        "attack25": "Blood Scythe Critical",
+        "attack100": "Normální",
+        "attack101": "Kritický zásah",
+        "defense3": "Blok",
+        "defense4": "Úhyb",
+        "defense5": "Magický blok",
+        "defense6": "Blok a léčení",
+        "gt_background1": "Zlato",
+        "gt_background2": "Stříbrný",
+        "gt_background3": "Bronz",
+        "item1": "Zbraň",
+        "item2": "Štít",
+        "item3": "Zbroj",
+        "item4": "Boty",
+        "item5": "Rukavice",
+        "item6": "Helma",
+        "item7": "Opasek",
+        "item8": "Náhrdelník",
+        "item9": "Prsten",
+        "item10": "Talisman",
+        "item11": "Klíč",
+        "item12": "Lektvar",
+        "item13": "Album",
+        "item14": "Svitek",
+        "item15": "Drahokam",
+        "item16": "Vejce",
+        "item17": "Přesýpací hodiny",
+        "item18": "Srdce",
+        "item19": "Kolo",
+        "rune1": "Zlato",
+        "rune2": "Šance na epik",
+        "rune3": "Kvalita předmětu",
+        "rune4": "Zkušenosti",
+        "rune5": "Životy",
+        "rune6": "Odolnost proti ohni",
+        "rune7": "Odolnost proti chladu",
+        "rune8": "Odolnost proti blesku",
+        "rune9": "Celková odolnost",
+        "rune10": "Odolnost proti ohni",
+        "rune11": "Poškození chladem",
+        "rune12": "Poškození bleskem",
+        "action0": "Neaktivní",
+        "action1": "Pracuji",
+        "action2": "Právě na cestě",
+        "action3": "Podzemí",
+        "gem1": "Síla",
+        "gem2": "Obratnost",
+        "gem3": "Inteligence",
+        "gem4": "Výdrž",
+        "gem5": "Štěstí",
+        "gem6": "Černá",
+        "gem7": "Legendární",
+        "companion1": "Bert",
+        "companion2": "Marek",
+        "companion3": "Kunigunda",
+        "companion1_full": "Bert hráče #{player}",
+        "companion2_full": "Marek hráče #{player}",
+        "companion3_full": "Kunigunda hráče #{player}",
+        "dungeon_shadow": "Stinný",
+        "dungeon_yourself": "Ty"
+    },
+    "index": {
+        "toggle": "Zobrazit autory",
+        "manage": "Manage favorites",
+        "manage_done": "Done managing favorites",
+        "author": "#{author}'s",
+        "groups": {
+            "simulators": "Game simulators",
+            "planning": "Planning & management",
+            "community": "Community tools",
+            "info": "Info"
+        },
+        "roles": {
+            "admin": "Někdo se spoustou volného času",
+            "helper": "Pomocníci - Výzkum, Testování, Feedback, atp.",
+            "tester": "Testeři",
+            "wiki": "Vedoucí Wiki",
+            "translator": "Překladači",
+            "mention": "Ostatní zmínky"
+        },
+        "footer": {
+            "beta": "Podívejte se na veřejnou beta verzi",
+            "kofi": "Dejte Marovi nějaké houby",
+            "crowdin": "Pomozte nám s překladem",
+            "webshop#": "Použijte kód <b class=\"text-white\">SFTOOLS</b> v Webshopu",
+            "notice#": "Distribuováno <b>JAK JE</b>. Tato stránka není žádným způsobem spojena s <b>Playa Games</b>."
+        },
+        "stats": {
+            "title": "Statistiky",
+            "desc": "Track and visualise progress through your character scans"
+        },
+        "wiki": {
+            "title": "Wiki",
+            "desc": "Learn how to build your own Statistics tables and more"
+        },
+        "inventory": {
+            "title": "Manažer inventáře",
+            "desc": "Compare items from your backpack and the shops with your gear"
+        },
+        "scrapbook": {
+            "title": "Album",
+            "desc": "See what is missing from your Scrapbook"
+        },
+        "dungeon_break": {
+            "title": "Dungeon Break",
+            "desc": "See what you can reach after ending your dungeon pause"
+        },
+        "build_planner": {
+            "title": "Build Planner",
+            "desc": "Plan your Fortress and Underworld builds step by step"
+        },
+        "bestiary": {
+            "title": "Bestiář",
+            "desc": "Browse through all dungeon and expedition enemies"
+        },
+        "hell_raids": {
+            "title": "Hell Raid Planner",
+            "desc": "Split your guild to defeat as many Hellevator raids as possible"
+        },
+        "portal": {
+            "title": "Solo Portal Simulator",
+            "desc": "See how many days you need to beat a portal"
+        },
+        "idle": {
+            "title": "Manažer arény",
+            "desc": "See how to optimize your Arena Manager progress"
+        },
+        "calendar": {
+            "title": "Kalendář mažlíčků",
+            "desc": "See which pets you can catch and on which days"
+        },
+        "simulator": {
+            "title": "Bojový Simulátor",
+            "desc": "See what chances players have against each other"
+        },
+        "guilds": {
+            "title": "Cechovní simulátor ",
+            "desc": "Simulate attacks between two guilds"
+        },
+        "pets": {
+            "title": "Simulátor mazlíčků",
+            "desc": "See what chances your pets have against habitats"
+        },
+        "dungeons": {
+            "title": "Simulátor podzemí",
+            "desc": "See what your chances are to defeat dungeons"
+        },
+        "underworld": {
+            "title": "Simulátor Podsvětí",
+            "desc": "See chances of your Underworld units against another player"
+        },
+        "analyzer": {
+            "title": "Analyzátor soubojů",
+            "desc": "Load fights from a file and see every hit in detail"
+        },
+        "attributes": {
+            "title": "Zlato a Zkušenosti",
+            "desc": "Look up gold and XP rewards and costs at any level"
+        },
+        "blacksmith": {
+            "title": "Vylepšení kováře",
+            "desc": "Find out what upgrading an item costs and what you get back"
+        },
+        "hydra": {
+            "title": "Simulator hydry",
+            "desc": "Find the best guild pet class against Hydra"
+        },
+        "fortress": {
+            "title": "Simulátor Pevnosti",
+            "desc": "See what chances units have to raid a fortress"
+        },
+        "changelog": {
+            "title": "Seznam změn",
+            "desc": "See what changed in each SFTools update"
+        },
+        "sf_discord": {
+            "title": "Official Discord",
+            "desc": "Join the official Shakes & Fidget Discord server"
+        },
+        "sf_tavern": {
+            "title": "S&F's Tavern",
+            "desc": "See a huge library of guides and chat with other players"
+        },
+        "hellevator": {
+            "title": "Simulátor Hellevatoru",
+            "desc": "Check how many Hellevator floors you can beat"
+        },
+        "raids": {
+            "title": "Simulátor Nájezdu",
+            "desc": "Simulate your guild's chance to beat a raid"
+        },
+        "hellevator_rewards": {
+            "title": "Hellevator",
+            "desc": "See the rewards and enemy stats of every Hellevator floor"
+        },
+        "smith_simulator": {
+            "title": "Smith Simulator",
+            "desc": "Simulate dismantling and upgrading items at the Blacksmith"
+        },
+        "portrait_maker": {
+            "title": "Portrait Maker",
+            "desc": "Design a custom portrait for your character"
+        },
+        "top_list": {
+            "title": "Top List",
+            "desc": "Browse Hall of Fame scans and compare players over time"
+        },
+        "sf_poradnik": {
+            "title": "SF Poradnik",
+            "desc": "Read guides and tips for every part of the game"
+        },
+        "rune_bonuses": {
+            "title": "Rune Bonuses",
+            "desc": "See how many runes you need for each rune bonus"
+        },
+        "gold_pit": {
+            "title": "Gold Pit",
+            "desc": "Calculate Gold Pit production and plan for the gold event"
+        },
+        "ld_gadget": {
+            "title": "LD Gadget",
+            "desc": "Calculate the damage you can take in the Legendary Dungeon"
+        },
+        "enfants_du_chaos": {
+            "title": "Enfants du Chaos",
+            "desc": "Read French guides, enemy sheets and item lists"
+        },
+        "sfsimulator": {
+            "title": "SFSimulator",
+            "desc": "Simulate how your character progresses over time"
+        },
+        "aura_calculator": {
+            "title": "Aura Calculator",
+            "desc": "Calculate the mana and days you need to reach Aura 400"
+        },
+        "guide_hub": {
+            "title": "S&F Guide Hub",
+            "desc": "Guides, calculators and infographics"
+        }
+    },
+    "404": {
+        "title": "404",
+        "text": "Co hledáte neexistuje"
+    },
+    "terms": {
+        "title": "Obchodních podmínkách",
+        "button": {
+            "accept_full": "Rozumím a přijímám tyto podmínky"
+        }
+    },
+    "stats": {
+        "topbar": {
+            "temporary_flag": "Dočasné",
+            "players_grid": "Hráči",
+            "players": "Procházet",
+            "groups_grid": "Cechy",
+            "groups": "Prohlédnout (Cechy)",
+            "scripts": "Skripty",
+            "files": "Soubory",
+            "settings": "Nastavení",
+            "temporary": "Dočasná relace",
+            "changelog": "Seznam změn",
+            "profile": "Profily"
+        },
+        "files": {
+            "titles": {
+                "filters": "Filtry",
+                "io": "Import / Export"
+            },
+            "timestamp": "Datum",
+            "timestamps": "Datumy",
+            "prefix": "Prefix",
+            "name": "Jméno",
+            "type": "Typ",
+            "group": "Cech",
+            "groups": "Cechy",
+            "players": "Hráči",
+            "version": "Verze",
+            "import": {
+                "file": "Načíst ze souboru",
+                "shared": "Načíst sdílený soubor",
+                "game": "Načíst ze hry"
+            },
+            "export": {
+                "all": "Exportovat vše",
+                "selected": "Exportovat vybrané"
+            },
+            "selected": {
+                "text": "položek vybráno",
+                "no": "0"
+            },
+            "hide": {
+                "label": "Skrýt",
+                "tooltip": "Funguje rozdílně v jednoduchém a pokročilém módu!",
+                "migrate": "Skrýt soubory bez vididelných hráčů"
+            },
+            "merge": {
+                "selected": "Sloučit vybrané"
+            },
+            "delete": {
+                "all": "Smazat vše",
+                "selected": "Smazat vybrané"
+            },
+            "options": {
+                "title": "Nastavení",
+                "advanced": "Zobrazit pokročilý seznam",
+                "advanced_title": "Spravovat hrýče a skupiny jednotlivě",
+                "hidden": "Zobrazit skryté položky",
+                "export_public_only": "Exportovat pouze veřejná data",
+                "export_public_only_title": "Všechny exporty z tohoto webu budou obsahovat pouze veřejná data (žádná soukromá data nebudou zahrnuta)",
+                "export_bundle_groups": "Balíček skupin s hráči",
+                "export_bundle_groups_title": "Zahrnuje skupiny pro každého vybraného hráče při exportu prostřednictvím pokročilého seznamu souborů"
+            },
+            "tags": {
+                "single": "Štítek",
+                "multiple": "Tagy",
+                "all": "Vše",
+                "none": "Žádné"
+            },
+            "filters": {
+                "any": "Vše",
+                "none": "Žádný",
+                "n_unique": "unikátních",
+                "expression": "AST výraz",
+                "expression_placeholder": "Tvůj AST výraz",
+                "timestamp": "Datum",
+                "player": "Hráč",
+                "group": "Cech",
+                "prefix": "Prefix",
+                "tags": "Tagy",
+                "type": "Typ",
+                "ownership": "Vlastnictví",
+                "ownership_all": "Zobrazit vše",
+                "ownership_own": "Zobrazit pouze vlastní",
+                "ownership_other": "Zobrazit jen ostatní",
+                "hidden": "Skryté"
+            },
+            "online": {
+                "title": "Sdílení souborů",
+                "prompt": "Vlož svůj kód:",
+                "invalid": "Tento kód není platný!",
+                "cancel": "Zrušit",
+                "ok": "Ok"
+            }
+        },
+        "copy": {
+            "image": "Uložit jako obrázek",
+            "csv": "Uložit jako CSV",
+            "basic": "Kopírovat tabulku",
+            "fight": "Kopírovat tabulku pro simulátory",
+            "player": "Kopírovat",
+            "player_companions": "Kopírovat s pomocníky"
+        },
+        "context": {
+            "title": "Použít akci na vybrané položky",
+            "hide": "Zobrazit / Skrýt",
+            "remove": "Smazat",
+            "remove_current": "Remove current entry permanently",
+            "link_players": "Sloučit / rozdělit postavy",
+            "link_groups": "Sloučit / rozdělit cechy",
+            "unselect": "Zrušit výběr všech položek"
+        },
+        "profiles": {
+            "players": "Hráči",
+            "groups": "Cechy",
+            "primary": "Hlavní filtr",
+            "secondary": "Vedlejší filtr",
+            "none": "Žádný",
+            "create": "Vytvořit nový profil",
+            "between": "mezi",
+            "and": "a"
+        },
+        "filters": {
+            "types": {
+                "players": "Filtrovat hráče podle serveru, třídy, klanu a/nebo uživatelského jména",
+                "groups": "Filtrovat skupiny podle serveru nebo jména"
+            }
+        },
+        "query": {
+            "clear": "Clear the filter",
+            "history": "Starred and recent filters",
+            "info": "Filter syntax",
+            "shortcut": "Ctrl + Mezerník",
+            "starred": "Oblíbené",
+            "recent": "Nedávné",
+            "starred_empty": "Star a recent filter to keep it here.",
+            "recent_empty": "Press Enter in the field to keep a filter here.",
+            "star": "Star this filter",
+            "unstar": "Remove the star",
+            "keys": {
+                "class": "Class is one of these, separated by commas",
+                "name": "Name contains one of these, \"Name\" is exact",
+                "guild": "Guild name contains one of these, \"Name\" is exact",
+                "server": "Server contains one of these, \"Server\" is exact",
+                "tag": "Has one of these tags",
+                "eval": "One of these table script expressions is true",
+                "sort": "Sort by a header or table script expression, - for highest first",
+                "first": "Only the first n entries",
+                "latest": "Only entries from the selected snapshot",
+                "hidden": "Show hidden entries too",
+                "own": "Only your own entries",
+                "recalculate": "Force recalculation of global variables",
+                "columns": "Show these headers instead of the table script",
+                "template": "Show an online template by its code",
+                "others": "Show entries of other characters too",
+                "all": "Show hidden entries and other characters too"
+            }
+        },
+        "scripts": {
+            "settings": "Skripty",
+            "name": "Aktuálně upravovaný skript",
+            "list": "Vybrat skript",
+            "list_add": "Přidat nový skript",
+            "list_search": "Hledat dostupné skripty...",
+            "target": "Aktuální tabulka",
+            "script": "Aktuální skript",
+            "quick_swap": "Rychlá výměna skriptu",
+            "targets": {
+                "none": "Žádný"
+            },
+            "targets_category": {
+                "default": "Výchozí",
+                "existing": "Přiřazené tabulky"
+            },
+            "tooltip": {
+                "pin": "Připnout skript na začátek seznamu",
+                "unpin": "Odepnout skript",
+                "assigned": "Tento skript je přiřazen k aktuální tabulce",
+                "remote": "Tento skript je publikován",
+                "remote_verified": "Tento skript je publikován a ověřen",
+                "remote_copy": "Kliknutím zde zkopírujete kód"
+            },
+            "sidebar": {
+                "wiki": "Wiki",
+                "manual": "Manuál",
+                "scripts": "Online skripty",
+                "assign": "Přiřadit vybraný skript k aktuální tabulce",
+                "unassign": "Odebrat skript z aktuální tabulky",
+                "save": "Uložit",
+                "copy": "Kopírovat",
+                "archive": "Archivované skripty",
+                "recover": "Načíst verzi v#{version}",
+                "edit": "Upravit jméno nebo popis",
+                "remote_add": "Publikovat vybraný skript",
+                "remote_update": "Publikovat novou verzi vybraného skriptu",
+                "remote_refresh": "Aktualizovat stav vybraného skriptu",
+                "remote_mark_public": "Označit skript jako veřejný",
+                "remote_mark_private": "Označit skript jako soukromý",
+                "remote_remove": "Zrušit publikaci vybraného skriptu",
+                "close": "Vrátit zpět",
+                "shortcuts": "Klávesové zkratky",
+                "remove": "Smazat",
+                "reset": "Zahodit změny",
+                "export": "Export",
+                "import": "Import",
+                "header": {
+                    "actions": "Akce",
+                    "modify": "Skript",
+                    "library": "Knihovny",
+                    "help": "Pomoc"
+                }
+            },
+            "info": {
+                "deprecated": "Použití <b>#{name1}</b> je zastaralé; místo toho použijte <b>#{name2}</b>"
+            },
+            "remote_action_error": "Akce se nezdařila",
+            "remote_copy_toast": {
+                "title": "Kopírovat",
+                "message": "Kód byl zkopírován"
+            },
+            "remote_author_missing": {
+                "title": "Před publikováním skriptů musíte nastavit své uživatelské jméno",
+                "message": "Přejděte do Nastavení a nastavte 'jméno autora pro publikované skripty'"
+            }
+        },
+        "players": {
+            "other": "Zobrazit ostatní",
+            "hidden": "Zobrazit skrýté"
+        },
+        "guilds": {
+            "other": "Zobrazit ostatní",
+            "hidden": "Zobrazit skrýté",
+            "empty": "Zobrazit prázné cechy",
+            "missing": "Data nebyla nalezena pro následující postavy:",
+            "browse": "Zobrazit cechy v tabulce"
+        },
+        "browse": {
+            "hidden": "Zobrazit skryté"
+        },
+        "share": {
+            "title": "Export souboru",
+            "title_short": "Export",
+            "options": "Možnosti",
+            "code": "Tvůj kód",
+            "file": "Výběr",
+            "format": "Formát",
+            "get": "Export",
+            "ok": "Ok",
+            "public": "Exportovat pouze veřejná data (bez ohledu na aktuální globální nastavení)",
+            "expire": "Kód automaticky expiruje za 2 dny.",
+            "single_use": "Jedno použití",
+            "single_use_notice": "Zanechejte tuto možnost aktivní pokud sdílíte soubory pouze s jednou osobou.",
+            "files": {
+                "all": "Vše",
+                "last": "Poslední",
+                "last5": "Posledních 5",
+                "current": "Vybrané",
+                "currentWithReference": "Vybrané & porovnání"
+            },
+            "formats": {
+                "json": "Soubor JSON",
+                "code": "Online kód (1 použití nebo 2 dny)",
+                "code_reusable": "Online kód (2 dny)"
+            }
+        },
+        "player": {
+            "attributes": "Atributy",
+            "basis": "Základní atributy",
+            "miscellaneous": "Různé",
+            "armor": "Zbroj",
+            "damage": "Poškození",
+            "health": "Život",
+            "average_item_level": "Average Item Level",
+            "potions": "Lektvary",
+            "guild": "Cech",
+            "name": "Jméno",
+            "role": "Postavení",
+            "joined_on": "Datum přidání",
+            "bonuses": "Bonusy",
+            "scrapbook": "Album",
+            "achievements": "Úspěchy",
+            "mount": "Kúň",
+            "heath_bonus": "Bonus k životu",
+            "damage_bonus": "Bonus k poškození",
+            "treasure": "Pokladnice",
+            "gladiator": "Gladiátor",
+            "instructor": "Instruktor",
+            "pet": "Mazlíček",
+            "knights": "Síň Rytířů",
+            "level": "Level #{level}",
+            "xp": "#{xp} / #{next} XP",
+            "potion": "#{name} Potion",
+            "rank": "Rank",
+            "honor": "Honor",
+            "hall_of_fame": "Hall of Fame",
+            "underworld": "Underworld",
+            "guild_rank": "Guild Rank",
+            "chart_title": "#{name} #{column}",
+            "tabs": {
+                "overview": "Overview",
+                "attributes": "Attributes",
+                "items": "Items",
+                "deeds": "Deeds & Titles"
+            },
+            "columns": {
+                "attribute": "Attribute",
+                "total": "Total",
+                "base": "Base",
+                "items": "Items",
+                "upgrades": "Upgrades",
+                "gems": "Gems",
+                "class": "Class",
+                "potion": "Potion",
+                "pets": "Pets"
+            },
+            "items": {
+                "empty": "Empty",
+                "empty_socket": "Empty Socket",
+                "enchanted": "Enchanted",
+                "block_chance": "Šance na blok",
+                "all_attributes": "Všechny atributy",
+                "upgrades": "Vylepšení",
+                "gem": "#{name} drahokam"
+            },
+            "pets": {
+                "title": "Pets",
+                "collected": "Collected",
+                "total_level": "Total Level",
+                "rank": "Pet Rank",
+                "honor": "Pet Honor"
+            },
+            "toilet": {
+                "title": "Toilet",
+                "aura": "Aura",
+                "fill": "Fill"
+            },
+            "deeds": {
+                "glory": "Glory",
+                "points": "Points",
+                "trophies": "Trophies",
+                "titles": "Hero Titles",
+                "title": "Title",
+                "unlocked": "Unlocked",
+                "shelf": "Glory Shelf",
+                "required": "Required: #{value}",
+                "progress": "Progress",
+                "values": {
+                    "SoulsCollected": "Souls Collected",
+                    "ArenaWins": "Arena Wins",
+                    "DungeonFloors": "Dungeon Floors",
+                    "IdolFloors": "Idol Floors",
+                    "ArenaStreaks": "Arena Streaks",
+                    "FortressBuildingLevels": "Fortress Building Levels",
+                    "StoneKnockedOff": "Stone Knocked Off",
+                    "LevelReached": "Level Reached",
+                    "GuardHours": "Guard Hours",
+                    "ThirstHeroism": "Thirst Heroism",
+                    "ThirstOn42Heroism": "Thirst on 42 Heroism",
+                    "BeersDrunk": "Beers Drunk",
+                    "StrengthAndConstitution": "Strength and Constitution",
+                    "DexterityAndConstitution": "Dexterity and Constitution",
+                    "IntelligenceAndConstitution": "Intelligence and Constitution",
+                    "TwisterFloors": "Twister Floors",
+                    "GoldPitGold": "Gold Pit Gold",
+                    "FlawlessLegendaryDungeons": "Flawless Legendary Dungeons",
+                    "HellAttacks": "Hell Attacks",
+                    "AchievementsEarned": "Achievements Earned",
+                    "PotionsBrewed": "Potions Brewed",
+                    "FiveOfAKind": "Five of a Kind",
+                    "EquipmentUpgradeLevel": "Equipment Upgrade Level",
+                    "GroupFightParticipations": "Guild Fight Participations",
+                    "PetsAt200": "Pets at 200",
+                    "EpicsReceived": "Epics Received",
+                    "Aura": "Aura",
+                    "ScrapbookFilled": "Scrapbook Filled",
+                    "MaximumRunes": "Maximum Runes",
+                    "UnderworldUnitUpgrades": "Underworld Unit Upgrades",
+                    "RedGems": "Red Gems",
+                    "GoldReached": "Gold Reached",
+                    "CauldronItems": "Cauldron Items",
+                    "MushroomsFound": "Mushrooms Found",
+                    "DailyTasks": "Daily Tasks",
+                    "MountGold": "Mount Gold",
+                    "HeroOfTheDay": "Hero of the Day",
+                    "PetWins": "Pet Wins",
+                    "HonorReached": "Honor Reached",
+                    "MushroomsFoundWithoutDealer": "Mushrooms Found Without Dealer"
+                }
+            },
+            "extras": {
+                "title": "Extra",
+                "registered": "Datum registrace",
+                "webshopid": "Webshop ID",
+                "webshopid_placeholder": "Najeďte pro zobrazení"
+            },
+            "runes": {
+                "title": "Runy"
+            },
+            "fortress": {
+                "title": "Pevnost",
+                "upgrades": "Vylepšení",
+                "rank": "Hodnost",
+                "honor": "Věhlas",
+                "building1": "Pevnost",
+                "building2": "Dělnická ubikace",
+                "building3": "Dřevorubec",
+                "building4": "Kamenolom",
+                "building5": "Důl na drahokamy",
+                "building6": "Akademie",
+                "building7": "Lučištnický spolek",
+                "building8": "Kasárny",
+                "building9": "Magická věž",
+                "building10": "Pokladnice",
+                "building11": "Kovárna",
+                "building12": "Opevnění",
+                "working": "Stavba"
+            }
+        },
+        "settings": {
+            "title": "Globání nastavení",
+            "always_prev": "Automaticky porovnat s předchozím souborem (cech)",
+            "empty_groups": "Zobrazit prázné cechy",
+            "unsafe_delete": "Nevyžadovat potvrzení při mazání dat",
+            "backup_reminder_frequency": "Připomeň mi zálohu",
+            "script_author": "Jméno autora pro publikované skripty",
+            "table_sticky_header": "Povolit pevné záhlaví tabulky",
+            "skip_grid_if_single_entry_present": "Přejít na detail hráče/skupiny, pokud je v mřížce sám",
+            "terms": "Příjmout podmínky použití",
+            "players_portraits": "Show character portraits on player cards",
+            "tab": "Výchozí okno",
+            "preload": "Načíst řádky",
+            "actions": {
+                "title": "Automatické akce",
+                "discard": "Zahodit neuložené změny",
+                "save": "Uložit"
+            },
+            "backup_reminder_frequency_values": {
+                "0": "Nikdy",
+                "1": "Měsíčně",
+                "2": "Týdně"
+            },
+            "recovery": {
+                "title": "Obnova",
+                "import": "Importovat data",
+                "export": "Stáhnout data",
+                "description#": "S následujícími možnostmi můžete exportovat a importovat všechna data uložená na webu.<br>Doporučuje se exportovat vaše data alespoň jednou za měsíc, aby se předešlo náhodné ztrátě dat.",
+                "toast": "Proces obnovy právě začal. Mějte prosím na paměti, že to může trvat dlouho v závislosti na velikosti vašeho souboru pro obnovu.",
+                "notice": "Opravdu chcete obnovit SFTools z tohoto souboru?<br><br>Tato operace vymaže všechna vaše stávající data a nahradí je daty ze souboru!"
+            },
+            "links": {
+                "title": "Hráč / sloučení cechu",
+                "export": "Export",
+                "import": "Import",
+                "import_title": "Opravdu chcete importovat všechny slučování?",
+                "reset": "Obnovit",
+                "reset_title": "Jste si jistí, že chcete obnovit všechny propojení?"
+            }
+        }
+    },
+    "pets": {
+        "generate": {
+            "iterations": "Počet iterací na vlákno při generování mapy domácích mazlíčků.",
+            "tooltip": "Generovat tabulku pro zbývající levely mazlíčka a úrověň gladiátora. Funguje pouze proti podzemí.",
+            "one": "Generovat",
+            "five": "Generovat dalších 5",
+            "ten": "Generovat dalších 10"
+        },
+        "simulate": "Simulovat",
+        "simulate_dungeons": "Simulovat zbývající podzemí",
+        "results": "Výsledky",
+        "win_chance": "Win chance",
+        "copy_image": "Copy as image",
+        "copy_image_toast": {
+            "title": "Copy",
+            "message": "Image has been copied"
+        },
+        "details": {
+            "level": "Level #{level}",
+            "boss": "Habitat boss #{position}"
+        },
+        "csv": {
+            "position": "Position",
+            "win_rate": "Win rate %"
+        },
+        "picker": {
+            "search": "Search pets",
+            "empty": "No pets found"
+        },
+        "calendar": {
+            "collected": "Shromážděno",
+            "available": "Dostupný",
+            "locked": "Zamčeno",
+            "footer#": "Časy událostí nemusí být přesné. Prosím ověřte je přímo ve hře."
+        },
+        "map": {
+            "gladiator": "Gladiátor",
+            "description": "#{pet}, Level #{level}",
+            "versus": "vs",
+            "legend": {
+                "zero": "0%",
+                "low": "Under 5%",
+                "medium": "5 - 10%",
+                "high": "10 - 25%",
+                "top": "25% and more"
+            }
+        },
+        "types": {
+            "0": "Stín",
+            "1": "Světlo",
+            "2": "Země",
+            "3": "Oheň",
+            "4": "Voda"
+        },
+        "bulk": {
+            "not_possible": "Nemožné",
+            "toast": {
+                "title": "Start simulace",
+                "matches": "Bitvy:"
+            }
+        },
+        "editor": {
+            "none": "Žádný",
+            "type": "Typ",
+            "pet": "Mazlíček",
+            "habitat": "Stádo",
+            "habitat_boss": "Habitat boss",
+            "health": "Život",
+            "attribute": "Atribut",
+            "defense": "Obraný atribut",
+            "skip": "Šance na vyhnutí",
+            "crit": "Šance na kritický úder",
+            "damage": "Poškození",
+            "critical_bonus": "Kritické poškození",
+            "at100": {
+                "title": "Úroveň 100 - 149",
+                "placeholder": "Mazlíčci s úrovní 100 - 149"
+            },
+            "at150": {
+                "title": "Úroveň 150 - 199",
+                "placeholder": "Mazlíčci s úrovní 150 - 199"
+            },
+            "at200": {
+                "title": "Úroveň 200",
+                "placeholder": "Mazlíčci s úrovní 200"
+            },
+            "pack": {
+                "title": "Stádo",
+                "placeholder": "Počet mazlíčků které jsi již chytil"
+            }
+        }
+    },
+    "hellevator": {
+        "range": {
+            "start": "Začít od patra",
+            "end": "Konec v patře",
+            "theme": "Téma"
+        },
+        "element": "Element",
+        "theme": {
+            "0": "Chtíč",
+            "1": "Zrada",
+            "2": "Podvod",
+            "3": "Obžerství",
+            "4": "Chamtivost",
+            "5": "Kacířství",
+            "6": "Předpeklí",
+            "7": "Násilí",
+            "8": "Zloba"
+        },
+        "win": {
+            "all": "Všech #{count} pater bylo poraženo se 100% šancí",
+            "none": "Žádné z #{count} pater lze porazit",
+            "first": "Prvních #{count} pater bylo poraženo se 100% šancí",
+            "last": "Posledních #{count} pater nelze porazit",
+            "title": "Jednotlivé šance"
+        },
+        "footer#": "Podle <a target=\"_blank\" href=\"https://hellevatorrewards.12hp.de/\">Hellevator Floor Rewards &amp; Monster Stats</a> od ÐonMuErte."
+    },
+    "dungeons": {
+        "simulate_one": "Simulovat",
+        "simulate_remaining": "Zbývající",
+        "simulate_all": "Všechny",
+        "simulate_next": "Více",
+        "player": "Hráč",
+        "enemy": "Nepřítel",
+        "find_boss": "Find boss",
+        "find_boss_search": "Search by boss or dungeon",
+        "find_boss_empty": "No boss matches the search",
+        "open": "Dostupná podzemí",
+        "sync_waiting": "Waiting",
+        "sync_pause": "Pause game updates",
+        "sync_resume": "Paused. Click to resume with the latest game data.",
+        "sync_off": "Turn off sync",
+        "sync_on": "Turn on sync",
+        "graph": {
+            "y": "HP Left",
+            "x": "- Distribuce pro vybraný počet pokusů -",
+            "winrate": "Vítězství: #{rate}% (#{score} z #{tries})",
+            "player": "Player & Companions"
+        },
+        "results": "Výsledky",
+        "experience": "Celkem: #{experience} XP",
+        "win_chance": "Win chance",
+        "mushrooms": "Mushrooms",
+        "mushrooms_info": {
+            "average": "Left: mushrooms needed on average.",
+            "certain": "Right: mushrooms for a 90% chance to win."
+        },
+        "show_mushrooms": "Show estimated mushroom cost",
+        "copy_image": "Copy as image",
+        "copy_image_toast": {
+            "title": "Copy",
+            "message": "Image has been copied"
+        },
+        "csv": {
+            "dungeon": "Dungeon",
+            "position": "Position",
+            "enemy": "Enemy",
+            "level": "Level",
+            "class": "Class",
+            "companions": "With companions",
+            "damage_rune": "Damage rune",
+            "damage_rune_value": "Damage rune %",
+            "win_rate": "Win rate %",
+            "wins": "Wins",
+            "tries": "Tries",
+            "experience": "Experience",
+            "mushrooms_average": "Mushrooms (average)",
+            "mushrooms_certain": "Mushrooms (90%)"
+        },
+        "cheats": {
+            "title": "Cheat Menu",
+            "subtitle": "Vyber které cheaty chceš aplikovat a načti svou postavu",
+            "enable": "Aktivovat cheaty",
+            "general": "Obecné",
+            "enchantments": "Všechna okouzlení",
+            "runes": "Maximální runy",
+            "pets": "Maximální mazlíčci",
+            "potions": "Lektvary (max 3)",
+            "class": "Zmenit třídu",
+            "keep_original": "Ponechat originální"
+        },
+        "simulate_next_info": {
+            "title": "No dungeons beatable within threshold (#{threshold_min} - #{threshold_max} %)",
+            "message#": "Použít <b>Všechny</b> funkce k simulaci všech odemknutých podzemí"
+        }
+    },
+    "dungeon_break": {
+        "setup": "Setup",
+        "summary": "Summary",
+        "groups_label": "Dungeon groups",
+        "mushrooms": "Mushrooms to spend",
+        "mushrooms_all": "All",
+        "threshold": "Minimum chance",
+        "simulation": "Threads & Iterations",
+        "simulate": "Simulate",
+        "modifiers": {
+            "enchantments": "Apply enchantments & potions",
+            "equipment": "Apply your equipment to companions",
+            "levels": "Level",
+            "attributes": "Base attributes"
+        },
+        "zones": {
+            "current": {
+                "title": "Current",
+                "description": "Your character and companions as they are now. Edit any value or swap items in the Character tab."
+            },
+            "future": {
+                "title": "Future",
+                "description#": "Changes added on top when you simulate, to see what more levels or gear would get you. Leave as is if you are planning to stop your dungeon pause now. Best used with <a target=\"_blank\" class=\"text-accent hover:underline\" href=\"https://sfsimulator.xyz/\">SFSimulator</a>."
+            },
+            "budget": {
+                "title": "Budget",
+                "description": "How many mushrooms to spend and how likely a fight has to be won to count."
+            },
+            "outcome": {
+                "title": "Outcome",
+                "description": "Remaining counts every floor you have not beaten yet, Beatable only the ones won at or above the minimum chance and paid for by your mushrooms. Untick a world or dungeon to leave it out, open a world card to see its floors, and follow the fight order from the top for the most levels per mushroom."
+            }
+        },
+        "cost": {
+            "label": "Mushroom cost",
+            "average": "On average",
+            "certain": "90% sure"
+        },
+        "tiles": {
+            "remaining": "Remaining levels",
+            "remaining_xp": "Remaining XP",
+            "beatable": "Beatable levels",
+            "beatable_xp": "Beatable XP",
+            "mushrooms": "Mushrooms needed"
+        },
+        "groups": {
+            "light": "Light World",
+            "shadow": "Shadow World",
+            "idols": "Loop of Idols",
+            "twister": "Twister",
+            "sandstorm": "Sandstorm"
+        },
+        "card": {
+            "open": "#{count} dungeons open",
+            "open_locked": "#{count} open · #{locked} locked",
+            "floor": "Floor #{position} of #{total}",
+            "done": "All done",
+            "levels": "lvl",
+            "remaining": "Remaining",
+            "beatable": "Beatable",
+            "mushrooms": "mushrooms",
+            "for": "for #{won} out of #{total} floors",
+            "left": "#{count} floors left"
+        },
+        "table": {
+            "include": "Include #{name} in the plan",
+            "dungeon": "Dungeon",
+            "next": "Next floor",
+            "floors": "Floors",
+            "remaining": "Remaining XP",
+            "beatable": "Beatable XP",
+            "levels": "Lvl",
+            "mushrooms": "Mushrooms",
+            "boss": "##{position} #{name}",
+            "level": "lvl #{level}",
+            "progress": "#{done} done, #{won} of #{total} left beatable",
+            "progress_pending": "#{done} done, #{total} left"
+        },
+        "status": {
+            "win": "Beatable",
+            "budget": "Over budget",
+            "blocked": "Below minimum chance",
+            "never": "Never won",
+            "none": "Not simulated",
+            "locked": "Locked",
+            "rest": "Not possible or not simulated",
+            "pending": "Not simulated yet"
+        },
+        "unlock": {
+            "level": "Level #{level}",
+            "after": "After #{name}",
+            "after_range": "After dungeons #{from}-#{to}",
+            "floors": "#{count} floors of #{name}",
+            "open": "#{name} open",
+            "level_after": "Level #{level}, after #{name}",
+            "level_open": "Level #{level}, #{name} open"
+        },
+        "floors": {
+            "include": "Include in the plan",
+            "floor": "Floor",
+            "level": "Level",
+            "chance": "Win chance",
+            "experience": "XP"
+        },
+        "chart": {
+            "title": "Levels per mushroom",
+            "levels": "levels gained",
+            "mushrooms": "mushrooms spent",
+            "marker": "#{mushrooms} mushrooms · +#{levels} lvl",
+            "description": "Levels gained against mushrooms spent, #{levels} levels for all #{mushrooms} mushrooms",
+            "empty": "Shows up when the simulation finishes.",
+            "nothing": "No floor reaches the minimum chance."
+        },
+        "order": {
+            "title": "Fight order",
+            "subtitle": "#{count} fights, cheapest levels first",
+            "empty": "Shows up when the simulation finishes.",
+            "nothing": "No floor reaches the minimum chance.",
+            "number": "#",
+            "floor": "Floor",
+            "spent": "Mushrooms spent"
+        }
+    },
+    "underworld": {
+        "goblin_pit": "Skřetí jáma",
+        "goblin_upgrades": "Vylepšení skřetů",
+        "troll_block": "Trolí blokáda",
+        "troll_upgrades": "Vylepšení trolů",
+        "keeper": "Správce",
+        "keeper_upgrades": "Vylepšení správce",
+        "shield_mode": "Povolit jednotkám z podsvětí používat štít",
+        "toast": {
+            "start": {
+                "title": "Simulace se spouští",
+                "message#": "<b>Velikost bloku:</b> #{blockSize}<br/><b>Iterace:</b> #{iterations}<br/><b>Počet vláken:</b> #{blocks}"
+            },
+            "end": {
+                "title": "Simulační vlákno #{done} / #{total} dokončeno",
+                "message#": "<b>Čas:</b> #{time} sekund"
+            }
+        }
+    },
+    "analyzer": {
+        "topbar": {
+            "import": "Importovat",
+            "clear": "Vymazat",
+            "export": "Export",
+            "options": "Nastavení"
+        },
+        "form": {
+            "fight_group": "Vybrat skupinu",
+            "fight_list": "Vybrat boj",
+            "editable_data": "Upravitelná data"
+        },
+        "group_card": {
+            "fight": "1 fight",
+            "fights": "#{count} fights"
+        },
+        "players": "Hráči",
+        "damages_and_chances": "Damage & chances",
+        "preview": "Náhled boje",
+        "export": "Exportovat souboje",
+        "autofill": "Vyplnit upravitelná data z předem definovaného seznamu",
+        "analyze": "Statistická analýza",
+        "gladiator": "Gladiátor nebyl snížen",
+        "armor": "Force armor to maximum value",
+        "clear_changes": "Obnovit do původního stavu",
+        "simulate": "Otevřít simulátor s aktuálními daty",
+        "table": {
+            "select": "#{index} - #{rounds} kola - #{nameA} - #{nameB} - vítěz: #{winner}",
+            "select_terminated": "Terminated",
+            "rage": "Zuřivost",
+            "attacker": "Útočník",
+            "target": "Cíl",
+            "type": "Typ",
+            "health": "Zbývající zdraví",
+            "damage": "Poškození",
+            "damage_base": "Základní poškození",
+            "terminated": "Fight terminated"
+        },
+        "toast_import_error": {
+            "title": "Import se nezdařil",
+            "message": "Ujistěte se, že nahráváte validní HAR nebo JSON souboje"
+        },
+        "special_state": {
+            "druid_rage": "Druid is enraged",
+            "berserker_rage": "Berserker is enraged",
+            "bard_song": "Bard has played a song",
+            "necromancer_minion_1": "Summoned Skeleton is affecting the player",
+            "necromancer_minion_2": "Summoned Hound is affecting the player",
+            "necromancer_minion_3": "Summoned Golem is affecting the player",
+            "paladin_stance_1": "Počáteční",
+            "paladin_stance_2": "Obranný",
+            "paladin_stance_3": "Útočný",
+            "plague_doctor_tincture": "Tincture is affecting the player",
+            "blood_weaver_pact": "Blood Pact applied",
+            "blood_weaver_revived": "Seal of Death"
+        },
+        "sidebar": {
+            "toggles": {
+                "damages": "Zobrazit rozsah poškození"
+            },
+            "damages": {
+                "weapon1_range_base": "Input range",
+                "weapon2_range_base": "Input range (secondary)",
+                "weapon1_range": "Normal range",
+                "weapon2_range": "Normal range (secondary)",
+                "weapon1_range_critical": "Critical range",
+                "weapon2_range_critical": "Critical range (secondary)",
+                "weapon1_range_swoop": "Swoop range",
+                "weapon1_range_swoop_critical": "Critical swoop range",
+                "weapon1_fist_damage": "Fist damage",
+                "weapon2_fist_damage": "Fist damage (secondary)"
+            },
+            "states": {
+                "druid_rage": "Rage",
+                "paladin_stance_1": "Neutral stance",
+                "paladin_stance_2": "Defensive stance",
+                "paladin_stance_3": "Offensive stance",
+                "bard_song_1": "Song 1",
+                "bard_song_2": "Song 2",
+                "bard_song_3": "Song 3",
+                "necromancer_minion_1": "Skeleton",
+                "necromancer_minion_2": "Hound",
+                "necromancer_minion_3": "Golem",
+                "plague_doctor_throw": "Tincture throw",
+                "plague_doctor_tincture_1": "Tincture round 1",
+                "plague_doctor_tincture_2": "Tincture round 2",
+                "plague_doctor_tincture_3": "Tincture round 3",
+                "blood_weaver_dagger": "Ritual Dagger",
+                "blood_weaver_scythe": "Blood Scythe",
+                "blood_weaver_revived": "Seal of Death"
+            },
+            "chances": {
+                "first_strike": "First strike",
+                "critical": "Critical chance",
+                "skip": "Block / evade chance",
+                "chain": "Extra attack chance",
+                "revive": "Revive chance",
+                "swoop": "Swoop chance",
+                "stance_change": "Stance change chance",
+                "song_1": "Song level 1",
+                "song_2": "Song level 2",
+                "song_3": "Song level 3",
+                "summon": "Summon chance",
+                "minion_1": "Skeleton summoned",
+                "minion_2": "Hound summoned",
+                "minion_3": "Golem summoned",
+                "minion_revive": "Skeleton revive chance",
+                "tincture": "Tincture throw chance",
+                "dagger": "Ritual Dagger chance",
+                "scythe": "Blood Scythe chance"
+            },
+            "longest_chain": "Longest chain",
+            "longest_chain_fight": "Fight #{index}"
+        }
+    },
+    "players": {
+        "gladiator_mode": "Gladiátor všech hráčů bude nastaven na 15",
+        "ihof_mode": "IHOF mód: Gladiátor nebude snížen o Gladiátora nepřítele!",
+        "fireball_mode": "Applies fireball fix for Berserkers, Demon Hunters, Druids and Bards",
+        "no_attribute_reduction_mode": "Primary attribute will not be reduced by opponent's defense",
+        "mode": {
+            "all": "Všichni proti všem",
+            "attack": "Jeden proti všem",
+            "defend": "Všichni proti jednomu",
+            "tournament": "Turnaj"
+        },
+        "toast": {
+            "start": {
+                "title": "Simulace se spouští",
+                "message#": "<b>Block size:</b> #{blockSize}<br/><b>Iterations:</b> #{iterations}<br/><b>Thread cnt:</b> #{blocks}"
+            },
+            "end": {
+                "title": "Simulační vlákno #{done} / #{total} dokončeno",
+                "message#": "<b>Čas:</b> #{time} sekund"
+            },
+            "tournament": {
+                "title": "Preparing ladder",
+                "message#": "<b>Hráči:</b> #{count}"
+            }
+        }
+    },
+    "guilds": {
+        "gladiator_mode": "Gladiator bude nastaven na 15 bez ohledu na nastavení",
+        "guild1": "Cech A",
+        "guild2": "Cech B",
+        "toast": {
+            "start": {
+                "title": "Simulace se spouští",
+                "message#": "<b>Iterations:</b> #{iterations}<br/><b>Thread cnt:</b> #{blocks}"
+            },
+            "end": {
+                "title": "Simulační vlákno #{done} / #{total} dokončeno",
+                "message#": "<b>Čas:</b> #{time} sekund"
+            }
+        }
+    },
+    "fortress": {
+        "warrior_count": "Válečníci",
+        "warrior_level": "Úroveň válečníků",
+        "archer_count": "Lukostřelci",
+        "archer_level": "Úroveň lukostřelců",
+        "mage_count": "Kouzelníci",
+        "mage_level": "Úroveň Kouzelníků",
+        "units": {
+            "remaining": "Průměrný převod jednotek:",
+            "player": "Válečníci",
+            "target": "Obrana"
+        }
+    },
+    "hydra": {
+        "footer#": "Založeno na projektu <a target=\"_blank\" href=\"https://github.com/Timhot3p/GuildPet\">Timhot3p GuildPet</a>.",
+        "player_count": "Počet hráčů",
+        "main": "Hlavní",
+        "side1": "Vedlejší 1",
+        "side2": "Vedlejší 2",
+        "hydra": "Hydra",
+        "iterations": {
+            "label": "Iterace:",
+            "popup": "Amount of iterations per pet class."
+        },
+        "result": {
+            "health": "Zbývá #{health}% životů",
+            "fights_single": "#{count} boj",
+            "fights_multiple": "#{count} bojů"
+        },
+        "names": {
+            "1": "Jednohlavá Hydra",
+            "2": "Dvouhlavá Hydra",
+            "3": "Trojhlavá Hydra",
+            "4": "Čtyřhlavá Hydra",
+            "5": "Pětihlavá Hydra",
+            "6": "Šestihlavá Hydra",
+            "7": "Sedmihlavá Hydra",
+            "8": "Osmihlavá Hydra",
+            "9": "Devítihlavá Hydra",
+            "10": "Desetihlavá Hydra",
+            "11": "Jedenáctihlavá Hydra",
+            "12": "Dvanáctihlavá Hydra",
+            "13": "Třináctihlavá Hydra (nízká přesnost)",
+            "14": "Čtrnáctihlavá Hydra",
+            "15": "Patnáctihlavá Hydra",
+            "16": "Šestnáctihlavá Hydra (nízká přesnost)",
+            "17": "Sedmnáctihlavá Hydra (nízká přesnost)",
+            "18": "Osmnáctihlavá Hydra",
+            "19": "Devatenáctihlavá Hydra",
+            "20": "Nespočetněhlavá Hydra"
+        }
+    },
+    "integration": {
+        "file": "Soubor",
+        "game": "Log in to the game",
+        "search": "Search player...",
+        "search_guild": "Search guild...",
+        "search_world": "Search in #{world}...",
+        "search_server": "Search server...",
+        "choose": "Choose your character",
+        "login": "Log in to the game",
+        "import": "Import a file",
+        "load": {
+            "character": "Load character",
+            "player": "Load player",
+            "guild": "Load guild"
+        },
+        "member": "#{count} member",
+        "members": "#{count} members",
+        "empty": "Nothing imported yet. Log in to the game or import a file to add some.",
+        "no_match": "Nothing matches your search.",
+        "modify": "Modify",
+        "modify_title": "Modify what you load",
+        "tooltip": {
+            "cheats": "Apply modifications to characters",
+            "options": "Configure integration"
+        },
+        "hide": {
+            "label": "Hide from this list",
+            "title": "Are you sure you want to hide this character?",
+            "message": "You will be able to display it again by clicking on the cog icon and removing it from the ignored players and guilds list"
+        }
+    },
+    "simulator": {
+        "paste_target#": "Klikni zde a zmáčkni <b>CTRL&nbsp;+&nbsp;V</b> pro vložení dat do simulátoru",
+        "threads": "Vlákna simulátoru. Ponechej toto číslo POD tvým počtem jader procesoru!",
+        "iterations": "Počet iterací na vlákno.",
+        "add": "Přidat",
+        "save": "Uložit",
+        "simulate": "Simulovat",
+        "fight_as_player": "Fight as this player",
+        "configure": "Konfigurace simulátoru",
+        "information": "Important notice!",
+        "configure_copy": "Kopírovat všechno včetně aktuální konfigurace",
+        "configure_insert": "Vložit testovací data",
+        "configure_insert_custom": "Specify values manually",
+        "configure_log": "Spustit simulaci se zapnutým logováním",
+        "configure_log_file": "Uložit do souboru",
+        "configure_log_broadcast": "Otevřít pomocí analyzátoru",
+        "debug_enable": "Enable debug mode",
+        "debug_disable": "Disable debug mode",
+        "clipboard": {
+            "copy_all": "Kopírovat vše",
+            "paste_mode": "Přepnout režim vložení přidání/nahrazení"
+        },
+        "snack_apply_all": "Apply current snack to all players",
+        "snack_apply_all_toast_title": "Snack copy",
+        "snack_apply_all_toast_message": "Snack and snack strength was applied to all player",
+        "win_chance": "Výhra %",
+        "min_chance": "Min. %",
+        "max_chance": "Max. %",
+        "avg_chance": "Avg %",
+        "player": "Player",
+        "player_level": "Level #{level}",
+        "toast": {
+            "title": "Simulace dokončena",
+            "message": "Simulace trvala #{duration}"
+        }
+    },
+    "editor": {
+        "name": "Jméno",
+        "class": "Třída",
+        "level": "Úroveň",
+        "mask": "Maska",
+        "instrument": "Instrument",
+        "armor": "Brnění",
+        "health": "Health",
+        "snack": "Snack",
+        "snack_potency": "Snack Strength",
+        "snacks": {
+            "1": "Chocolate Chili Peppers",
+            "2": "Peppermint Chocolate",
+            "3": "Electroshock",
+            "4": "Chili Ice Cream",
+            "5": "Crackling Chewing Gum",
+            "6": "Peppermint Chewing Gum",
+            "7": "Beer Biscuit",
+            "8": "Gingerbread Heart",
+            "9": "Fortune Cookie",
+            "10": "Canned Spinach",
+            "11": "Stone Biscuit",
+            "12": "Organic Granola Bar",
+            "13": "Chocolate Gold Coin",
+            "14": "Protein Shake"
+        },
+        "armor_placeholder": "Body brnění",
+        "min": "Min",
+        "min_placeholder": "Min. položka",
+        "max": "Max.",
+        "max_placeholder": "Max. položek",
+        "weapon_enchant": "Krit",
+        "rune": "Runa",
+        "portal_damage": "Poškození z portálu",
+        "portal_health": "Život z portálu",
+        "rune_health": "Život z run",
+        "block": "Blok %",
+        "fire": "Oheň",
+        "cold": "Chlad",
+        "lightning": "Blesk",
+        "auto": "Auto",
+        "gladiator": "Gladiator",
+        "life_potion": "Lektvar nesmrtelnosti",
+        "hand_enchant": "Kovbojův stín",
+        "smart_change": "Chytrá změna třídy",
+        "smart_change_unavailable": "Not available in Character mode",
+        "fighters": "Fighters",
+        "mode": {
+            "raw": "Raw",
+            "character": "Character"
+        },
+        "copy": "Kopírovat",
+        "none": "Žádná",
+        "equipment": {
+            "equipment": "Equipment",
+            "swap_mannequin": "Swap with Mannequin",
+            "more": "More options",
+            "reset_all": "Reset to current",
+            "best_all": {
+                "Epic": "Best in slot 3-stat",
+                "EpicAll": "Best in slot 5-stat"
+            },
+            "empty": "Empty",
+            "none": "None",
+            "reset_to": "Change back to #{item}",
+            "details": "Rune, gem and enchantment",
+            "extras_from": "Extras from",
+            "extras_from_description": "Copies its upgrades, gem, rune and enchantment. Fields you change below win over it.",
+            "own_extras": "Its own extras",
+            "no_extras": "No upgrades, gem, rune or enchantment",
+            "copied_from_equipped": "Copied from equipped",
+            "enchanted": "Enchanted",
+            "all_attributes": "All attributes",
+            "rune": "Rune",
+            "gem": "Gem",
+            "enchantment": "Enchantment",
+            "upgrades": "Upgrades",
+            "rune_value": "Rune value",
+            "gem_value": "Gem value",
+            "potions": "Potions",
+            "pets": "Pet bonus",
+            "slot": {
+                "Head": "Helmet",
+                "Body": "Breastplate",
+                "Hand": "Gloves",
+                "Feet": "Boots",
+                "Neck": "Amulet",
+                "Belt": "Belt",
+                "Ring": "Ring",
+                "Misc": "Talisman",
+                "Wpn1": "Weapon",
+                "Wpn2": "Off-hand"
+            },
+            "pool": {
+                "equipped": "Equipped",
+                "backpack": "Backpack",
+                "shop": "Weapon & Magic shop",
+                "dummy": "Mannequin",
+                "best": "Best in slot"
+            },
+            "best": {
+                "Epic": "Best 3-stat Epic",
+                "EpicAll": "Best 5-stat Epic"
+            }
+        }
+    },
+    "endpoint": {
+        "login": "Log in to your S&F Account",
+        "username": "Jméno",
+        "password": "Heslo",
+        "capture": {
+            "title": "Also capture",
+            "note": "Your character is always captured",
+            "note_multiple": "Your characters are always captured",
+            "manual": "Manual",
+            "hall_of_fame": "Top 50 HoF",
+            "guild": "Your guild",
+            "friends": "Your friends"
+        },
+        "hall_of_fame": {
+            "title": "Select players or guilds",
+            "search": "Search by name or rank",
+            "players": "Players",
+            "guilds": "Guilds",
+            "selected": "Selected (#{count})",
+            "level": "Level",
+            "loading": "Loading",
+            "empty": "Nothing selected yet",
+            "remove": "Remove #{name}",
+            "kind": {
+                "players": "Player",
+                "guilds": "Guild"
+            },
+            "not_found": {
+                "title": "Nothing found",
+                "message": "No player or guild matches this name or rank."
+            }
+        },
+        "temporary": "Zrušit zachytávání při zavření stránky",
+        "remember": "Remember me",
+        "another_account": "Use another account",
+        "cancel": "Zrušit",
+        "continue": "Pokračovat",
+        "selection": {
+            "title": "Selection",
+            "one": "One",
+            "multiple": "Multiple"
+        },
+        "step2": {
+            "title": "Načítám Endpoint"
+        },
+        "step4": {
+            "title": "Žádám informace ze serveru",
+            "message": "Stahuji data"
+        },
+        "step7": {
+            "title": "Vybrat postavu",
+            "search": "Search by name or server"
+        },
+        "warnings": {
+            "title": "Some characters could not be fully captured",
+            "entry": "#{player} (#{server}): #{error}",
+            "entry_target": "#{player} (#{server}), #{target}: #{error}"
+        },
+        "user_error": {
+            "title": "Tvoje jméno nebo heslo není platné",
+            "message": "Please check your username and password and try again."
+        },
+        "remember_expired": {
+            "title": "Remembered login expired",
+            "message": "Please log in to your S&F Account again."
+        },
+        "errors": {
+            "error_unreachable": "Server není dostupný",
+            "error_malformed_url": "Adresa serveru není platná",
+            "error_wrong_pass": "Špatné heslo",
+            "error_player_not_found": "Postava nebyla nalezena na tomto serveru",
+            "error_sessionid_invalid": "Spojení vypršelo nebo bylo přerušeno jiným zařízením",
+            "error_login_only_with_sf_account_allowed": "Tato postava je dostupná pouze skrze S&F účet",
+            "error_server_has_been_merged": "You need to login into appropriate fusion server as this server has been merged and is no longer available",
+            "playa_account_login_no_credentials_set": "You need to add an email address to your account in order to log in on other platforms",
+            "playa_account_login_unknown_or_wrong_credentials": "Špatné heslo nebo jméno",
+            "playa_account_not_active": "Tvůj účet není aktivní",
+            "playa_account_empty": "Tvůj účet neobsahuje zádné postavy",
+            "playa_account_blocked": "Váš účet byl trvale zablokován",
+            "playa_account_blocked_temporary": "Váš účet byl dočasně zablokován",
+            "an_error_occurred": "Server není dostupný, zkuste to prosím později"
+        }
+    },
+    "database": {
+        "open_error": {
+            "title": "Databáze nemohla být otevřena",
+            "message": "Tento problém může být způsobem použitím Incognito režimu prohlížeče"
+        },
+        "import_error": "Při načítání souboru došlo k chybě",
+        "fatal_error#": "Váš prohlížeč nepodporuje všechny funkce vyžadované touto stránkou!</br>Tento problém může být způsoben i používáním soukromého režimu.",
+        "update_info": {
+            "title": "Aktualizace databáze",
+            "message": "Prosím nechejte toto okno otevřené dokud aktualizace neskončí. Tato akce může trvat delší dobu v závislosti na množství vašich dat."
+        }
+    },
+    "request": {
+        "title": "žádá o přístup k údajům vaší postavy",
+        "notice#": "Prosím vyberte postavu kterou chcete s webovou stránkou sdílet.<br>Osobní data jako jsou hesla nebo email nejsou sdílena!",
+        "access": "Click here to grant this domain access to your characters",
+        "access_hint": "Please note that using ad or tracker blockers might prevent you from loading all of your stored characters",
+        "error": {
+            "title": "Chyba při zpracování požadavku",
+            "notice#": "Webová stránka požádala o přístup k datům vaší postavy, ale nespecifikovala požadované parametry"
+        }
+    },
+    "dialog": {
+        "shared": {
+            "cancel": "Zrušit",
+            "continue": "Pokračovat",
+            "save": "Uložit",
+            "close": "Zavřít",
+            "ok": "Ok",
+            "apply": "Použít",
+            "submit": "Submit",
+            "pin": "Disable closing by outside click",
+            "unpin": "Enable closing by outside click"
+        },
+        "backup_reminder": {
+            "title": "Backup Reminder",
+            "message": "Hello. This is a reminder for you to backup your data regularly.<br><br><i>You can disable or change the frequency of this reminder in the settings.</i>",
+            "close": "Zavřít",
+            "save": "Stáhnout zálohu"
+        },
+        "manage_link": {
+            "title": "Manage player / guild merge",
+            "link": {
+                "heading1": "Sloučit následující objekty",
+                "heading2": "Into",
+                "warning": "Please note that any <b>script assignments</b> and <b>trackers</b> will be merged into the target object. This action cannot be reversed!"
+            },
+            "unlink": {
+                "heading1": "Split following object",
+                "heading2": "Into",
+                "warning": "Please note that any <b>script assignments</b> and <b>trackers</b> will remain under the source object."
+            }
+        },
+        "dungeons_options": {
+            "title": "Nastavení simulátoru",
+            "threshold": {
+                "title": "More simulation threshold",
+                "description": "More only keeps floors with a win chance in this range. When a floor falls outside it, the rest of that dungeon is skipped.",
+                "label": "Threshold % - Any dungeon enemy outside this threshold will be skipped",
+                "more": "Additional dungeons in More mode",
+                "more_description": "Include Twister, Sandstorm, Tower or Class dungeons when using the More mode",
+                "include_twister": "Include Twister",
+                "include_sandstorm": "Include Sandstorm",
+                "include_tower": "Include Tower",
+                "include_class_dungeons": "Include Class dungeons"
+            },
+            "limits": {
+                "title": "Simulation limits",
+                "description": "Limit how many floors are simulated when using the Remaining mode",
+                "twister": "Twister",
+                "sandstorm": "Sandstorm"
+            },
+            "precision": "Decimal places shown for the win chance",
+            "image_background": {
+                "label": "Results image background",
+                "dark": "Dark",
+                "white": "White"
+            }
+        },
+        "simulator_options": {
+            "title": "Simulator options",
+            "precision": "Decimal places shown for the win chance"
+        },
+        "analyzer_autofill": {
+            "title": "Dostupná data",
+            "enemies": "Enemies",
+            "players": "Players",
+            "enemy": "Enemy",
+            "player": "Player",
+            "enemy_placeholder": "Select an enemy",
+            "player_placeholder": "Select a player"
+        },
+        "editor_shortcuts": {
+            "title": "Zkratky editoru",
+            "shortcuts": {
+                "ctrl_s": {
+                    "key": "Ctrl + S",
+                    "description": "Uložit skript"
+                },
+                "ctrl_shift_s": {
+                    "key": "Ctrl + Shift + S",
+                    "description": "Uložit skript a vrátit se zpět"
+                },
+                "tab": {
+                    "key": "Záložka",
+                    "description": "Add indent to selected lines<br>Move to next field"
+                },
+                "shift_tab": {
+                    "key": "Shift + Tab",
+                    "description": "Remove indent from selected lines<br>Move to previous field"
+                },
+                "ctrl_shift_x": {
+                    "key": "Ctrl + Shift + X",
+                    "description": "Comment or uncomment selected lines"
+                },
+                "ctrl_space": {
+                    "key": "Ctrl + Mezerník",
+                    "description": "Zobrazit návrhy"
+                },
+                "ctrl_c": {
+                    "key": "Ctrl + C",
+                    "description": "Kopírovat výběr"
+                },
+                "ctrl_v": {
+                    "key": "Ctrl + V",
+                    "description": "Vložit"
+                },
+                "ctrl_x": {
+                    "key": "Ctrl + X",
+                    "description": "Vyjmout výběr"
+                }
+            }
+        },
+        "script_manual": {
+            "title": "Manuál",
+            "deprecated": "zastaralé",
+            "heading": {
+                "header": "Headers for all characters",
+                "header_protected": "Headers for own guild members",
+                "header_group": "Headers for all guilds",
+                "header_private": "Headers for own characters",
+                "header_scoped": "Accessors for objects",
+                "function": "Funkce",
+                "enum": "Enumerations",
+                "constant": "Default constants",
+                "variable": "Proměnné",
+                "command": "Příkazy"
+            },
+            "description": {}
+        },
+        "analyzer_options": {
+            "title": "Analyzer Options",
+            "option": {
+                "rage_display_mode": {
+                    "title": "Rage display mode",
+                    "value": {
+                        "decimal": "Decimal",
+                        "percentage": "Procentuálně",
+                        "fraction": "Fractional"
+                    }
+                },
+                "type_display_mode": {
+                    "title": "Attack type display mode",
+                    "value": {
+                        "text": "Name",
+                        "text_with_id": "Name with ID",
+                        "id": "ID"
+                    }
+                },
+                "base_damage_error_margin": {
+                    "title": "Acceptable base error"
+                },
+                "group_sort": {
+                    "title": "Sort groups by",
+                    "value": {
+                        "default": "Default",
+                        "fight_count": "Fight count",
+                        "fighter_b_level": "Level of player B"
+                    }
+                }
+            }
+        },
+        "fight_statistical_analysis": {
+            "title": "Statistical analysis",
+            "selector": "Filter expression",
+            "count": "Počet",
+            "add": "Přidat počítadlo",
+            "variables": "Dostupné proměnné:"
+        },
+        "script_edit": {
+            "title": {
+                "edit": "Edit script",
+                "create": "Add new script"
+            },
+            "name": "Name",
+            "description": "Description",
+            "source": "Content",
+            "tables": "Kompatibilní tabulky",
+            "content": {
+                "empty": "Prázdné",
+                "current": "Aktuální obsah editoru"
+            },
+            "category": {
+                "defaults": "Duplikovat výchozí skript",
+                "clone": "Duplikovat existující skript"
+            },
+            "error_title": "Varování",
+            "error_name_blank": "Název skriptu nesmí být prázdný"
+        },
+        "script_archive": {
+            "title": "Archivované skripty",
+            "filter": "Filtrovat podle typu",
+            "clear": "Odstranit všechny položky z archívu",
+            "copy_toast": "Kód byl zkopírován",
+            "unknown": "Neznámý",
+            "types": {
+                "all": "Zobrazit všechny změny",
+                "create": "Skript vytvořen",
+                "overwrite": "Skript byl přepsán novou verzí",
+                "save": "Skript uložen",
+                "remove": "Skript odstraněn",
+                "discard": "Změny byly zahozeny"
+            },
+            "item": {
+                "description": "Archivováno: #{change}. Vyprší: #{expire}",
+                "temporary": "v dočasném režimu"
+            }
+        },
+        "script_repository": {
+            "title": "Online skripty",
+            "search": "Hledat ...",
+            "list_add": "Přidat publikovaný skript do vašeho seznamu",
+            "list_add_key": "Kód",
+            "list_add_create": "Uložit jako nový skript",
+            "list_add_accept": "Přidat do mého seznamu",
+            "list": {
+                "about": "Vytvořeno uživatelem #{author}",
+                "about_with_uses": "Vytvořeno uživatelem #{author}; #{uses} použití",
+                "no_description": "Bez popisu",
+                "remove": "Odebrat skript z vašeho seznamu",
+                "private": "Tento skript je soukromý",
+                "public": "Tento skript je veřejný",
+                "default": "This script is available to everyone locally",
+                "new": "Novinka!"
+            },
+            "error_fetch": {
+                "title": "Při načítání skriptů došlo k chybě",
+                "message": "Chvíli počkejte a zkuste to znovu"
+            }
+        },
+        "statistics_integration_options": {
+            "title": "Nastavení integrace statistik",
+            "slot": "Slot",
+            "limit": {
+                "title": "Maximální počet zobrazených položek",
+                "placeholder": "Použijte 0 k vypnutí"
+            },
+            "ignored_duration": {
+                "title": "Ignorovat záznamy starší než",
+                "0": "Žádný",
+                "86400000": "> 1 den",
+                "604800000": "> 1 týden",
+                "2592000000": "> 1 měsíc",
+                "7776000000": "> 3 měsíce"
+            },
+            "ignored_identifiers": {
+                "title": "Ignorovaní hráči a skupiny"
+            }
+        },
+        "delete_all": {
+            "title": "Smazat vše",
+            "notice": "Opravdu chcete smazat všechny vaše data?"
+        },
+        "delete_script": {
+            "title": "Smazat skript",
+            "notice": "Opravdu chcete trvale odstranit vybraný skript?",
+            "notice_bonus_remote": "<br><br>This will not unpublish your script and you will lose edit access to it!",
+            "notice_bonus_used": "<br><br>This script is currently applied to following tables: #{tables}"
+        },
+        "delete_remote_script": {
+            "title": "Unpublish script",
+            "message": "This action will revoke the code associated with this script and it will be deleted permanently! Are you sure you want to continue?"
+        },
+        "remote_script_verification": {
+            "title": "Script verification",
+            "message": "Your script has to be verified before it is made available in the public repository. By proceeding with this action you will automatically request verification.<br><br>The verification process may take up to several days."
+        },
+        "warning": {
+            "title": "Vyskytl se problém!",
+            "continue": "Pokračovat"
+        },
+        "error": {
+            "title": "Vyskytl se vážný problém!",
+            "notice#": "Tento problém mohl být způsoben vašim aktuálním profilem.<br>Klikněte níže pro přepnutí do výchozího profilu.",
+            "refresh": "Znovu načíst stránku",
+            "temporary": "Open page in temporary mode",
+            "revert": "Přepnout na výchozí profil"
+        },
+        "changelog": {
+            "release": "Verze",
+            "continue": "Pokračovat"
+        },
+        "file_edit": {
+            "title": "Upravit soubor",
+            "timestamp": "Datum",
+            "cancel": "Zrušit",
+            "save": "Uložit"
+        },
+        "edit_file_tag": {
+            "title": "Upravit tagy",
+            "current": "Tags",
+            "cancel": "Zrušit",
+            "clear": "Remove all tags",
+            "color": {
+                "background": "Background",
+                "foreground": "Foreground",
+                "invalid": "Enter 6 hex digits"
+            },
+            "insert": {
+                "title": "Add new tag",
+                "placeholder": "Tag name",
+                "tooltip": "Add new tag"
+            }
+        },
+        "profile_create": {
+            "title": "Vytvořit nebo upravit profil",
+            "id": "ID",
+            "name": "Název",
+            "slot": "Slot",
+            "index": "Index",
+            "operation": "Operace",
+            "equals": "Rovno",
+            "above": "Větší",
+            "below": "Menší",
+            "between": "Mezi",
+            "value": "Hodnota",
+            "secondary": "Vedlejší filtr",
+            "cancel": "Zrušit",
+            "save": "Uložit",
+            "default": "Výchozí",
+            "profile": "Profil",
+            "none": "Žádný",
+            "ast": {
+                "primary": "Hlavní AST výraz",
+                "secondary": "Vedlejší AST výraz",
+                "optional": "volitelný"
+            },
+            "player": {
+                "primary": "Hlavní filtr",
+                "secondary": "Vedlejší filtr"
+            },
+            "group": {
+                "primary": "Hlavní filter (cechy)",
+                "secondary": "Vedlejší filtr (cechy)"
+            }
+        },
+        "confirm": {
+            "cancel": "Zrušit",
+            "ok": "Ok",
+            "wait_n_seconds": "Počkej %1 sekund ..."
+        },
+        "input": {
+            "cancel": "Zrušit",
+            "ok": "Ok"
+        },
+        "data_manage": {
+            "cancel": "Zrušit",
+            "ok": "Odstranit",
+            "title": "Opravdu chcete odstranit tyto soubory, hráče nebo cechy?",
+            "skip_next": "Příště nezobrazovat",
+            "label": {
+                "group": "Následující skupiny budou odstraněny:",
+                "player": "Následující postavy budou odstraněny:",
+                "file": "Následující soubory budou odstraněny:"
+            }
+        },
+        "simulator_debug": {
+            "cancel": "Zrušit",
+            "fields": {
+                "CritBase": "Damage multiplier of a critical hit before any bonus.",
+                "CritGladiatorBonus": "Critical damage added for each Gladiator level above the opponent's.",
+                "CritEnchantmentBonus": "Critical damage added when a weapon has the critical hit enchantment.",
+                "Attribute": "Main attribute.",
+                "HealthMultiplier": "Health per Constitution point and level. Also scales the Battlemage fireball against this class.",
+                "WeaponMultiplier": "Scales the minimum weapon damage that comes from the level. Used when the equipped weapon is weaker.",
+                "DamageMultiplier": "Multiplies all damage this class deals.",
+                "MaximumDamageReduction": "Highest damage reduction armor can give, in %.",
+                "MaximumDamageReductionMultiplier": "Multiplies the damage reduction from armor, after the cap.",
+                "SkipChance": "Chance to skip (commonly block or evade) an attack.",
+                "SkipLimit": "Most skips in a row. The count resets when an attack hits.",
+                "SkipType": "What a skip does.",
+                "SkipVariant": "How a skipped attack is shown in fight logs.",
+                "UseBlockChance": "Uses the block chance set on the player instead of the skip chance.",
+                "BypassDamageReduction": "Ignores the opponent's armor.",
+                "BypassSkipChance": "Attacks can't be blocked or evaded.",
+                "BypassSpecial": "Turns off the opponent's class abilities, such as revives, summons and the fireball.",
+                "ReviveChance": "Chance to revive after dying.",
+                "ReviveChanceDecay": "Revive chance lost after each revive.",
+                "ReviveHealth": "Health after the first revive, in % of max health.",
+                "ReviveHealthMin": "Lowest health after a revive, in % of max health.",
+                "ReviveHealthDecay": "Revive health lost after each revive, in % of max health.",
+                "ReviveDamage": "Damage dealt before any revive, in % of normal damage.",
+                "ReviveDamageMin": "Lowest damage dealt after revives, in % of normal damage.",
+                "ReviveDamageDecay": "Damage lost after each revive, in % of normal damage.",
+                "ReviveMax": "Most revives per fight.",
+                "SwoopChance": "Chance of a swoop at the start of the fight. A swoop is an extra attack before the normal one.",
+                "SwoopChanceMin": "Lowest swoop chance.",
+                "SwoopChanceMax": "Highest swoop chance.",
+                "SwoopChanceDecay": "Swoop chance lost after each swoop. A negative value raises it.",
+                "SwoopBonus": "Added to the damage multiplier for a swoop.",
+                "CriticalSwoopBug": "Copies a game bug: a critical swoop adds the critical and swoop bonuses together instead of multiplying them.",
+                "EffectRounds": "Turns between songs. The first song plays on the first turn.",
+                "EffectBaseDuration": "Attacks a song lasts, for song levels 1 to 3.",
+                "EffectBaseChance": "How often each song level is picked, as weights for levels 1 to 3.",
+                "EffectValues": "Damage bonus of a song, for song levels 1 to 3.",
+                "CriticalSongBug": "Copies a game bug: a critical hit during a song adds the critical and song bonuses together instead of multiplying them.",
+                "SummonChance": "Chance to summon a minion when none is out.",
+                "SummonImmediateAttack": "The minion attacks on the turn it is summoned.",
+                "StanceInitial": "Stance at the start of the fight.",
+                "TinctureChance": "Chance to throw a tincture instead of a normal attack, when none is active.",
+                "TinctureReviveBug": "Copies a game bug: when the tincture poison kills an opponent who revives or uses Seal of Death, the normal attack after it keeps the tincture's damage.",
+                "DaggerChance": "Chance of a dagger attack after a normal attack, until Seal of Death is used.",
+                "DaggerSacrifice": "Current health lost on each dagger attack, in %.",
+                "PactStacksMax": "Most Blood Pact stacks. Each dagger attack adds one.",
+                "SealHealth": "Health after Seal of Death revives, in % of max health.",
+                "SealHealthPerStack": "Revive health added for each Blood Pact stack, in % of max health.",
+                "ScytheChance": "Chance of a scythe attack instead of a normal attack after Seal of Death."
+            },
+            "general": "General",
+            "groups": {
+                "Rage": "State the Druid enters for its next turn after evading an attack.",
+                "Summons": "Minions the Necromancer can summon. One is picked at random.",
+                "Stances": "Paladin stances. The Paladin switches through them in order.",
+                "TinctureThrow": "State used for the tincture throw. The Plague Doctor stays in it after a blocked throw until the next throw.",
+                "TinctureRounds": "Plague Doctor states while a tincture is active, by turns left. A landed throw starts at 3 turns left.",
+                "Dagger": "State used for the dagger attack.",
+                "Scythe": "State used for the scythe attack.",
+                "Revived": "State after Seal of Death revives the Blood Weaver."
+            },
+            "items": {
+                "Summons": "Summon #{index}",
+                "TinctureRounds": "Turns left: #{index}"
+            },
+            "ok": "Použít",
+            "opponents": {
+                "bonus": "Bonus (%)",
+                "description": "Changes the damage dealt to each class. The bonus is added to the damage multiplier, then the result is multiplied by the multiplier.",
+                "multiplier": "Multiplier"
+            },
+            "options": {
+                "skip_type": {
+                    "default": "Block or evade the attack",
+                    "control": "Take the opponent's turn"
+                },
+                "skip_variant": {
+                    "none": "None",
+                    "block": "Block",
+                    "evade": "Evade",
+                    "magic": "Magic",
+                    "block_heal": "Block and heal"
+                }
+            },
+            "reset": "Reset all",
+            "reset_field": "Reset to default",
+            "sections": {
+                "stats": "Stats",
+                "skip": "Skip",
+                "ability": "Ability",
+                "bugs": "Bugs",
+                "opponents": "Against classes"
+            },
+            "state_fields": {
+                "Duration": "Turns the minion stays.",
+                "DamageBonus": "Added to the damage multiplier in this state.",
+                "SkipChance": "Chance to block or evade an attack in this state.",
+                "SkipVariant": "How a skipped attack is shown in fight logs in this state.",
+                "CriticalBonus": "Critical damage added in this state.",
+                "CriticalChance": "Highest critical chance in this state.",
+                "CriticalChanceBonus": "Added to the critical chance from Luck in this state, before the cap.",
+                "ReviveCount": "Times the minion can come back.",
+                "ReviveDuration": "Turns the minion stays after coming back.",
+                "ReviveChance": "Chance the minion comes back when its time runs out.",
+                "DamageReductionBonus": "Damage reduction added to armor in this state, in %, before the cap.",
+                "MaximumDamageReductionBonus": "Added to the highest damage reduction from armor in this state, in %.",
+                "StanceChangeChance": "Chance to switch to the next stance at the start of each turn.",
+                "HealMultiplier": "Damage of a blocked attack healed instead, in %."
+            },
+            "title": "Nastavení simulátoru"
+        },
+        "simulator_custom_preset": {
+            "title": "Add custom preset",
+            "close": "Close",
+            "insert": "Insert preset"
+        }
+    },
+    "attributes": {
+        "tabs": {
+            "gold_exp": "Zlato & Zkušenosti",
+            "fortress": "Pevnost",
+            "underworld": "Podsvětí",
+            "gold_table": "Gold Table"
+        },
+        "float": {
+            "title": "Character values",
+            "quarters": "Labourer's Quarters"
+        },
+        "gold": {
+            "title": "Zlato",
+            "group": "Guild bonus %",
+            "tower": "Tower bonus %",
+            "mine": "Důl na drahokamy",
+            "pit": "Zlatý důl",
+            "pit_cap": "Gold Pit capacity",
+            "pit_hr": "Hourly Gold Pit",
+            "pit_time": "Gold Pit time",
+            "rune": "Item Quality Rune",
+            "reward": "Environmental reward",
+            "guard_hr": "Hourly guard duty",
+            "dice_3": "Dice game (3 of a kind)",
+            "dice_4": "Hra v kostky (4 stejné)",
+            "dice_5": "Hra v kostky (5 stejných)",
+            "gem_s": "Malý drahokam",
+            "gem_m": "Střední drahokam",
+            "gem_l": "Velký drahokam",
+            "pot_10": "10% lektvar",
+            "pot_15": "15% lektvar",
+            "pot_25": "25% lektvar",
+            "pot_w": "Witch Potion",
+            "pot_pm": "Mushroom PoEL",
+            "pot_pg": "Gold PoEL",
+            "scroll": "Witch Scroll",
+            "glass": "Quicksand Hourglass",
+            "glass_10": "10 Quicksand Hourglasses",
+            "calendar_1": "Calendar 1 bar",
+            "calendar_3": "Calendar 3 bars / Locked",
+            "arena": "Arena Max",
+            "reroll": "Fortress Reroll",
+            "tower_reward": "Tower (Level is enemy level)",
+            "twister_reward": "Twister (Level is enemy level)"
+        },
+        "experience": {
+            "title": "Experience",
+            "hydra": "Hydra heads",
+            "academy": "Akademie",
+            "academy_hr": "Hourly Academy",
+            "academy_time": "Academy time",
+            "academy_cap": "Academy capacity",
+            "next": "Další úroveň",
+            "arena": "Aréna",
+            "daily": "Denní mise",
+            "dungeon": "Dungeon (Level is enemy level)",
+            "twister": "Twister (Level is enemy level)",
+            "wheel_1": "Wheel book",
+            "wheel_2": "Wheel books",
+            "calendar_1": "Calendar 1 book",
+            "calendar_2": "Calendar 2 books",
+            "calendar_3": "Calendar 3 books",
+            "habitat": "Habitat Boss"
+        },
+        "quests": {
+            "title": "Quests (Experimental)",
+            "notice": "* Final values represent smallest quest segment with no enchantments applied.",
+            "album": "Album %",
+            "group_exp": "Guild XP %",
+            "group_gold": "Guild Gold %",
+            "tower": "Věž",
+            "rune_exp": "Experience Rune",
+            "rune_gold": "Gold Rune",
+            "min_xp": "Minimum XP",
+            "max_xp": "Maximum XP",
+            "min_gold": "Minimum Gold",
+            "max_gold": "Maximum Gold",
+            "enchantment_exp": "XP Enchantment",
+            "enchantment_gold": "Gold Enchantment"
+        },
+        "expeditions": {
+            "title": "Expeditions (Experimental)",
+            "notice": "* Values represent 25 thirst expedition rewards",
+            "album": "Scrapbook %",
+            "group_exp": "Guild XP %",
+            "group_gold": "Guild Gold %",
+            "tower": "Věž",
+            "rune_exp": "Experience Rune",
+            "rune_gold": "Gold Rune",
+            "stars": "Stars",
+            "mount": {
+                "title": "Mount",
+                "none": "None",
+                "pig": "Prase / Kráva",
+                "wolf": "Vlk / Kůň",
+                "raptor": "Raptor / Tigr",
+                "griffin": "Griffin"
+            },
+            "enchantment_exp": "XP Enchantment",
+            "enchantment_gold": "Gold Enchantment",
+            "xp": "XP (Final)",
+            "gold_chest": "Gold (Chest)",
+            "gold_mid": "Gold (Mid)",
+            "gold": "Gold (Final)"
+        },
+        "misc": {
+            "title": "Miscellaneous",
+            "gate": "Brána do podsvětí",
+            "torture": "Mučírna",
+            "souls": "Duše (úroveň nepřítele)"
+        },
+        "calc": {
+            "title_at": "Calculate attribute price at",
+            "title_between": "Calculate attribute price between",
+            "attribute": "Atribut",
+            "cost": "Cena",
+            "from": "Od",
+            "to": "Do"
+        },
+        "gold_table": {
+            "copy": "Kopírovat tabulku",
+            "copy_comma": "Kopírovat tabulku (použít čárku jako desetinný oddělovač)",
+            "level": "Attribute / Level",
+            "price": "Attribute Price",
+            "curve": "Gold Curve",
+            "mount": "Griffinodrak",
+            "guard": "Guard Duty / Dice (3)"
+        }
+    },
+    "raids": {
+        "result": "Chance to defeat raid: #{chance}%",
+        "footer#": "Special thanks to Eggman & everyone else who went through the pain of gathering raid data for the greater good",
+        "raids": {
+            "hellevator_1": "HV 1: Highway to Hell",
+            "hellevator_2": "HV 2: Limbo",
+            "hellevator_3": "HV 3: Lust",
+            "hellevator_4": "HV 4: Gluttony",
+            "hellevator_5": "HV 5: Greed",
+            "hellevator_6": "HV 6: Wrath",
+            "hellevator_7": "HV 7: Heresy",
+            "hellevator_8": "HV 8: Violence",
+            "hellevator_9": "HV 9: Fraud",
+            "hellevator_10": "HV 10: Treachery",
+            "hellevator_11": "HV 11: Limbo II",
+            "hellevator_12": "HV 12: Highway to Hell II"
+        }
+    },
+    "hell_raids": {
+        "simulate_floors": "Simulate top floors",
+        "organize": "Auto organize",
+        "simulate_raids": "Simulate raids",
+        "drop": "Drag members here",
+        "raid_chance": "Min. chance in raid",
+        "floor_chance": "Min. chance in Hellevator",
+        "raid_limit": "Raids to clear",
+        "top_floor": "Top floor / Level",
+        "item_level": "Items #{level}",
+        "status": {
+            "beaten": "Floor #{floor}+, #{members}",
+            "lost": "Floor #{floor}+"
+        },
+        "members": {
+            "one": "#{count} member",
+            "many": "#{count} members"
+        },
+        "unallocated": "Unallocated",
+        "setup": {
+            "save": "Save setup",
+            "load": "Load setup",
+            "clear": "Clear setup"
+        },
+        "results": {
+            "copy": "Copy plan",
+            "raid": "Raid #{raid} (#{chance}%): #{members}",
+            "members": "Raid #{raid}: #{members}",
+            "unallocated": "Unallocated: #{members}"
+        }
+    },
+    "portal": {
+        "floor": "Floor",
+        "health": "Portal health",
+        "attacked_today": "Attacked today",
+        "not_beatable": "Not beatable within 4 weeks",
+        "damage": "Damage per attack: #{min}% - #{max}%, #{average}% on average",
+        "empty": "Load a character and press Simulate"
+    },
+    "idle": {
+        "title": "Správce arény",
+        "topbar": {
+            "suggest": {
+                "0": "Next 1 + BP",
+                "1": "Only next 1",
+                "2": "Only breakpoint"
+            },
+            "number": {
+                "0": "Labeled",
+                "1": "Scientific"
+            }
+        },
+        "table": {
+            "building": "Budova",
+            "upgrades": "Vylepšení",
+            "level": "Úroveň",
+            "level_next": "Následující úroveň",
+            "cycle_duration": "Cyklus",
+            "cycle_money": "Výnos za cyklus",
+            "money_share": "Podíl",
+            "upgrade_money": "Cena",
+            "upgrade_estimation": "Odhad",
+            "money_spent": "Celkové náklady",
+            "money_1h": "1 hodina",
+            "money_8h": "8 hodin",
+            "money_1d": "1 den",
+            "money_7d": "7 dní",
+            "runes": "Runy"
+        },
+        "building": {
+            "seat": "Sedadlo",
+            "popcorn_stand": "Stánek s popcornem",
+            "parking_lot": "Parkovací místo",
+            "trap": "Past",
+            "drinks": "Nápoje",
+            "deadly_trap": "Smrtonosná past",
+            "vip_seat": "VIP sedadlo",
+            "snacks": "Svačinka",
+            "straying_monsters": "Bludné Příšery",
+            "toilet": "Záchod"
+        },
+        "upgrades": {
+            "0": "Žádný",
+            "1": "Speed",
+            "2": "Gold",
+            "3": "Both",
+            "4": "Platinum"
+        }
+    },
+    "blacksmith": {
+        "item": {
+            "type": "Typ",
+            "value": "Atribut",
+            "double": "Jedná se o zbraň pro mága nebo lučišníka?",
+            "types": {
+                "normal_1": "Normální (1 atribut)",
+                "normal_2": "Normální (2 atributy)",
+                "epic_3": "Epický (3 atributy)",
+                "epic_5": "Epický (5 atributů)"
+            }
+        },
+        "table": {
+            "total": "Celkem",
+            "bonus": "Bonus",
+            "lost": "Ztráta",
+            "reclaimable": "Reclaimable",
+            "required": "Required",
+            "invalid": "Please insert valid attribute value"
+        }
+    },
+    "validations": {
+        "empty": "This field is required",
+        "number_min": "Value has to be at least #{min}",
+        "number_max": "Value has to be at most #{max}"
+    },
+    "inventory": {
+        "tab": {
+            "inventory": "Inventory",
+            "resources": "Resources"
+        },
+        "section": {
+            "equipped": "Equipped items",
+            "backpack": "Backpack",
+            "player": "Player",
+            "shops": "Weapon & Magic shop",
+            "dummy": "Mannequin",
+            "storage": "Backpack",
+            "overview": "Overview",
+            "summary": "Summary"
+        },
+        "flip": "Flip All",
+        "ignore_gems": "Ignore gems",
+        "ignore_upgrades": "Ignore upgrades",
+        "tag": {
+            "enchanted": "Enchanted",
+            "washed": "Washed",
+            "socketed": "Socketed"
+        },
+        "rune_suffix": {
+            "1": "of Wealth",
+            "2": "of Epic Attraction",
+            "3": "of Quality",
+            "4": "of Knowledge",
+            "5": "of Health",
+            "6": "of Fire",
+            "7": "of Ice",
+            "8": "of Lightning",
+            "9": "of Elements",
+            "10": "of Fire",
+            "11": "of Ice",
+            "12": "of Lightning"
+        },
+        "item": {
+            "damage": "Damage range",
+            "upgrades": "Upgrades",
+            "sell": "Sell:",
+            "dismantle": "Dismantle:",
+            "upgrade": "Upgrade:",
+            "transmog": "T:"
+        },
+        "comparison": {
+            "no_rune": "No rune",
+            "no_socket": "No socket",
+            "empty_socket": "Empty Socket"
+        },
+        "stat": {
+            "health": "Health",
+            "armor": "Armor",
+            "reduction": "Max Reduction Level",
+            "range_min": "Minimum Range",
+            "range_max": "Maximum Range",
+            "range_average": "Average Range",
+            "critical": "Max Crit Chance Level",
+            "damage_min": "Minimum Damage",
+            "damage_max": "Maximum Damage",
+            "damage_average": "Average Damage"
+        },
+        "summary": {
+            "current": "Current resources",
+            "sold": "Sold resources",
+            "dismantled": "Dismantled resources",
+            "spendable": "Spendable resources",
+            "used": "Used resources"
+        }
+    },
+    "scrapbook": {
+        "tab": {
+            "items": "Items",
+            "legendaries": "Legendaries"
+        },
+        "unlock_level": "Unlock level",
+        "shared": "Shared",
+        "group": {
+            "normal": "Normal",
+            "epic": "Epic"
+        },
+        "note": {
+            "toilet": "Toilet",
+            "easter": "Easter event",
+            "halloween": "Halloween event",
+            "christmas": "Christmas event",
+            "twister_100": "Twister 100+",
+            "twister_250": "Twister 250+",
+            "twister_500": "Twister 500+",
+            "birthday": "S&F Birthday event",
+            "valentines": "Valentines event",
+            "football": "Football event",
+            "twitch": "Twitch drops",
+            "samurai": "Samurai event",
+            "bbq": "BBQ event",
+            "gloom": "Gloom event",
+            "viking": "Viking event"
+        },
+        "filter": {
+            "search": "Search",
+            "status": "Status",
+            "worn_by": "Worn by",
+            "any_class": "Any class",
+            "item_class": "Item class",
+            "kind": "Kind",
+            "rarity": "Rarity",
+            "origin": "Source"
+        },
+        "status": {
+            "missing": "Missing",
+            "collected": "Collected",
+            "marked": "Marked",
+            "all": "All"
+        },
+        "origin": {
+            "regular": "Regular",
+            "toilet": "Toilet",
+            "event": "Events",
+            "twister": "Twister",
+            "easter": "Easter",
+            "halloween": "Halloween",
+            "christmas": "Christmas",
+            "birthday": "Birthday",
+            "valentines": "Valentines",
+            "football": "Football",
+            "twitch": "Twitch",
+            "samurai": "Samurai",
+            "bbq": "BBQ",
+            "gloom": "Gloom",
+            "viking": "Viking",
+            "twister_100": "100+",
+            "twister_250": "250+",
+            "twister_500": "500+"
+        },
+        "empty": "This character has no scrapbook data.",
+        "nothing": "No items match these filters."
+    },
+    "build_planner": {
+        "tab": {
+            "fortress": "Fortress",
+            "underworld": "Underworld"
+        },
+        "reset": "Reset",
+        "add": "Add #{name}",
+        "insert": "Insert here",
+        "remove": "Remove step",
+        "build": "Build",
+        "skip": "Skip",
+        "resources": "Resources",
+        "max": "Max",
+        "needs": "Needs #{building} #{level}",
+        "removed": {
+            "title": "Steps removed",
+            "message": "#{count} steps can't be built anymore",
+            "message_one": "#{count} step can't be built anymore"
+        },
+        "copy_image": "Copy as image",
+        "save_image": "Save as image",
+        "copy_image_toast": {
+            "title": "Copy",
+            "message": "Image has been copied"
+        },
+        "link_error": {
+            "title": "Plan not loaded",
+            "message": "This link doesn't contain a Build Planner plan"
+        }
+    },
+    "bestiary": {
+        "groups": {
+            "light": "Light World",
+            "shadow": "Shadow World",
+            "tower": "Tower",
+            "idols": "Loop of Idols",
+            "twister": "Twister",
+            "sandstorm": "Sandstorm",
+            "portal": "Demon's Portal",
+            "class": "Class World",
+            "expeditions": "Expeditions"
+        },
+        "back": "Back",
+        "switch_shadow": "Switch to Shadow World",
+        "switch_light": "Switch to Light World",
+        "search": "Search",
+        "search_placeholder": "Search #{name}",
+        "level": "Level #{level}",
+        "health": "Health",
+        "weapon_range": "Weapon Range",
+        "copy": "Copy for simulator",
+        "rewards": {
+            "gold": "Gold",
+            "item": "Item",
+            "item_epic": "Epic item",
+            "item_epic_universal": "Epic item",
+            "wood": "Wood",
+            "stone": "Stone",
+            "metal": "Metal",
+            "arcane": "Arcane splinters",
+            "fruit_basket": "Fruit basket",
+            "any_class": "Any class"
+        },
+        "experience": "XP",
+        "footer#": "Special thanks to Milado"
+    }
+}
