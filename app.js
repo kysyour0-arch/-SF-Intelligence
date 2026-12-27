@@ -446,12 +446,16 @@ async function analyzeSelectedWithNativePlayerModel(usePastedExport=false){
  if(button)button.disabled=true;
  if(status)status.textContent="Uruchamiam natywny model SFTools…";
  try{
-  const isEnginePage=()=>{try{return frame.contentWindow?.location?.pathname?.endsWith("/sftools/index.html")}catch{return false}};
+  const isEnginePage=()=>{try{const path=frame.contentWindow?.location?.pathname||"";return /\/sftools(?:\/index\.html|\/)?$/.test(path)}catch{return false}};
   if(!isEnginePage()){
    const loaded=new Promise((resolve,reject)=>{
-    const timer=setTimeout(()=>reject(new Error("Silnik SFTools nie załadował się w ciągu 20 sekund.")),20000);
-    frame.addEventListener("load",()=>{clearTimeout(timer);if(isEnginePage())resolve();else reject(new Error("Silnik SFTools otworzył nieoczekiwaną stronę."));},{once:true});
+    let settled=false;
+    const finish=(error)=>{if(settled)return;settled=true;clearTimeout(timer);frame.removeEventListener("load",onLoad);error?reject(error):resolve()};
+    const onLoad=()=>{if(isEnginePage())finish();};
+    const timer=setTimeout(()=>{let path="niedostępna";try{path=frame.contentWindow?.location?.pathname||"pusta"}catch{}finish(new Error("Nie udało się otworzyć głównej strony SFTools (ścieżka: "+path+"). Odśwież aplikację i spróbuj ponownie."));},20000);
+    frame.addEventListener("load",onLoad);
     frame.src=frame.dataset.src||"./sftools/index.html";
+    if(isEnginePage())finish();
    });
    await loaded;
   }
