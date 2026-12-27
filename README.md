@@ -1,4 +1,4 @@
-# S&F Intelligence — Character System 0.10.0
+# S&F Intelligence — Character System 0.11.1
 
 Responsywna aplikacja PWA do analizy postaci w Shakes & Fidget.
 
@@ -70,7 +70,7 @@ Szczegóły: [INTEGRATION.md](INTEGRATION.md).\n\n## Oficjalna integracja Playa 
 - Import nie wysyła danych do serwera i nie odczytuje sesji Endpoint. Dokładne mapowanie ekwipunku wymaga próbki rzeczywistego eksportu bez danych poufnych.
 
 
-## Wersja 0.10.0 — rzeczywisty eksport SFTools
+## Wersja 0.11.1 — rzeczywisty eksport SFTools
 - Dodano rozpoznawanie formatu `{"players":[...],"groups":[...]}`.
 - Import obejmuje postać, świat, identyfikator klasy, gildie, lochy, osiągnięcia, zasoby, mikstury, album, zadania, postęp i surowe tablice ekwipunku.
 - Dane zapisują się lokalnie; pola identyfikacyjne, `webshopid` i dane sesyjne są odfiltrowywane.
@@ -81,3 +81,9 @@ Szczegóły: [INTEGRATION.md](INTEGRATION.md).\n\n## Oficjalna integracja Playa 
 - Odświeżono interfejs w kierunku kreskówkowego fantasy RPG: kamienne panele, złote detale, dekoracyjne obramowania i nowa paleta.
 - Dodano autorską ilustrację wektorową w nagłówku oraz tablicę przygód z kartami nawigacyjnymi.
 - Ujednolicono wygląd na urządzeniach mobilnych i desktopie; bez zewnętrznych grafik/licencjonowanych assetów.
+
+
+## Wersja 0.11.1 — grafiki i ikony z otwartą licencją
+- Dodano cztery ikony fantasy (smocza głowa, skrzyżowane miecze, zamek, tarcza) z kolekcji Game-icons.net.
+- Ikony są udostępniane na licencji CC BY 3.0; autorzy i źródło są wymienieni w `ASSET-CREDITS.md`.
+- Nie są to grafiki z Shakes & Fidget. Oryginalne zasoby Playa Games pozostają zarezerwowane do czasu uzyskania zgody lub udostępnienia ich na licencji zezwalającej na takie użycie.
