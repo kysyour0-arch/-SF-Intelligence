@@ -69,6 +69,22 @@ function decodeSftoolsEquipment(root){
 
  return result;
 }
+
+let sftoolsItemCatalog={};
+fetch("./data/sftools-items-pl.json").then(response=>{if(!response.ok)throw new Error("Katalog przedmiotów HTTP "+response.status);return response.json()}).then(data=>{sftoolsItemCatalog=data||{};characters.forEach(c=>{if(c.sftoolsRaw)c.inventoryItems=decodeSftoolsInventory(c.sftoolsRaw)});renderItems()}).catch(error=>console.warn("Nie udało się załadować polskiego katalogu SFTools:",error));
+function sftoolsItemDetails(type,pictureIndex,record){
+ const itemClass=Math.trunc(pictureIndex/1000)+1,itemIndex=pictureIndex%1000;
+ const shownClass=type>1&&itemIndex>=100?1:itemClass;
+ const key=type>=8
+  ?"item_type_"+String(type).padStart(2,"0")+"_pic_"+String(itemIndex).padStart(3,"0")
+  :"item_type_"+String(type).padStart(2,"0")+"_class_"+shownClass+"_pic_"+String(itemIndex).padStart(3,"0");
+ const name=sftoolsItemCatalog[key]||("Przedmiot #"+itemIndex);
+ const color=(itemIndex>=50||type===10)?0:((Number(record[5]||0)+Number(record[6]||0)+record.slice(7,10).reduce((a,v)=>a+Number(v||0),0)+record.slice(10,13).reduce((a,v)=>a+Number(v||0),0))%5);
+ const image=type>=10
+  ?"./sftools/res/items/"+type+"_"+itemIndex+"_1_1.png"
+  :"./sftools/res/items/"+type+"_"+itemIndex+"_"+(color+1)+"_"+itemClass+".png";
+ return {name,image,itemClass,itemIndex};
+}
 function decodeSftoolsInventory(root){
  const groups=[["backpackItems","Plecak i skrzynia"],["shakesItems","Sklep Shakes"],["fidgetItems","Sklep Fidget"]];
  const names=["strength","dexterity","intelligence","constitution","luck"];
@@ -79,9 +95,9 @@ function decodeSftoolsInventory(root){
   for(let offset=0,index=0;offset+18<data.length;offset+=19,index++){
    const d=data.slice(offset,offset+19),type=num(d[0])||0;
    if(type<=0)continue;
-   const pic=num(d[3])||0,attrTypes=d.slice(7,10).map(x=>num(x)||0),attrValues=d.slice(10,13).map(x=>num(x)||0),stats={};
+   const pic=num(d[3])||0,attrTypes=d.slice(7,10).map(x=>num(x)||0),attrValues=d.slice(10,13).map(x=>num(x)||0),stats={},details=sftoolsItemDetails(type,pic,d);
    names.forEach((name,n)=>{let value=0;for(let j=0;j<3;j++){const t=attrTypes[j];if(t===6||t===n+1||t===21+n||(n>=3&&t>=21&&t<=23))value+=attrValues[j]}if(value)stats[name]=value});
-   output.push({id:"sftools-"+field+"-"+index,source,position:field==="backpackItems"?(index<20?"Plecak":"Skrzynia"):"Oferta sklepu",name:"Przedmiot #"+(pic%1000),itemType:type,pictureIndex:pic,itemClass:Math.trunc(pic/1000)+1,itemIndex:pic%1000,itemLevel:num(d[17])||0,upgradeLevel:num(d[15])||0,gemPower:num(d[16])||0,socket:num(d[1])||0,enchantment:num(d[2])||0,rarity:type===10?"Specjalny":(type>=8?"Epicki":"Typ "+type),stats,damageMin:num(d[5])||0,damageMax:num(d[6])||0,record:d});
+   output.push({id:"sftools-"+field+"-"+index,source,position:field==="backpackItems"?(index<20?"Plecak":"Skrzynia"):"Oferta sklepu",name:details.name,image:details.image,itemType:type,pictureIndex:pic,itemClass:details.itemClass,itemIndex:details.itemIndex,itemLevel:num(d[17])||0,upgradeLevel:num(d[15])||0,gemPower:num(d[16])||0,socket:num(d[1])||0,enchantment:num(d[2])||0,rarity:type===10?"Specjalny":(type>=8?"Epicki":"Typ "+type),stats,damageMin:num(d[5])||0,damageMax:num(d[6])||0,record:d});
   }
  }
  return output;
@@ -267,7 +283,7 @@ function renderItems(){
  if(inventory){
   const rows=c?.inventoryItems||[];
   const bySource=[["Plecak i skrzynia",rows.filter(x=>x.source==="backpackItems")],["Sklep Shakes",rows.filter(x=>x.source==="shakesItems")],["Sklep Fidget",rows.filter(x=>x.source==="fidgetItems")]];
-  inventory.innerHTML=c?.sftoolsRaw?'<div class="inventory-summary"><span>Łącznie przedmiotów: <b>'+rows.length+'</b></span><span>Plecak / skrzynia: <b>'+bySource[0][1].length+'</b></span><span>Shakes / Fidget: <b>'+(bySource[1][1].length+bySource[2][1].length)+'</b></span></div>'+bySource.map(([title,list])=>'<div class="inventory-group"><h4>'+title+' · '+list.length+'</h4>'+(list.length?'<div class="inventory-record-grid">'+list.map(x=>'<article class="inventory-record"><div><b>'+esc(x.name)+'</b><small>'+esc(x.position)+' · '+esc(x.rarity)+' · klasa '+x.itemClass+'</small></div><div class="inventory-record-stats"><span>Poziom: '+fmt(x.itemLevel)+'</span><span>Ulepszenia: '+fmt(x.upgradeLevel)+'</span><span>Obrażenia / pancerz: '+fmt(x.damageMin)+' / '+fmt(x.damageMax)+'</span>'+Object.entries(x.stats).map(([k,v])=>'<span>'+statLabel(k)+': '+fmt(v)+'</span>').join("")+'</div></article>').join("")+'</div>':'<p class="muted">Brak przedmiotów w tej sekcji eksportu.</p>')+'</div>').join(""):'<div class="notice"><b>Pełny magazyn SFTools</b><p>Zaimportuj Export JSON zawierający backpackItems, aby zobaczyć zawartość plecaka, skrzyni i oferty sklepu. Wartości pochodzą z rekordów przedmiotów.</p></div>';
+  inventory.innerHTML=c?.sftoolsRaw?'<div class="inventory-summary"><span>Łącznie przedmiotów: <b>'+rows.length+'</b></span><span>Plecak / skrzynia: <b>'+bySource[0][1].length+'</b></span><span>Shakes / Fidget: <b>'+(bySource[1][1].length+bySource[2][1].length)+'</b></span></div>'+bySource.map(([title,list])=>'<div class="inventory-group"><h4>'+title+' · '+list.length+'</h4>'+(list.length?'<div class="inventory-record-grid">'+list.map(x=>'<article class="inventory-record"><div class="inventory-record-identity"><img class="inventory-item-image" src="'+esc(x.image)+'" alt="" loading="lazy" onerror="this.hidden=true"><div><b>'+esc(x.name)+'</b><small>'+esc(x.position)+' · '+esc(x.rarity)+' · klasa '+x.itemClass+'</small></div></div><div class="inventory-record-stats"><span>Poziom: '+fmt(x.itemLevel)+'</span><span>Ulepszenia: '+fmt(x.upgradeLevel)+'</span><span>Obrażenia / pancerz: '+fmt(x.damageMin)+' / '+fmt(x.damageMax)+'</span>'+Object.entries(x.stats).map(([k,v])=>'<span>'+statLabel(k)+': '+fmt(v)+'</span>').join("")+'</div></article>').join("")+'</div>':'<p class="muted">Brak przedmiotów w tej sekcji eksportu.</p>')+'</div>').join(""):'<div class="notice"><b>Pełny magazyn SFTools</b><p>Zaimportuj Export JSON zawierający backpackItems, aby zobaczyć zawartość plecaka, skrzyni i oferty sklepu. Wartości pochodzą z rekordów przedmiotów.</p></div>';
  }
  overview.innerHTML=c?'<div class="equipment-grid">'+EQUIPMENT_SLOTS.map(([slot,label])=>{const item=equippedItem(c,slot);return '<article class="equipment-slot"><div class="eyebrow">'+label.toUpperCase()+'</div>'+(item?'<b>'+esc(item.name)+'</b><small>'+esc(item.rarity||"Przedmiot")+(item.imported?' · z importu SFTools':'')+'</small><div class="slot-stats">'+statKeys().filter(k=>num(item.stats?.[k])!==null&&num(item.stats?.[k])!==0).map(k=>'<span>'+statLabel(k)+': <strong>'+fmt(item.stats[k])+'</strong></span>').join("")+'</div>'+(!item.imported?'<button class="text-button" data-unequip="'+slot+'">Zdejmij przedmiot</button>':''):'<div class="empty-slot">Puste miejsce</div>')+'</article>'}).join("")+'</div>':'<div class="notice"><b>Brak postaci</b><p>Dodaj lub zaimportuj postać, aby prowadzić jej ekwipunek.</p></div>';
  const filtered=items.filter(x=>(x.name+" "+slotLabel(x.slot)+" "+(x.rarity||"")).toLocaleLowerCase("pl").includes(itemSearch.toLocaleLowerCase("pl")));
