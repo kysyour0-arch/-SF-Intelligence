@@ -28,39 +28,85 @@ function extractPlayers(data){
  return hasPlayerFields(data)?[data]:[];
 }
 function snapshot(c){return{at:new Date().toISOString(),level:c.level,honor:c.honor,attributes:{...c.attributes}}}
-function normalize(data,fileName,source="import-json"){
+function sanitizeSftools(value){
+ if(Array.isArray(value))return value.map(sanitizeSftools);
+ if(!value||typeof value!=="object")return value;
+ const out={};
+ for(const [key,val] of Object.entries(value)){
+  if(/^(webshopid|identifier|token|access_token|refresh_token|cookie|cookies|session|sessionid|password|authorization)$/i.test(key))continue;
+  out[key]=sanitizeSftools(val);
+ }
+ return out;
+}
+function normalize(data,fileName,source="import-json",guildData=null){
  const wrapped=object(data),nested=read(wrapped,"character","player","hero","profile","SimulatorPlayer","simulatorPlayer");
  const root=object(nested&&typeof nested==="object"?nested:data);
+ const sftools=Array.isArray(read(root,"save"))&&read(root,"prefix")!==undefined;
  const stats=object(first(read(root,"attributes","stats","attributesTotal","baseAttributes"),{}));
  const equipment=first(read(root,"equipment","items","gear"),{});
  const attr=(...keys)=>num(statValue(first(read(stats,...keys),read(root,...keys))));
  const rawName=read(root,"name","characterName","playerName","username","nickname");
  const rawWorld=read(root,"world","server","realm","serverName");
- const rawClass=read(root,"class","characterClass","className","heroClass");
+ const rawClass=read(root,"className","characterClass","className","heroClass");
+ const classValue=read(root,"class");
  const guildValue=read(root,"guild");
- const guildName=typeof guildValue==="object"?read(guildValue,"name","Name"):guildValue;
+ const guildName=typeof guildValue==="object"?read(guildValue,"name","Name"):first(guildValue,read(root,"groupname","guildName"));
  const name=String(first(rawName,fileName.replace(/\.json$/i,""),"Nieznana postać"));
- const world=String(first(rawWorld,"Nieznany świat"));
+ const world=String(first(rawWorld, sftools?read(root,"prefix"):"Nieznany świat"));
  const level=num(read(root,"level","lvl","characterLevel"));
- const attributes={...stats,strength:attr("strength","str","s"),dexterity:attr("dexterity","dex","d"),intelligence:attr("intelligence","int","i"),constitution:attr("constitution","con","c"),luck:attr("luck","luk","l")};
- return{schemaVersion:3,id:String(first(read(root,"characterId","characterID","charId","id","ID"),uid())),name,world,className:String(first(rawClass,"Nieznana klasa")),level,honor:num(read(root,"honor")),rank:num(read(root,"rank","position")),guild:String(first(guildName,read(root,"guildName"),"")),armor:num(statValue(read(root,"armor"))),attributes,equipment,potions:object(first(read(root,"potions","flasks"),{})),runes:object(first(read(root,"runes","runeBonuses"),{})),gems:object(first(read(root,"gems","jewels"),{})),pets:object(first(read(root,"pets","petCollection"),{})),fortress:object(first(read(root,"fortress","underworld"),{})),resources:object(first(read(root,"resources","currency"),{})),mount:first(read(root,"mount","ride"),null),scrapbook:num(read(root,"scrapbook","albumProgress")),source,sourceFormat:hasPlayerFields(root)?"SFTools/SimulatorPlayer lub zgodny JSON":"JSON",updatedAt:new Date().toISOString(),history:Array.isArray(read(root,"history"))?read(root,"history"):[]}
+ const rawItems=sftools?{
+  equippedItems:sanitizeSftools(read(root,"equippedItems")||[]),
+  backpackItems:sanitizeSftools(read(root,"backpackItems")||[]),
+  fidgetItems:sanitizeSftools(read(root,"fidgetItems")||[]),
+  shakesItems:sanitizeSftools(read(root,"shakesItems")||[])
+ }:sanitizeSftools(equipment);
+ const rawAttrs={...stats,strength:attr("strength","str","s"),dexterity:attr("dexterity","dex","d"),intelligence:attr("intelligence","int","i"),constitution:attr("constitution","con","c"),luck:attr("luck","luk","l")};
+ return{
+  schemaVersion:4,id:String(first(read(root,"characterId","characterID","charId","id","ID"),uid())),
+  name,world,className:String(first(rawClass, sftools&&classValue!==undefined?"Klasa #"+classValue:classValue,"Nieznana klasa")),
+  classId:sftools?num(classValue):null,level,honor:num(read(root,"honor")),rank:num(read(root,"rank","position")),
+  guild:String(first(guildName,"")),guildData:guildData?sanitizeSftools(guildData):null,
+  armor:num(statValue(read(root,"armor"))),attributes:rawAttrs,
+  equipment:rawItems,potions:sftools?sanitizeSftools(read(root,"potions")||[]):object(first(read(root,"potions","flasks"),{})),
+  runes:object(first(read(root,"runes","runeBonuses"),{})),gems:object(first(read(root,"gems","jewels"),{})),
+  pets:sftools?sanitizeSftools(read(root,"units")||[]):object(first(read(root,"pets","petCollection"),{})),
+  fortress:object(first(read(root,"fortress","underworld"),{})),
+  resources:sftools?sanitizeSftools(read(root,"resources")||[]):object(first(read(root,"resources","currency"),{})),
+  mount:first(read(root,"mount","ride"),null),
+  scrapbook:sftools?sanitizeSftools(read(root,"scrapbook")||""):num(read(root,"scrapbook","albumProgress")),
+  dungeons:sftools?sanitizeSftools(read(root,"dungeons")||{}):sanitizeSftools(read(root,"dungeons")||{}),
+  achievements:sftools?sanitizeSftools(read(root,"achievements")||[]):[],
+  dailyTasks:sftools?sanitizeSftools(read(root,"dailyTasks")||[]):[],
+  dailyTasksRewards:sftools?sanitizeSftools(read(root,"dailyTasksRewards")||[]):[],
+  adventure:sftools?sanitizeSftools(read(root,"adventure")||[]):[],
+  calendar:sftools?sanitizeSftools(read(root,"calendar")||[]):[],
+  deeds:sftools?sanitizeSftools(read(root,"deeds")||[]):[],
+  deedProgress:sftools?sanitizeSftools(read(root,"deedProgress")||[]):[],
+  toilet:sftools?sanitizeSftools(read(root,"toilet")||[]):[],
+  maximumItemLevel:sftools?num(read(root,"maximumItemLevel")):null,
+  sftoolsRaw:sftools?sanitizeSftools({saveVersion:read(root,"saveVersion"),status:read(root,"status"),groupname:read(root,"groupname"),groupMetadata:read(root,"groupMetadata"),dice:read(root,"dice"),version:read(root,"version")}):null,
+  source,sourceFormat:sftools?"SFTools Export JSON":"JSON",updatedAt:new Date().toISOString(),
+  history:Array.isArray(read(root,"history"))?read(root,"history"):[]
+ };
 }
-
 function upsertCharacter(c){const idx=characters.findIndex(x=>(x.name.toLowerCase()===c.name.toLowerCase()&&x.world.toLowerCase()===c.world.toLowerCase())||(x.id===c.id));if(idx>=0){const prev=characters[idx];c.id=prev.id;c.history=[...(prev.history||[]),snapshot(c)].slice(-100);characters[idx]={...prev,...c}}else characters.push(c);selectedId=c.id}
 function importData(data,source="sftools-clipboard",fileName="SFTools"){
  const isAppExport=!!(data&&typeof data==="object"&&!Array.isArray(data)&&(data.app==="S&F Intelligence"||(read(data,"schemaVersion")&&Array.isArray(read(data,"characters")))));
  if(isAppExport&&Array.isArray(data.items)){for(const item of data.items)if(item&&item.id&&!items.some(x=>x.id===item.id))items.push(item);localStorage.setItem(ITEMS_STORE,JSON.stringify(items))}
  const valid=extractPlayers(data);
- if(!valid.length){alert("Nie rozpoznano profilu. Obsługujemy JSON z polami postaci oraz eksporty list. Sprawdź podgląd rozpoznawania przed importem.");return false}
+ if(!valid.length){alert("Nie rozpoznano profilu. Sprawdź strukturę pliku JSON.");return false}
+ const groups=Array.isArray(read(data,"groups"))?read(data,"groups"):[];
  let imported=0,skipped=0;
  for(let i=0;i<valid.length;i++){
-  const c=normalize(valid[i],fileName+(valid.length>1?"-"+(i+1):""),source);
-  const hasData=c.level!==null||c.className!=="Nieznana klasa"||Object.values(c.attributes).some(v=>v!==null&&typeof v!=="object")||!!(c.equipment&&Object.keys(c.equipment).length);
+  const raw=valid[i],groupRef=read(raw,"group");
+  const guild=groups.find(g=>read(g,"group")===groupRef)||null;
+  const c=normalize(raw,fileName+(valid.length>1?"-"+(i+1):""),source,guild);
+  const hasData=c.level!==null||c.classId!==null||c.className!=="Nieznana klasa"||Object.values(c.attributes).some(v=>v!==null&&typeof v!=="object")||Object.values(c.equipment||{}).some(v=>Array.isArray(v)&&v.length)||!!(c.dungeons&&Object.keys(c.dungeons).length)||!!c.sftoolsRaw;
   if(!hasData){skipped++;continue}
   upsertCharacter(c);imported++
  }
- if(!imported){alert("JSON zawiera obiekt, ale nie rozpoznano w nim poziomu, klasy, atrybutów ani ekwipunku. Nie zapisano pustego profilu.");return false}
- save();pickView("characters");alert("Zaimportowano lub zaktualizowano "+imported+" postaci."+(skipped?" Pominięto: "+skipped+".":"")+" Dane zapisano lokalnie.");return true
+ if(!imported){alert("JSON zawiera dane, ale nie rozpoznano profilu do zapisania.");return false}
+ save();pickView("characters");alert("Zaimportowano lub zaktualizowano "+imported+" postaci."+(skipped?" Pominięto: "+skipped+".":"")+" Dane zapisano lokalnie. Dane identyfikacyjne i webshopid pominięto.");return true
 }
 function parseImportJson(raw){const textValue=String(raw||"").trim();if(!textValue)return null;try{return JSON.parse(textValue)}catch{const a=textValue.indexOf("{"),b=textValue.lastIndexOf("}");if(a>=0&&b>a){try{return JSON.parse(textValue.slice(a,b+1))}catch{}}return null}}
 function previewSftoolsPayload(){
@@ -78,7 +124,7 @@ function importFile(file){if(!file)return;const reader=new FileReader();reader.o
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function fmt(v){return v===null||v===undefined||v===""?"—":esc(v)}
 function addEnhancements(){
- const side=$(".sidebar-bottom");if(side)side.innerHTML='<span class="status-dot"></span> TRYB ANALITYCZNY<small>Portal oficjalny · bez haseł w aplikacji</small><small class="app-version">WERSJA PROGRAMU · 0.9.0</small>';
+ const side=$(".sidebar-bottom");if(side)side.innerHTML='<span class="status-dot"></span> TRYB ANALITYCZNY<small>Portal oficjalny · bez haseł w aplikacji</small><small class="app-version">WERSJA PROGRAMU · 0.10.0</small>';
  const overview=$("#view-overview");if(overview&&!$("#account-connection")){const n=document.createElement("div");n.id="account-connection";n.className="connection-card";n.innerHTML='<div class="connection-head"><div><div class="eyebrow">OFFICIAL DATA SOURCE</div><h3>Połączenie z S&amp;F</h3></div><span class="connection-state">PORTAL OFICJALNY</span></div><p>Portal Playa Games udostępnia publiczne statystyki postaci i gildii. Otwórz go, wyszukaj swoją postać, a następnie zaimportuj dostępny plik lub dane do profilu. Automatyczna synchronizacja wymaga oficjalnego API/autoryzacji, których publiczna dokumentacja obecnie nie udostępnia.</p><div class="connection-actions"><a class="button primary" href="https://home.sfgame.net/en/stats/" target="_blank" rel="noopener">Otwórz Community Portal ↗</a><a class="button subtle" href="https://playa-games.helpshift.com/hc/pl/4-shakes-fidget-1653988985/faq/260-what-is-the-community-portal/" target="_blank" rel="noopener">Jak działa portal</a></div><div class="connection-foot"><b>Bezpieczeństwo:</b> nie wpisuj hasła, tokenu ani Character ID do S&amp;F Intelligence. Logowanie pozostaje na oficjalnej stronie Playa Games.</div>';overview.appendChild(n)}
  if(overview&&!$("#sftools-endpoint-guide")){const endpoint=document.createElement("div");endpoint.id="sftools-endpoint-guide";endpoint.className="connection-card endpoint-card";endpoint.innerHTML='<div class="connection-head"><div><div class="eyebrow">SFTools · ENDPOINT</div><h3>Import danych z konta gry</h3></div><span class="connection-state">RĘCZNA SYNCHRONIZACJA</span></div><p>SFTools udostępnia Endpoint, który loguje się do gry po stronie SFTools i pobiera dane własnej postaci oraz dozwolonych postaci powiązanych. Logowanie i pobieranie wykonujesz na stronie SFTools — S&F Intelligence nie otrzymuje hasła ani tokenu.</p><ol class="endpoint-steps"><li>Otwórz moduł Statistics w SFTools.</li><li>Przejdź do Files → Import from Game.</li><li>Wybierz Endpoint, zaloguj się na stronie SFTools i wybierz zakres importu.</li><li>Po zakończeniu pobierz/wyeksportuj dane, jeśli moduł udostępnia plik, a następnie zaimportuj je tutaj.</li></ol><div class="connection-actions"><a class="button primary" href="https://sftools.mar21.eu/stats.html" target="_blank" rel="noopener noreferrer">Otwórz SFTools Statistics ↗</a><a class="button subtle" href="https://github.com/HafisCZ/sf-tools/wiki/How-to-use-Endpoint" target="_blank" rel="noopener noreferrer">Instrukcja Endpoint</a></div><div class="connection-foot"><b>Ważne:</b> nie loguj się równocześnie do gry podczas przechwytywania. Nie przesyłaj nam haseł, tokenów, ciasteczek ani plików HAR. Format eksportu do S&F Intelligence nie został jeszcze zweryfikowany — import może wymagać dopasowania.</div>';overview.appendChild(endpoint)}
  const chars=$("#view-characters");if(chars&&!$("#profile-tools")){const tools=document.createElement("div");tools.id="profile-tools";tools.className="profile-tools";tools.innerHTML='<button class="button primary" id="import-sftools">Wklej dane z SFTools</button><button class="button subtle" id="export-characters">Eksportuj wszystkie profile</button><button class="button subtle" id="import-batch">Importuj wiele plików</button><span class="muted">Dane są przechowywane lokalnie w tej przeglądarce.</span>';chars.insertBefore(tools,$("#character-list"));const search=document.createElement("div");search.className="character-search";search.innerHTML='<input id="character-search" type="search" placeholder="Szukaj postaci, świata lub klasy…" aria-label="Szukaj postaci">';chars.insertBefore(search,$("#character-list"));const detail=document.createElement("div");detail.id="profile-detail";detail.className="profile-detail";chars.appendChild(detail)}
