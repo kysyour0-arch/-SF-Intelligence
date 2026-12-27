@@ -97,7 +97,9 @@ jobs:
           test -f site/sftools/simulator.html
           test -f site/sftools/dungeons.html
           test -f site/sftools/inventory.html
-          grep -q 'sftools-engine-frame' site/index.html
+          grep -q 'sftools/' site/index.html
+          test -f site/legacy.html
+          grep -q 'location.replace("/sftools/")' site/index.html
           grep -q '/sftools/' site/sftools/index.html
 
       - name: Deploy preview only (never production)
