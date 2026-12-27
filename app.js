@@ -32,7 +32,7 @@ function decodeSftoolsSave(root){
   skip(1);const playerBonus=long(),mountExpire=long(),attributeStart=ptr;
   const names=["strength","dexterity","intelligence","constitution","luck"],attributes={};
   names.forEach((name,i)=>{attributes[name]={base:num(save[attributeStart+i]),bonus:num(save[attributeStart+5+i]),purchased:num(save[attributeStart+10+i])}});
-  names.forEach(name=>{const a=attributes[name];a.total=a.base!==null&&a.bonus!==null&&a.purchased!==null?a.base+a.bonus+a.purchased:null});
+  names.forEach(name=>{const a=attributes[name];a.total=a.base!==null&&a.bonus!==null?a.base+a.bonus:null});
   return {level,xp,xpNext,honor,rank,race,gender,mirror,serverId,classId,mount,tower,flags,armor,damageMin,damageMax,groupBonus,playerBonus,mountExpire,attributes,attributeStart};
  }catch{return {}}
 }
