@@ -75,3 +75,10 @@ Dokumentacja SFTools opisuje Endpoint jako metodę pobierania danych bezpośredn
 Kod strony Endpoint (endpoint/index.html) ładuje wewnętrzny moduł WebAssembly i wystawia funkcje logowania, otwierania sesji, przechwytywania i kończenia importu w kontekście strony SFTools. W pliku nie ma udokumentowanego publicznego interfejsu do zewnętrznych aplikacji ani mostu postMessage dla Endpoint. Moduł dodatkowo zabezpiecza token kluczem AES-GCM przechowywanym jako nieeksportowalny klucz w IndexedDB przeglądarki.
 
 Dlatego nie osadzamy formularza logowania SFTools w S&F Intelligence, nie kopiujemy jego modułu i nie próbujemy odczytywać jego tokenu/sesji. Bezpieczny przepływ na teraz to: użytkownik loguje się bezpośrednio na stronie SFTools, wykonuje import Endpoint, następnie eksportuje dostępne dane i ręcznie importuje plik do S&F Intelligence. Format eksportu wymaga testu na niesekretnym przykładzie.
+
+
+## Adapter S&F Intelligence 0.9.0
+
+Importer został rozszerzony o rozpoznawanie nazw pól niezależnie od wielkości liter, list profili w typowych kontenerach JSON oraz wartości atrybutów opakowanych w `Total`, `Value` lub `Base`. Okno „Wklej dane z SFTools” prezentuje lokalny podgląd rozpoznanego pliku przed importem.
+
+To jest adapter dla struktur JSON o znanym kształcie, a nie potwierdzona integracja bezpośrednia z Endpoint. Nie odczytuje pamięci SFTools, tokenów, cookies ani sesji przeglądarki. Dane ekwipunku będą mapowane dokładniej po sprawdzeniu przykładowego eksportu SFTools pozbawionego danych poufnych.
