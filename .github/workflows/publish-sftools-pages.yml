@@ -42,6 +42,11 @@ jobs:
         working-directory: vendor/sf-tools
         run: bun run typecheck
 
+      - name: Install Rust and WebAssembly target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
       - name: Run SFTools tests
         working-directory: vendor/sf-tools
         run: bun run test
