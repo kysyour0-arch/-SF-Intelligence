@@ -57,11 +57,10 @@ function decodeSftoolsEquipment(root){
    }
    if(value)stats[name]=value;
   });
-  const runeType=attrTypes[2]>30?attrTypes[2]-30:0;
+  const runeType=attrTypes[2]>30?attrTypes[2]-30:0,pictureIndex=num(d[3])||0,details=sftoolsItemDetails(type,pictureIndex,d);
   result[slots[i]]={
-   id:"sftools-"+slots[i],name:"Przedmiot zaimportowany",rarity:type===10?"Specjalny":(type>=8?"Epicki":"Typ "+type),
-   stats,itemType:type,pictureIndex:num(d[3])||0,itemClass:Math.trunc((num(d[3])||0)/1000)+1,
-   itemIndex:(num(d[3])||0)%1000,socket:num(d[1])||0,enchantment:num(d[2])||0,
+   id:"sftools-"+slots[i],name:details.name,image:details.image,rarity:type===10?"Specjalny":(type>=8?"Epicki":"Typ "+type),
+   stats,itemType:type,pictureIndex,itemClass:details.itemClass,itemIndex:details.itemIndex,socket:num(d[1])||0,enchantment:num(d[2])||0,
    upgradeLevel:num(d[15])||0,gemPower:num(d[16])||0,itemLevel:num(d[17])||0,
    runeType,runeValue:runeType?(num(d[12])||0):0,imported:true,sourceRecord:d.slice()
   };
@@ -71,7 +70,26 @@ function decodeSftoolsEquipment(root){
 }
 
 let sftoolsItemCatalog={};
-fetch("./data/sftools-items-pl.json").then(response=>{if(!response.ok)throw new Error("Katalog przedmiotów HTTP "+response.status);return response.json()}).then(data=>{sftoolsItemCatalog=data||{};characters.forEach(c=>{if(c.sftoolsRaw)c.inventoryItems=decodeSftoolsInventory(c.sftoolsRaw)});renderItems()}).catch(error=>console.warn("Nie udało się załadować polskiego katalogu SFTools:",error));
+function syncImportedEquipment(c){
+ if(!c||!c.equipment||!c.sftoolsRaw)return false;
+ let changed=false;
+ for(const [slot,item] of Object.entries(c.equipment)){
+  if(!item||!item.imported)continue;
+  const details=sftoolsItemDetails(item.itemType,item.pictureIndex,item.sourceRecord||[]);
+  Object.assign(item,{name:details.name,image:details.image,itemClass:details.itemClass,itemIndex:details.itemIndex});
+  const id="sftools-equipped-"+c.id+"-"+slot,entry={id,name:item.name,slot,rarity:item.rarity,stats:{...item.stats},image:item.image,imported:true,source:"SFTools",characterId:c.id,itemType:item.itemType,pictureIndex:item.pictureIndex,itemClass:item.itemClass,itemIndex:item.itemIndex,createdAt:c.updatedAt||new Date().toISOString()};
+  const index=items.findIndex(x=>x.id===id);
+  if(index<0){items.push(entry);changed=true}else if(JSON.stringify(items[index])!==JSON.stringify(entry)){items[index]=entry;changed=true}
+ }
+ return changed;
+}
+fetch("./data/sftools-items-pl.json").then(response=>{if(!response.ok)throw new Error("Katalog przedmiotów HTTP "+response.status);return response.json()}).then(data=>{
+ sftoolsItemCatalog=data||{};
+ let itemsChanged=false;
+ characters.forEach(c=>{if(c.sftoolsRaw){c.equipment=decodeSftoolsEquipment(c.sftoolsRaw);c.inventoryItems=decodeSftoolsInventory(c.sftoolsRaw);itemsChanged=syncImportedEquipment(c)||itemsChanged}});
+ if(itemsChanged)localStorage.setItem(ITEMS_STORE,JSON.stringify(items));
+ renderItems();
+}).catch(error=>console.warn("Nie udało się załadować polskiego katalogu SFTools:",error));
 function sftoolsItemDetails(type,pictureIndex,record){
  const itemClass=Math.trunc(pictureIndex/1000)+1,itemIndex=pictureIndex%1000;
  const shownClass=type>1&&itemIndex>=100?1:itemClass;
@@ -188,9 +206,10 @@ function importData(data,source="sftools-clipboard",fileName="SFTools"){
   const c=normalize(raw,fileName+(valid.length>1?"-"+(i+1):""),source,guild);
   const hasData=c.level!==null||c.classId!==null||c.className!=="Nieznana klasa"||Object.values(c.attributes).some(v=>v!==null&&typeof v!=="object")||Object.values(c.equipment||{}).some(v=>Array.isArray(v)&&v.length)||!!(c.dungeons&&Object.keys(c.dungeons).length)||!!c.sftoolsRaw;
   if(!hasData){skipped++;continue}
-  upsertCharacter(c);imported++
+  upsertCharacter(c);if(c.sftoolsRaw)syncImportedEquipment(characters.find(x=>x.id===c.id));imported++
  }
  if(!imported){alert("JSON zawiera dane, ale nie rozpoznano profilu do zapisania.");return false}
+ localStorage.setItem(ITEMS_STORE,JSON.stringify(items));
  save();pickView("characters");alert("Zaimportowano lub zaktualizowano "+imported+" postaci."+(skipped?" Pominięto: "+skipped+".":"")+" Dane zapisano lokalnie. Dane logowania, tokeny, cookies i webshopid pominięto.");return true
 }
 function parseImportJson(raw){const textValue=String(raw||"").trim();if(!textValue)return null;try{return JSON.parse(textValue)}catch{const a=textValue.indexOf("{"),b=textValue.lastIndexOf("}");if(a>=0&&b>a){try{return JSON.parse(textValue.slice(a,b+1))}catch{}}return null}}
