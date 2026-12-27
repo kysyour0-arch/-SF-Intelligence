@@ -67,7 +67,7 @@ jobs:
               if (entry.isDirectory()) walk(file);
               else if (/\\.(?:js|css|html)$/i.test(entry.name)) {
                 const source = fs.readFileSync(file, 'utf8');
-                const fixed = source.replace(/(^|[^A-Za-z0-9])\\/(js|res)\\//g, '$1/-SF-Intelligence/sftools/$2/');
+                const fixed = source.replace(/(^|[^A-Za-z0-9])\/(js|res)\//g, '$1/-SF-Intelligence/sftools/$2/');
                 if (fixed !== source) fs.writeFileSync(file, fixed);
               }
             }
