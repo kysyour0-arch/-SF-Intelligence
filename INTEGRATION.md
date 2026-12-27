@@ -105,3 +105,7 @@ Importer SFTools odczytuje honor, poziom i ranking z zapisu postaci w formacie `
 
 ### 0.15.0 — atrybuty
 Dekoder `saveVersion: 2` odczytuje pola według potwierdzonego układu zapisu SFTools. Tabela rozdziela bazę, bonus, kupione i sumę z zapisu; nie szacuje nieodczytanych składników.
+
+
+### 0.16.0
+Planer lochów porównuje parametry i nie prognozuje walk. Optymalizator stosuje wagi wybrane przez użytkownika. Ekonomia oblicza wpisane ręcznie wartości. Eksplorator pokazuje tylko dane obecne w eksporcie. Asystent analizuje lokalną kompletność i nie łączy się z zewnętrznym AI.
