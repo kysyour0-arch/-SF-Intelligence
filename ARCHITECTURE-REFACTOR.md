@@ -61,3 +61,17 @@ S&F Intelligence ma stać się jedną aplikacją, a nie osobną nakładką z dru
 
 ## Zasada publikacji
 Prace prowadzone są na gałęzi refactor/sftools-as-core. Nie zmieniamy działającej wersji main do czasu przejścia testów i świadomego scalenia gotowego etapu.
+
+## Status prac — 27.12.2026
+
+- [x] Utworzono osobną gałąź refaktoryzacji; `main` i opublikowana aplikacja pozostały nietknięte.
+- [x] Zinwentaryzowano widoki hosta i entrypointy SFTools.
+- [x] Dodano adapter dostępu do profili v1/v2 i podłączono go przed `app.js`.
+- [x] Zapis profili jest weryfikowany odczytem zwrotnym; klucz legacy v1 pozostaje zachowany.
+- [x] Zbadano kontrakt `RawPlayer` i konstruktor `PlayerModel`; opis znajduje się w `integration/SFTOOLS-PLAYER-MODEL.md`.
+- [ ] Uruchomić testy przeglądarkowe adaptera na prawdziwym profilu i na fixture bez danych prywatnych.
+- [ ] Udostępnić rozwijane źródła Vue/TypeScript SFTools (fork lub kontrolowany vendor) z zachowaniem atrybucji.
+- [ ] Zaimplementować i przetestować adapter `RawPlayer → PlayerModel` w tej samej kompilacji.
+- [ ] Przenieść nawigację i unikalne moduły S&F Intelligence do interfejsu SFTools.
+
+Uwaga: gałąź robocza nie jest publikowana przez GitHub Pages. Zmiany nie wpływają na aktualnie działającą wersję aplikacji.
