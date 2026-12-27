@@ -1,0 +1,77 @@
+name: SFTools engine integration check
+
+on:
+  push:
+    branches: [integration/sftools-full]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sftools-engine-check
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout S&F Intelligence and SFTools source
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.6
+
+      - name: Set up Rust and WebAssembly target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Verify pinned SFTools source
+        run: |
+          test -f vendor/sf-tools/package.json
+          node -e "const p=require('./vendor/sf-tools/package.json'); console.log('SFTools package:',p.name);"
+          git -C vendor/sf-tools rev-parse HEAD
+
+      - name: Install SFTools dependencies
+        working-directory: vendor/sf-tools
+        run: bun install --frozen-lockfile
+
+      - name: Type-check SFTools
+        working-directory: vendor/sf-tools
+        run: bun run typecheck
+
+      - name: Run SFTools tests
+        working-directory: vendor/sf-tools
+        run: bun run test
+
+      - name: Build full SFTools engine and pages
+        working-directory: vendor/sf-tools
+        run: bun run build
+
+      - name: Verify generated entry points
+        working-directory: vendor/sf-tools
+        run: |
+          test -f dist/index.html
+          test -f dist/simulator.html
+          test -f dist/dungeons.html
+          test -f dist/inventory.html
+          echo "SFTools build output verified."
+
+      - name: Upload verification build (not deployed)
+        uses: actions/upload-artifact@v4
+        with:
+          name: sftools-engine-verification
+          path: vendor/sf-tools/dist/
+          if-no-files-found: error
+          retention-days: 7
