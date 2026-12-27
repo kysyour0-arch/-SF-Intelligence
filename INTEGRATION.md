@@ -1,4 +1,20 @@
-# Integracja S&F — etap 0.4.0
+# Integracja S&F — etap 0.5.0
+
+## Wynik weryfikacji integracji przeglądarkowej
+
+- Nie znaleziono publicznej, oficjalnej dokumentacji OAuth/SSO ani API Playa Games dla zewnętrznych aplikacji read-only.
+- Oficjalny Community Portal udostępnia informacje o postaciach i statystyki, ale jego istnienie nie oznacza, że oferuje autoryzowany interfejs dla zewnętrznych klientów.
+- Regulamin SFTools opisuje Endpoint jako lokalną aplikację Unity i zabrania automatyzowania działania samego narzędzia. Nie jest to gotowy, dozwolony mechanizm dla aplikacji webowej.
+- Oficjalne zasady Playa Games ostrzegają przed skryptami, przekazywaniem danych logowania skryptom i nieautoryzowanym automatycznym dostępem.
+- Wniosek: nie wdrażamy formularza logowania Playa, prywatnych endpointów, przechwytywania cookies/sesji ani automatycznego scrapowania. Do automatycznej synchronizacji potrzebujemy pisemnego potwierdzenia Playa Games lub oficjalnej dokumentacji.
+- Przygotowano `PLAYA_API_REQUEST.md` — gotową prośbę do supportu o oficjalne API/OAuth i read-only.
+
+Źródła weryfikacji:
+- https://playa-games.helpshift.com/hc/pl/4-shakes-fidget-1653988985/faq/278-exploiting-bugs-cheating-scripting/
+- https://playa-games.helpshift.com/hc/pl/4-shakes-fidget-1653988985/faq/260-what-is-the-community-portal/
+- https://gutzufusss.github.io/sf-tools/dungeons.html
+
+
 
 ## SFTools — co potwierdzono
 
