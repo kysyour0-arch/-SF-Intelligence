@@ -55,6 +55,26 @@ jobs:
         working-directory: vendor/sf-tools
         run: bunx vite build --base=/-SF-Intelligence/sftools/
 
+      - name: Fix SFTools root-relative asset and translation paths for GitHub Pages subdirectory
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const root = 'vendor/sf-tools/dist';
+          function walk(dir) {
+            for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+              const file = path.join(dir, entry.name);
+              if (entry.isDirectory()) walk(file);
+              else if (/\\.(?:js|css|html)$/i.test(entry.name)) {
+                const source = fs.readFileSync(file, 'utf8');
+                const fixed = source.replace(/(^|[^A-Za-z0-9])\\/(js|res)\\//g, '$1/-SF-Intelligence/sftools/$2/');
+                if (fixed !== source) fs.writeFileSync(file, fixed);
+              }
+            }
+          }
+          walk(root);
+          NODE
+
       - name: Verify dungeon simulator output
         run: |
           test -f vendor/sf-tools/dist/index.html
