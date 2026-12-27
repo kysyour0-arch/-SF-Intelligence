@@ -433,12 +433,14 @@ async function analyzeSelectedWithNativePlayerModel(){
  if(button)button.disabled=true;
  if(status)status.textContent="Uruchamiam natywny model SFTools…";
  try{
-  if(!frame.dataset.loaded){frame.src=frame.dataset.src;frame.dataset.loaded="1"}
-  if(frame.contentDocument?.readyState!=="complete"){
-   await new Promise((resolve,reject)=>{
+  const engineReady=frame.contentWindow?.location?.pathname?.endsWith("/sftools/index.html");
+  if(!engineReady){
+   const loaded=new Promise((resolve,reject)=>{
     const timer=setTimeout(()=>reject(new Error("Silnik SFTools nie załadował się w ciągu 20 sekund.")),20000);
     frame.addEventListener("load",()=>{clearTimeout(timer);resolve()}, {once:true});
    });
+   if(!frame.dataset.loaded){frame.src=frame.dataset.src;frame.dataset.loaded="1"}
+   await loaded;
   }
   const bridge=frame.contentWindow?.SFIntelligenceBridge;
   if(!bridge||bridge.version!==1||typeof bridge.createPlayerModel!=="function"||typeof bridge.summarizePlayer!=="function"){
@@ -461,7 +463,7 @@ async function analyzeSelectedWithNativePlayerModel(){
    "Sloty przedmiotów: "+summary.equipmentSlots+" | Plecak: "+summary.backpackItems,
    "Lochy — światło: "+summary.dungeonProgress.light+", cień: "+summary.dungeonProgress.shadow+", klasa: "+summary.dungeonProgress.class+", wieża: "+summary.dungeonProgress.tower
   ];
-  if(status)status.textContent=lines.join("\\n");
+  if(status)status.textContent=lines.join("\n");
  }catch(error){
   if(status)status.textContent="TEST NIEUDANY: "+(error instanceof Error?error.message:String(error));
  }finally{if(button)button.disabled=false}
