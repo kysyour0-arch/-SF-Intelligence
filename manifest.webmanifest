@@ -1,1 +1,21 @@
-{"name":"S&F Intelligence","short_name":"S&F Intel","start_url":"./","display":"standalone","background_color":"#101216","theme_color":"#111318","icons":[]}
+{
+  "id": "./",
+  "name": "S&F Intelligence",
+  "short_name": "S&F Intel",
+  "description": "Analiza postaci i planowanie rozwoju w Shakes & Fidget",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#101216",
+  "theme_color": "#111318",
+  "lang": "pl",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
