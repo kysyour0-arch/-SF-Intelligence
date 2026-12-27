@@ -121,7 +121,7 @@ function sanitizeSftools(value){
  if(!value||typeof value!=="object")return value;
  const out={};
  for(const [key,val] of Object.entries(value)){
-  if(/^(webshopid|identifier|group|token|access_token|refresh_token|cookie|cookies|session|sessionid|password|authorization)$/i.test(key))continue;
+  if(/^(webshopid|token|access_token|refresh_token|cookie|cookies|session|sessionid|password|authorization)$/i.test(key))continue;
   out[key]=sanitizeSftools(val);
  }
  return out;
@@ -191,7 +191,7 @@ function importData(data,source="sftools-clipboard",fileName="SFTools"){
   upsertCharacter(c);imported++
  }
  if(!imported){alert("JSON zawiera dane, ale nie rozpoznano profilu do zapisania.");return false}
- save();pickView("characters");alert("Zaimportowano lub zaktualizowano "+imported+" postaci."+(skipped?" Pominięto: "+skipped+".":"")+" Dane zapisano lokalnie. Dane identyfikacyjne i webshopid pominięto.");return true
+ save();pickView("characters");alert("Zaimportowano lub zaktualizowano "+imported+" postaci."+(skipped?" Pominięto: "+skipped+".":"")+" Dane zapisano lokalnie. Dane logowania, tokeny, cookies i webshopid pominięto.");return true
 }
 function parseImportJson(raw){const textValue=String(raw||"").trim();if(!textValue)return null;try{return JSON.parse(textValue)}catch{const a=textValue.indexOf("{"),b=textValue.lastIndexOf("}");if(a>=0&&b>a){try{return JSON.parse(textValue.slice(a,b+1))}catch{}}return null}}
 function previewSftoolsPayload(){
