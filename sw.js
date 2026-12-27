@@ -1,4 +1,4 @@
-const CACHE="sf-intelligence-v0-11-1";
+const CACHE="sf-intelligence-v0-12-0";
 const FILES=["./","./index.html","./style.css","./app.js","./manifest.webmanifest","./icons/icon-192.png","./icons/icon-512.png","./assets/icons/dragon-head.svg","./assets/icons/crossed-swords.svg","./assets/icons/castle.svg","./assets/icons/checked-shield.svg"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES.map(url=>new Request(url,{cache:"reload"})))).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
