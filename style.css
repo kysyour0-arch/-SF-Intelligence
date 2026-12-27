@@ -75,3 +75,9 @@ footer{border-color:#4b3925;color:#947e5d}
 
 /* 0.13.0 — full SFTools character data tables */
 .sft-data-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px}.sft-data-table th,.sft-data-table td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid #493925;overflow-wrap:anywhere}.sft-data-table th{color:#d9b979;font:10px 'DM Mono';letter-spacing:1px;text-transform:uppercase}.sft-data-table td:first-child{width:31%;color:#e4c78f;font-weight:600}.sft-data-table td:last-child{color:#d9cfbd}.sft-raw{max-width:100%}.sft-raw summary{color:#d9b979;cursor:pointer;font-size:11px}.sft-raw pre{max-height:280px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#100e0b;border:1px solid #493925;border-radius:7px;padding:10px;color:#cfc2aa;font-size:10px;line-height:1.5}@media(max-width:600px){.sft-data-table{font-size:11px}.sft-data-table th,.sft-data-table td{padding:8px 7px}.sft-data-table td:first-child{width:36%}}
+/* 0.15.0 attribute breakdown */
+.attribute-table{width:100%;border-collapse:collapse;min-width:520px;font-size:12px}
+.attribute-table th,.attribute-table td{padding:11px 12px;border-bottom:1px solid #493925;text-align:right;white-space:nowrap}
+.attribute-table thead th{color:#d9b979;font:10px 'DM Mono';letter-spacing:1px;text-transform:uppercase}
+.attribute-table th:first-child,.attribute-table td:first-child{text-align:left;color:#e4c78f;font-weight:700}
+.attribute-table tbody tr:hover{background:#d5ad680b}
