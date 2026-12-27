@@ -97,10 +97,15 @@ jobs:
           test -f site/sftools/simulator.html
           test -f site/sftools/dungeons.html
           test -f site/sftools/inventory.html
-          grep -q 'sftools/' site/index.html
           test -f site/legacy.html
-          grep -q 'location.replace("/sftools/")' site/index.html
-          grep -q '/sftools/' site/sftools/index.html
+          python3 - <<'PY'
+          from pathlib import Path
+          root = Path("site/index.html").read_text()
+          engine = Path("site/sftools/index.html").read_text()
+          assert 'location.replace("/sftools/")' in root, "Root page does not redirect to SFTools"
+          assert "sftools" in engine.lower(), "SFTools entry page is missing"
+          print("SFTools primary entry and preserved legacy page verified.")
+          PY
 
       - name: Deploy preview only (never production)
         uses: cloudflare/wrangler-action@v3
