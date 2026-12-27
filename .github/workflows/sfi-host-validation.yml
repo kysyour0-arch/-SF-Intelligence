@@ -1,0 +1,41 @@
+name: S&F Intelligence host integration checks
+
+on:
+  push:
+    branches: [refactor/sftools-as-core]
+    paths:
+      - "app.js"
+      - "index.html"
+      - ".gitmodules"
+      - "vendor/sf-tools"
+      - ".github/workflows/sfi-host-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-host:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check host JavaScript syntax
+        run: node --check app.js
+
+      - name: Verify native bridge source and host panel
+        run: |
+          test -f vendor/sf-tools/src/integration/bridge.ts
+          grep -q "SFIntelligenceBridge" vendor/sf-tools/src/integration/bridge.ts
+          grep -q 'id="analyze-engine-player"' index.html
+          grep -q "createPlayerModel" app.js
+          grep -q 'url = https://github.com/kysyour0-arch/sf-tools.git' .gitmodules
