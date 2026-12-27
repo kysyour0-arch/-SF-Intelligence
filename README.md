@@ -1,4 +1,4 @@
-# S&F Intelligence — Character System 0.13.0
+# S&F Intelligence — Character System 0.14.0
 
 Responsywna aplikacja PWA do analizy postaci w Shakes & Fidget.
 
@@ -89,7 +89,7 @@ Szczegóły: [INTEGRATION.md](INTEGRATION.md).\n\n## Oficjalna integracja Playa 
 - Nie są to grafiki z Shakes & Fidget. Oryginalne zasoby Playa Games pozostają zarezerwowane do czasu uzyskania zgody lub udostępnienia ich na licencji zezwalającej na takie użycie.
 
 
-## Wersja 0.13.0 — analityka gildii
+## Wersja 0.14.0 — analityka gildii
 - Dodano panel składu gildii oparty na sekcji `groups` z eksportu SFTools.
 - Pokazywany jest ranking gildii, liczba członków, lista nazw i liczba profili członków dostępnych lokalnie.
 - Dla zaimportowanych profili prezentowane są poziom, honor, ranking, klasa i świat.
@@ -98,7 +98,7 @@ Szczegóły: [INTEGRATION.md](INTEGRATION.md).\n\n## Oficjalna integracja Playa 
 - Wszystkie dane pozostają lokalne w przeglądarce.
 
 
-## Wersja 0.13.0 — tabela danych postaci
+## Wersja 0.14.0 — tabela danych postaci
 - Karta postaci pokazuje podstawowe informacje i pełną tabelę pól zachowanych z eksportu SFTools.
 - Tablice i obiekty (m.in. save, status, ekwipunek, lochy, osiągnięcia, zadania, zasoby i postęp) można rozwijać w widoku.
 - Importer zachowuje cały obiekt postaci po odfiltrowaniu pól identyfikacyjnych i sesyjnych.
