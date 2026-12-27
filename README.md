@@ -1,4 +1,4 @@
-# S&F Intelligence — Character System 0.8.0
+# S&F Intelligence — Character System 0.9.0
 
 Responsywna aplikacja PWA do analizy postaci w Shakes & Fidget.
 
@@ -60,3 +60,11 @@ Szczegóły: [INTEGRATION.md](INTEGRATION.md).\n\n## Oficjalna integracja Playa 
 - Logowanie odbywa się wyłącznie na stronie SFTools; S&F Intelligence nie zbiera haseł, tokenów ani ciasteczek.
 - Endpoint ogranicza zakres pobierania do własnej postaci oraz określonych postaci powiązanych.
 - Nie ma jeszcze potwierdzonego bezpośredniego API/mostu z Endpoint do S&F Intelligence. Po pobraniu należy użyć dostępnego eksportu pliku i przetestować import.
+
+
+## Wersja 0.9.0 — adapter importu SFTools
+- Rozszerzono rozpoznawanie pojedynczych profili i list w kontenerach `characters`, `profiles`, `players`, `SimulatorPlayers` oraz `data`.
+- Dodano obsługę nazw pól bez względu na wielkość liter, m.in. `Name`, `Class`, `Level`, `World`, `Items` oraz identyfikatorów postaci.
+- Atrybuty mogą być odczytywane z obiektów zawierających wartości `Total`, `Value` lub `Base`.
+- Okno importu pokazuje lokalny podgląd rozpoznanego JSON przed zapisaniem profili.
+- Import nie wysyła danych do serwera i nie odczytuje sesji Endpoint. Dokładne mapowanie ekwipunku wymaga próbki rzeczywistego eksportu bez danych poufnych.
