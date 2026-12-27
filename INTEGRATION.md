@@ -97,3 +97,7 @@ Panel wykorzystuje dane grupy `groups` z eksportu SFTools: nazwę, ranking, list
 
 ## Tabela danych postaci — 0.13.0
 Profil prezentuje podstawowe pola w osobnej tabeli oraz wszystkie zachowane właściwości obiektu gracza z eksportu SFTools. Tablice i obiekty można rozwijać w widoku, a wartości skalarne są widoczne bez rozwijania. Sanitizer usuwa pola identyfikacyjne i sesyjne (m.in. identifier, webshopid, tokeny, cookies). Tablica `save` jest zachowywana jako źródłowa; nie przypisujemy jej indeksów do statystyk bez zweryfikowanego schematu.
+
+
+### 0.14.0 — dekodowanie honoru i założonego ekwipunku
+Importer SFTools odczytuje honor, poziom i ranking z zapisu postaci w formacie `saveVersion: 2` oraz mapuje rekordy `equippedItems` na sloty wyposażenia. Nazwy przedmiotów pozostają opisowe, ponieważ pełne nazewnictwo wymaga osobnej bazy lokalizacyjnej gry. Dane nadal są przetwarzane lokalnie.
