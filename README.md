@@ -1,4 +1,4 @@
-# S&F Intelligence — Character System 0.7.0
+# S&F Intelligence — Character System 0.7.1
 
 Responsywna aplikacja PWA do analizy postaci w Shakes & Fidget.
 
@@ -42,3 +42,8 @@ Szczegóły: [INTEGRATION.md](INTEGRATION.md).\n\n## Oficjalna integracja Playa 
 - Historia zmian wyposażenia w profilu postaci.
 - Porównywarka surowych statystyk dwóch przedmiotów.
 - Dane przedmiotów i ekwipunku pozostają lokalne; nie są automatycznie synchronizowane między urządzeniami.
+
+
+## Wersja 0.7.1 — widoczny numer wersji
+- Numer wersji jest widoczny w stopce oraz w dolnej części bocznego panelu.
+- Zmieniono identyfikator cache PWA, aby wymusić pobranie nowych plików po aktualizacji.
