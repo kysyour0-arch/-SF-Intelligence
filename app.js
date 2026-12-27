@@ -422,3 +422,48 @@ addEnhancements();render();renderItems();if("serviceWorker"in navigator)window.a
 
 document.addEventListener("change",e=>{if(e.target.id==="world-character")renderWorld();if(e.target.id==="dungeon-character")renderDungeons();if(e.target.id==="optimizer-character")renderOptimizer()});
 document.addEventListener("click",e=>{if(e.target.closest("#send-engine-simulator"))sendSelectedToSftoolsSimulator();if(e.target.closest("#send-engine-guilds"))sendSelectedToSftoolsGuilds();if(e.target.closest("#send-engine-dungeons"))sendSelectedToSftoolsDungeons();const w=e.target.closest("[data-world]");if(w){activeWorldTab=w.dataset.world;renderWorld()}if(e.target.closest("#compare-encounter"))runEncounter();if(e.target.closest("#run-optimizer"))runOptimizer();if(e.target.closest("#calculate-economy"))calculateEconomy();if(e.target.closest("#refresh-insights"))renderAssistant();if(e.target.closest("#save-ledger")){const name=$("#ledger-name")?.value.trim(),value=num($("#ledger-value")?.value);if(!name||value===null){alert("Podaj nazwę i wartość.");return}const a=loadLedger();a.unshift({name,value,at:new Date().toISOString()});localStorage.setItem(LEDGER_STORE,JSON.stringify(a.slice(0,100)));renderEconomy()}const d=e.target.closest("[data-ledger-delete]");if(d){const a=loadLedger();a.splice(Number(d.dataset.ledgerDelete),1);localStorage.setItem(LEDGER_STORE,JSON.stringify(a));renderEconomy()}});
+
+
+// Native SFTools PlayerModel bridge — runs inside the already loaded same-origin engine iframe.
+async function analyzeSelectedWithNativePlayerModel(){
+ const select=$("#engine-character"),status=$("#engine-model-result"),button=$("#analyze-engine-player"),frame=$("#sftools-engine-frame");
+ const character=characters.find(c=>c.id===select?.value);
+ if(!character?.sftoolsRaw){if(status)status.textContent="Wybrany profil nie zawiera surowego eksportu SFTools.";return}
+ if(!frame){if(status)status.textContent="Nie znaleziono ramki silnika SFTools.";return}
+ if(button)button.disabled=true;
+ if(status)status.textContent="Uruchamiam natywny model SFTools…";
+ try{
+  if(!frame.dataset.loaded){frame.src=frame.dataset.src;frame.dataset.loaded="1"}
+  if(frame.contentDocument?.readyState!=="complete"){
+   await new Promise((resolve,reject)=>{
+    const timer=setTimeout(()=>reject(new Error("Silnik SFTools nie załadował się w ciągu 20 sekund.")),20000);
+    frame.addEventListener("load",()=>{clearTimeout(timer);resolve()}, {once:true});
+   });
+  }
+  const bridge=frame.contentWindow?.SFIntelligenceBridge;
+  if(!bridge||bridge.version!==1||typeof bridge.createPlayerModel!=="function"||typeof bridge.summarizePlayer!=="function"){
+   throw new Error("Most SFIntelligenceBridge nie jest dostępny. Odśwież aplikację po zakończeniu publikacji silnika.");
+  }
+  const safeRaw=sanitizeSftools(character.sftoolsRaw);
+  const model=bridge.createPlayerModel(safeRaw);
+  const summary=bridge.summarizePlayer(model);
+  if(!summary||summary.name!==character.name)throw new Error("Model zwrócił niezgodną tożsamość postaci.");
+  const lines=[
+   "TEST NATYWNEGO PLAYERMODEL: OK",
+   "Postać: "+summary.name+" · "+summary.prefix,
+   "Poziom: "+summary.level+" | Honor: "+summary.honor+" | Pozycja: "+summary.rank,
+   "Klasa ID: "+summary.classId+" | Pancerz: "+summary.armor,
+   "Siła: "+summary.attributes.strength,
+   "Zręczność: "+summary.attributes.dexterity,
+   "Inteligencja: "+summary.attributes.intelligence,
+   "Wytrzymałość: "+summary.attributes.constitution,
+   "Szczęście: "+summary.attributes.luck,
+   "Sloty przedmiotów: "+summary.equipmentSlots+" | Plecak: "+summary.backpackItems,
+   "Lochy — światło: "+summary.dungeonProgress.light+", cień: "+summary.dungeonProgress.shadow+", klasa: "+summary.dungeonProgress.class+", wieża: "+summary.dungeonProgress.tower
+  ];
+  if(status)status.textContent=lines.join("\\n");
+ }catch(error){
+  if(status)status.textContent="TEST NIEUDANY: "+(error instanceof Error?error.message:String(error));
+ }finally{if(button)button.disabled=false}
+}
+document.addEventListener("click",event=>{if(event.target.closest("#analyze-engine-player"))analyzeSelectedWithNativePlayerModel()});
