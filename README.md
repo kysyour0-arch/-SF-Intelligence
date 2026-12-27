@@ -75,3 +75,9 @@ Szczegóły: [INTEGRATION.md](INTEGRATION.md).\n\n## Oficjalna integracja Playa 
 - Import obejmuje postać, świat, identyfikator klasy, gildie, lochy, osiągnięcia, zasoby, mikstury, album, zadania, postęp i surowe tablice ekwipunku.
 - Dane zapisują się lokalnie; pola identyfikacyjne, `webshopid` i dane sesyjne są odfiltrowywane.
 - Spakowane tablice przedmiotów są zachowywane w oryginalnej postaci — ich dekodowanie wymaga wiarygodnej specyfikacji.
+
+
+## Wersja 0.11.0 — oprawa fantasy RPG
+- Odświeżono interfejs w kierunku kreskówkowego fantasy RPG: kamienne panele, złote detale, dekoracyjne obramowania i nowa paleta.
+- Dodano autorską ilustrację wektorową w nagłówku oraz tablicę przygód z kartami nawigacyjnymi.
+- Ujednolicono wygląd na urządzeniach mobilnych i desktopie; bez zewnętrznych grafik/licencjonowanych assetów.
