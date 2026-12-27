@@ -25,13 +25,19 @@
 <div id="roster" class="roster empty"><div class="empty-icon">♙</div><b>Brak zaimportowanych postaci</b><p>Dodaj dane postaci, aby rozpocząć analizę.</p><button class="button primary" id="empty-import">Importuj JSON</button></div>
 <div class="notice"><b>Bezpieczna integracja</b><p>Ta wersja nie zbiera haseł, ciasteczek ani nie wykonuje działań w grze. Synchronizacja konta wymaga oficjalnej, zatwierdzonej integracji Playa Games.</p></div></section>
 <section id="view-characters" class="view"><div class="section-head"><div><div class="eyebrow">ACCOUNT ROSTER</div><h3>Zapisane postacie</h3></div><button class="button primary" id="characters-import">＋ Importuj postać</button></div><div id="character-list" class="character-list empty">Nie dodano jeszcze postaci.</div></section>
-<section id="view-items" class="view"><div class="eyebrow">EQUIPMENT LAB</div><h3>Porównywarka przedmiotów</h3><p class="muted">Porównaj podstawowe wartości. Pełny model klas, run, klejnotów i bonusów wymaga potwierdzonych reguł gry.</p>
-<div class="compare-grid"><div class="panel"><h4>Przedmiot A</h4><label>Nazwa<input id="item-a-name" placeholder="Aktualny przedmiot"></label><label>Główna cecha<input id="item-a-stat" type="number" value="0"></label><label>Wytrzymałość<input id="item-a-con" type="number" value="0"></label></div><div class="panel"><h4>Przedmiot B</h4><label>Nazwa<input id="item-b-name" placeholder="Nowy przedmiot"></label><label>Główna cecha<input id="item-b-stat" type="number" value="0"></label><label>Wytrzymałość<input id="item-b-con" type="number" value="0"></label></div></div>
-<button class="button primary" id="compare">Porównaj przedmioty</button><div id="compare-result" class="result-panel">Wynik porównania pojawi się tutaj.</div></section>
+<section id="view-items" class="view">
+<div class="section-head"><div><div class="eyebrow">EQUIPMENT LAB</div><h3>Ekwipunek i baza przedmiotów</h3></div><button class="button primary" id="add-item">＋ Dodaj przedmiot</button></div>
+<p class="muted">Zapisuj własne przedmioty, przypisuj je do postaci i porównuj różnice w statystykach. Wartości są prezentowane dokładnie tak, jak je wpiszesz — bez zgadywania ukrytych mechanik gry.</p>
+<div class="equipment-toolbar"><label>Aktywna postać<select id="equipment-character"></select></label><label>Szukaj przedmiotu<input id="item-search" type="search" placeholder="Nazwa przedmiotu…"></label></div>
+<div id="equipment-overview"></div>
+<div class="section-head"><div><div class="eyebrow">ITEM LIBRARY</div><h3>Twoja baza przedmiotów</h3></div><span class="muted" id="item-count">0 przedmiotów</span></div>
+<div id="item-library" class="item-library"></div>
+<div class="detail-block comparison-panel"><h4>Porównywarka przedmiotów</h4><div class="compare-pickers"><label>Przedmiot A<select id="compare-item-a"></select></label><label>Przedmiot B<select id="compare-item-b"></select></label></div><button class="button primary" id="compare-items">Porównaj statystyki</button><div id="item-compare-result" class="result-panel">Wybierz dwa przedmioty, aby zobaczyć różnice.</div></div>
+</section>
 <section id="view-dungeons" class="view"><div class="eyebrow">BATTLE LAB</div><h3>Symulator lochów</h3><div class="notice"><b>Moduł w przygotowaniu</b><p>Silnik będzie uwzględniał klasę, poziom, atrybuty, broń i potwierdzone mechaniki walki. Nie będziemy wymyślać procentowych szans.</p></div></section>
 <section id="view-optimizer" class="view"><div class="eyebrow">BUILD ENGINE</div><h3>Optymalizator postaci</h3><div class="notice"><b>Moduł w przygotowaniu</b><p>Rekomendacje rozwoju będą oparte na danych postaci i zweryfikowanych zasadach gry.</p></div></section>
 <section id="view-economy" class="view"><div class="eyebrow">RESOURCE PLANNER</div><h3>Ekonomia i opłacalność</h3><div class="notice"><b>Moduł w przygotowaniu</b><p>Kalkulatory kosztów, zasobów i zwrotu z inwestycji.</p></div></section>
 <section id="view-guild" class="view"><div class="eyebrow">GUILD INTELLIGENCE</div><h3>Analityka gildii</h3><div class="notice"><b>Moduł w przygotowaniu</b><p>Porównywanie członków i raporty na podstawie dostępnych danych.</p></div></section>
 <section id="view-assistant" class="view"><div class="eyebrow">AI STRATEGIST</div><h3>Asystent AI</h3><div class="notice"><b>Moduł w przygotowaniu</b><p>Asystent będzie korzystał z danych postaci i zweryfikowanej bazy mechanik.</p></div></section>
-<footer>S&F INTELLIGENCE <span>CHARACTER SYSTEM · 0.6.0</span></footer></main></div>
+<footer>S&F INTELLIGENCE <span>CHARACTER SYSTEM · 0.7.0</span></footer></main></div>
 <input id="json-file" type="file" accept=".json,application/json" hidden><script src="app.js"></script></body></html>
