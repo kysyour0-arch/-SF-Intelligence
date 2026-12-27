@@ -32,3 +32,8 @@ The bridge is limited to the fight simulator because that is the page/protocol e
 - Guild simulator: the UI allows choosing multiple locally stored SFTools-export profiles for Team A and Team B. It opens `guilds.html?broadcast=<token>` and sends the two raw-player arrays through the documented `sftools-ready` / `sftools-data` postMessage protocol. This matches the upstream README and GuildsPage receiver.
 - Dungeon simulator: upstream `DungeonsPage` does not register the documented broadcast receiver. The app therefore opens `dungeons.html` and copies the sanitized raw player JSON to the clipboard; the user pastes it into the upstream simulator's own paste target. If clipboard access is blocked, the app exposes a selectable JSON text area for manual copy. This is intentionally a user-mediated import, not an undocumented cross-window injection.
 - No passwords, cookies, account identifiers, or authentication tokens are transferred. The temporary broadcast token is only a one-time channel nonce, not a game credential.
+
+
+## Stage 3 — parsed inventory records
+
+The profile normalizer parses the upstream modern 19-value item record layout from backpackItems, shakesItems and fidgetItems. The layout is verified against the pinned upstream ItemModel and PlayerModel.loadModernEquipment source. The host inventory panel displays parsed records, category, class, item index, item level, upgrades, socket/enchantment and decoded stat values. Raw inventory records remain separate from the editable user item library. Item names are shown as picture indices until the localized SFTools item catalogue is wired into the host UI.
