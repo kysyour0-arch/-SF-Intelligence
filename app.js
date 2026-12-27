@@ -14,6 +14,30 @@ function num(v){if(typeof v==="string")v=v.replace(/[ ,]/g,"");const n=Number(v)
 function object(v){return v&&typeof v==="object"&&!Array.isArray(v)?v:{}}
 function read(obj,...keys){if(!obj||typeof obj!=="object")return undefined;for(const key of keys){if(obj[key]!==undefined&&obj[key]!==null&&obj[key]!=="")return obj[key];const found=Object.keys(obj).find(k=>k.toLowerCase()===String(key).toLowerCase());if(found&&obj[found]!==undefined&&obj[found]!==null&&obj[found]!=="")return obj[found]}return undefined}
 function statValue(v){if(v&&typeof v==="object"&&!Array.isArray(v))return first(read(v,"Total","total","Value","value","Base","base"));return v}
+function decodeSftoolsSave(root){
+ const save=read(root,"save");
+ if(!Array.isArray(save)||num(read(root,"saveVersion"))!==2||save.length<8)return {};
+ const packed=num(save[3])||0;
+ return {level:packed&65535,honor:num(save[6]),rank:num(save[7])};
+}
+function decodeSftoolsEquipment(root){
+ const data=read(root,"equippedItems");
+ if(!Array.isArray(data)||data.length<19)return {};
+ const slots=["head","chest","hands","feet","neck","belt","ring","talisman","weapon","offhand"];
+ const result={};
+ for(let i=0;i<slots.length;i++){
+  const d=data.slice(i*19,i*19+19);
+  if(d.length<19)break;
+  const type=num(d[0])||0;
+  if(type<=0)continue;
+  const attrTypes=d.slice(7,10).map(x=>num(x)||0),attrValues=d.slice(10,13).map(x=>num(x)||0);
+  const stats={damageMin:num(d[5])||0,damageMax:num(d[6])||0,armor:num(d[5])||0};
+  const attrNames={1:"strength",2:"dexterity",3:"intelligence",4:"constitution",5:"luck"};
+  attrTypes.forEach((t,j)=>{if(attrNames[t])stats[attrNames[t]]=(stats[attrNames[t]]||0)+attrValues[j];if(t===6)for(const k of Object.values(attrNames))stats[k]=(stats[k]||0)+attrValues[j]});
+  result[slots[i]]={id:"sftools-"+slots[i],name:"Przedmiot zaimportowany",rarity:type===10?"Specjalny":"Typ "+type,stats,itemType:type,pictureIndex:num(d[3])||0,itemLevel:num(d[17])||0,imported:true};
+ }
+ return result;
+}
 function hasPlayerFields(v){return !!(read(v,"Name","CharacterName","PlayerName","Class","Level","Strength","Dexterity","Intelligence","Constitution","Luck","Attributes","Stats","Items","Equipment"))}
 function extractPlayers(data){
  if(Array.isArray(data))return data.filter(x=>x&&typeof x==="object"&&!Array.isArray(x));
@@ -53,18 +77,14 @@ function normalize(data,fileName,source="import-json",guildData=null){
  const guildName=typeof guildValue==="object"?read(guildValue,"name","Name"):first(guildValue,read(root,"groupname","guildName"));
  const name=String(first(rawName,fileName.replace(/\.json$/i,""),"Nieznana postać"));
  const world=String(first(rawWorld, sftools?read(root,"prefix"):"Nieznany świat"));
- const level=num(read(root,"level","lvl","characterLevel"));
- const rawItems=sftools?{
-  equippedItems:sanitizeSftools(read(root,"equippedItems")||[]),
-  backpackItems:sanitizeSftools(read(root,"backpackItems")||[]),
-  fidgetItems:sanitizeSftools(read(root,"fidgetItems")||[]),
-  shakesItems:sanitizeSftools(read(root,"shakesItems")||[])
- }:sanitizeSftools(equipment);
+ const decodedSave=sftools?decodeSftoolsSave(root):{};
+ const level=first(num(read(root,"level","lvl","characterLevel")),decodedSave.level??null);
+ const rawItems=sftools?decodeSftoolsEquipment(root):sanitizeSftools(equipment);
  const rawAttrs={...stats,strength:attr("strength","str","s"),dexterity:attr("dexterity","dex","d"),intelligence:attr("intelligence","int","i"),constitution:attr("constitution","con","c"),luck:attr("luck","luk","l")};
  return{
   schemaVersion:4,id:String(first(read(root,"characterId","characterID","charId","id","ID"),uid())),
   name,world,className:String(first(rawClass, sftools&&classValue!==undefined?"Klasa #"+classValue:classValue,"Nieznana klasa")),
-  classId:sftools?num(classValue):null,level,honor:num(read(root,"honor")),rank:num(read(root,"rank","position")),
+  classId:sftools?num(classValue):null,level,honor:first(num(read(root,"honor")),decodedSave.honor??null),rank:first(num(read(root,"rank","position")),decodedSave.rank??null),
   guild:String(first(guildName,"")),guildData:guildData?sanitizeSftools(guildData):null,
   armor:num(statValue(read(root,"armor"))),attributes:rawAttrs,
   equipment:rawItems,potions:sftools?sanitizeSftools(read(root,"potions")||[]):object(first(read(root,"potions","flasks"),{})),
@@ -176,7 +196,7 @@ function saveProfileEditor(){const c=characters.find(x=>x.id===selectedId);if(!c
 
 
 function slotLabel(id){return EQUIPMENT_SLOTS.find(s=>s[0]===id)?.[1]||id}
-function equippedItem(c,slot){const id=c?.loadout?.[slot];return items.find(x=>x.id===id)||null}
+function equippedItem(c,slot){const id=c?.loadout?.[slot];return items.find(x=>x.id===id)||c?.equipment?.[slot]||null}
 function statKeys(){return ["strength","dexterity","intelligence","constitution","luck","damageMin","damageMax","armor","rune"]}
 function statLabel(k){return ({strength:"Siła",dexterity:"Zręczność",intelligence:"Inteligencja",constitution:"Wytrzymałość",luck:"Szczęście",damageMin:"Obrażenia min.",damageMax:"Obrażenia maks.",armor:"Pancerz",rune:"Bonus runy"})[k]||k}
 function renderItems(){
@@ -185,7 +205,7 @@ function renderItems(){
  const active=characters.find(c=>c.id===selectedId)||characters[0]||null;
  charSelect.innerHTML=characters.length?characters.map(c=>'<option value="'+esc(c.id)+'" '+(active&&c.id===active.id?"selected":"")+'>'+esc(c.name)+' · '+esc(c.world)+'</option>').join(""):'<option value="">Najpierw dodaj postać</option>';
  const c=characters.find(x=>x.id===charSelect.value)||active;
- overview.innerHTML=c?'<div class="equipment-grid">'+EQUIPMENT_SLOTS.map(([slot,label])=>{const item=equippedItem(c,slot);return '<article class="equipment-slot"><div class="eyebrow">'+label.toUpperCase()+'</div>'+(item?'<b>'+esc(item.name)+'</b><small>'+esc(item.rarity||"Przedmiot")+'</small><div class="slot-stats">'+statKeys().filter(k=>num(item.stats?.[k])!==null&&num(item.stats?.[k])!==0).map(k=>'<span>'+statLabel(k)+': <strong>'+fmt(item.stats[k])+'</strong></span>').join("")+'</div><button class="text-button" data-unequip="'+slot+'">Zdejmij przedmiot</button>':'<div class="empty-slot">Puste miejsce</div>')+'</article>'}).join("")+'</div>':'<div class="notice"><b>Brak postaci</b><p>Dodaj lub zaimportuj postać, aby prowadzić jej ekwipunek.</p></div>';
+ overview.innerHTML=c?'<div class="equipment-grid">'+EQUIPMENT_SLOTS.map(([slot,label])=>{const item=equippedItem(c,slot);return '<article class="equipment-slot"><div class="eyebrow">'+label.toUpperCase()+'</div>'+(item?'<b>'+esc(item.name)+'</b><small>'+esc(item.rarity||"Przedmiot")+(item.imported?' · z importu SFTools':'')+'</small><div class="slot-stats">'+statKeys().filter(k=>num(item.stats?.[k])!==null&&num(item.stats?.[k])!==0).map(k=>'<span>'+statLabel(k)+': <strong>'+fmt(item.stats[k])+'</strong></span>').join("")+'</div>'+(!item.imported?'<button class="text-button" data-unequip="'+slot+'">Zdejmij przedmiot</button>':''):''<div class="empty-slot">Puste miejsce</div>')+'</article>'}).join("")+'</div>':'<div class="notice"><b>Brak postaci</b><p>Dodaj lub zaimportuj postać, aby prowadzić jej ekwipunek.</p></div>';
  const filtered=items.filter(x=>(x.name+" "+slotLabel(x.slot)+" "+(x.rarity||"")).toLocaleLowerCase("pl").includes(itemSearch.toLocaleLowerCase("pl")));
  $("#item-count").textContent=items.length+" przedmiotów";
  library.innerHTML=filtered.length?filtered.map(x=>'<article class="item-card"><div class="item-card-head"><div><div class="eyebrow">'+esc(slotLabel(x.slot).toUpperCase())+'</div><h4>'+esc(x.name)+'</h4></div><button class="text-button" data-delete-item="'+esc(x.id)+'">Usuń ×</button></div><div class="slot-stats">'+statKeys().filter(k=>num(x.stats?.[k])!==null&&num(x.stats?.[k])!==0).map(k=>'<span>'+statLabel(k)+': <strong>'+fmt(x.stats[k])+'</strong></span>').join("")+'</div>'+(c?'<button class="button subtle" data-equip="'+esc(x.id)+'">Załóż na '+esc(c.name)+'</button>':'')+'</article>').join(""):'<div class="empty">Nie ma jeszcze przedmiotów. Dodaj pierwszy, aby zbudować bazę ekwipunku.</div>';
