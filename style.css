@@ -106,3 +106,9 @@ footer{border-color:#4b3925;color:#947e5d}
 .engine-profile-bridge button:disabled{opacity:.45;cursor:not-allowed}
 .engine-profile-bridge .muted{grid-column:1/-1;font-size:11px;line-height:1.5}
 @media(max-width:600px){.engine-profile-bridge{grid-template-columns:1fr}.engine-profile-bridge .muted{grid-column:auto}.engine-profile-bridge button{width:100%}}
+
+.engine-guild-bridge{grid-template-columns:repeat(2,minmax(0,1fr))}
+.engine-guild-bridge select{min-height:120px}
+.engine-transfer-fallback{grid-column:1/-1;width:100%;min-height:130px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#111;color:var(--text);font:11px/1.4 monospace}
+.engine-transfer-fallback[hidden]{display:none}
+@media(max-width:600px){.engine-guild-bridge{grid-template-columns:1fr}}
