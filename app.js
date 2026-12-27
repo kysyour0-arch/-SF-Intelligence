@@ -468,4 +468,13 @@ async function analyzeSelectedWithNativePlayerModel(usePastedExport=false){
  }catch(error){if(status)status.textContent="TEST NIEUDANY: "+(error instanceof Error?error.message:String(error));}
  finally{if(button)button.disabled=false}
 }
-document.addEventListener("click",event=>{if(event.target.closest("#analyze-engine-player"))analyzeSelectedWithNativePlayerModel(false);if(event.target.closest("#test-pasted-player"))analyzeSelectedWithNativePlayerModel(true)});
+// Attach directly to the test controls (the script is loaded at the end of body).
+for (const [id, pasted] of [["analyze-engine-player", false], ["test-pasted-player", true]]) {
+ const control = document.getElementById(id);
+ if (control) control.addEventListener("click", event => {
+  event.preventDefault();
+  const status = document.getElementById("engine-model-result");
+  if (status) status.textContent = pasted ? "Przygotowuję test wklejonego eksportu…" : "Przygotowuję test zapisanego profilu…";
+  analyzeSelectedWithNativePlayerModel(pasted);
+ });
+}
