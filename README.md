@@ -1,4 +1,4 @@
-# S&F Intelligence — Character System 0.14.0
+# S&F Intelligence — Character System 0.17.0
 
 Responsywna aplikacja PWA do analizy postaci w Shakes & Fidget.
 
@@ -111,3 +111,11 @@ Dodano dekoder zapisu SFTools `saveVersion: 2` zgodny ze strukturą ComplexDataT
 
 ### 0.16.0
 Dodano planer porównania parametrów lochów, ranking przedmiotów według wag, kalkulator ROI i lokalny dziennik zasobów, eksplorator danych zwierząt/fortecy/podziemi/rajdów/albumu/osiągnięć/historii/zadań oraz lokalnego asystenta kompletności profilu.
+
+
+## Wersja 0.17.0 — baza mechanik gry i dekoder przedmiotów
+- Zweryfikowano układ `saveVersion: 2` na podstawie implementacji `PlayerModel` i `ComplexDataType` w SFTools: poziom, honor, ranking oraz pola bazowe, bonusowe i kupione dla pięciu atrybutów.
+- Poprawiono dekodowanie 19-polowych rekordów `equippedItems`: kolejność slotów, typy atrybutów, klejnoty, ulepszenia, poziom przedmiotu i runy. Nazwy przedmiotów nadal są opisowe, jeśli brak lokalnej nazwy.
+- Dodano lokalne karty bazy wiedzy: zwierzęta, lochy, forteca, podziemia, kuźnia, toaleta i ekonomia. Dane oparto na publicznych tabelach SFPoradnik; nie są one automatycznie synchronizowane z serwerem gry.
+- Suma atrybutu z zapisu obejmuje bazę, bonus i zakupione punkty; nie jest przedstawiana jako pełna wartość końcowa z miksturami, zwierzętami, ekwipunkiem i klejnotami.
+- Źródła: https://en.sfporadnik.pl/pets.php, /dungeons.php, /fortress.php, /blacksmith.php, /tavern.php, /armory.php, /magicshop.php oraz kod SFTools: https://github.com/HafisCZ/sf-tools/blob/gh-pages/src/core/models/player.ts i item.ts.
