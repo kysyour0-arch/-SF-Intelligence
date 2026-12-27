@@ -54,3 +54,24 @@ SFTools Dungeon Simulator udostępnia pole do wklejania danych ze schowka. Regul
 https://home.sfgame.net/en/stats/
 
 Nie znaleziono publicznej dokumentacji OAuth/API Playa Games dla zewnętrznych aplikacji. To nie jest dowód, że API nie istnieje — jego dostępność i warunki wymagają potwierdzenia u producenta.
+
+
+## Endpoint — zweryfikowana instrukcja (grudzień 2026)
+
+Dokumentacja SFTools opisuje Endpoint jako metodę pobierania danych bezpośrednio z serwera gry do SFTools. Według instrukcji:
+- Statistics → Files → Import from Game uruchamia import Endpoint.
+- Alternatywna ścieżka w innych modułach to Poll saved characters → Endpoint.
+- Logowanie i wybór postaci odbywają się na stronie SFTools.
+- Dostępne tryby obejmują własną postać, własną postać z wybranymi znajomymi/gildyjnymi, całą gildię, znajomych lub Top 50 HoF.
+- Podczas przechwytywania nie należy logować się równocześnie do gry.
+- Dokumentacja rozróżnia logowanie SFAccount i logowanie lokalną postacią.
+
+Źródła:
+- https://github.com/HafisCZ/sf-tools/wiki/How-to-use-Endpoint
+- https://sftools.mar21.eu/stats.html
+
+### Wnioski techniczne dla S&F Intelligence
+
+Kod strony Endpoint (endpoint/index.html) ładuje wewnętrzny moduł WebAssembly i wystawia funkcje logowania, otwierania sesji, przechwytywania i kończenia importu w kontekście strony SFTools. W pliku nie ma udokumentowanego publicznego interfejsu do zewnętrznych aplikacji ani mostu postMessage dla Endpoint. Moduł dodatkowo zabezpiecza token kluczem AES-GCM przechowywanym jako nieeksportowalny klucz w IndexedDB przeglądarki.
+
+Dlatego nie osadzamy formularza logowania SFTools w S&F Intelligence, nie kopiujemy jego modułu i nie próbujemy odczytywać jego tokenu/sesji. Bezpieczny przepływ na teraz to: użytkownik loguje się bezpośrednio na stronie SFTools, wykonuje import Endpoint, następnie eksportuje dostępne dane i ręcznie importuje plik do S&F Intelligence. Format eksportu wymaga testu na niesekretnym przykładzie.
