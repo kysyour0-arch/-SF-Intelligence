@@ -82,3 +82,10 @@ Dlatego nie osadzamy formularza logowania SFTools w S&F Intelligence, nie kopiuj
 Importer został rozszerzony o rozpoznawanie nazw pól niezależnie od wielkości liter, list profili w typowych kontenerach JSON oraz wartości atrybutów opakowanych w `Total`, `Value` lub `Base`. Okno „Wklej dane z SFTools” prezentuje lokalny podgląd rozpoznanego pliku przed importem.
 
 To jest adapter dla struktur JSON o znanym kształcie, a nie potwierdzona integracja bezpośrednia z Endpoint. Nie odczytuje pamięci SFTools, tokenów, cookies ani sesji przeglądarki. Dane ekwipunku będą mapowane dokładniej po sprawdzeniu przykładowego eksportu SFTools pozbawionego danych poufnych.
+
+
+## Adapter rzeczywistego eksportu SFTools — 0.10.0
+
+Potwierdzono strukturę eksportu z korzeniem `players` i `groups`. Adapter zapisuje lokalnie pola postaci i zachowuje dostępne tablice danych (m.in. `equippedItems`, `backpackItems`, `dungeons`, `achievements`, `resources`, `potions`, `scrapbook`, `dailyTasks`, `deedProgress`). Dane grupy są łączone z profilem na podstawie referencji wyłącznie w pamięci importu. Pola `webshopid`, `identifier` oraz typowe nazwy sekretów/sesji są odfiltrowywane rekurencyjnie przed zapisem.
+
+Nie dekodujemy jeszcze pozycji tablic `save`, `equippedItems`, `backpackItems`, `fidgetItems` i `shakesItems` na konkretne statystyki przedmiotów. Są przechowywane jako dane źródłowe, bez zgadywania semantyki. Poziom i honor nie są wyliczane z nieudokumentowanej tablicy `save`.
