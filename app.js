@@ -8,7 +8,7 @@ function loadCharacters(){try{const v=JSON.parse(localStorage.getItem(STORE)||"n
 function save(){localStorage.setItem(STORE,JSON.stringify(characters));render();renderItems();renderGuild()}
 function loadItems(){try{const v=JSON.parse(localStorage.getItem(ITEMS_STORE)||"[]");return Array.isArray(v)?v:[]}catch{return[]}}
 function saveItems(){localStorage.setItem(ITEMS_STORE,JSON.stringify(items));renderItems()}
-function pickView(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===name));const labels={overview:"Przegląd",characters:"Postacie",items:"Przedmioty",dungeons:"Symulator lochów",optimizer:"Optymalizator",economy:"Ekonomia",guild:"Gildia",assistant:"Asystent",world:"Świat gry",engine:"Pełny silnik SFTools"};$("#page-title").textContent=labels[name]||"Przegląd";if(name==="items")renderItems();if(name==="guild")renderGuild();if(["dungeons","optimizer","economy","assistant","world"].includes(name))renderAdvanced(name);if(name==="engine"){const frame=$("#sftools-engine-frame");if(frame&&!frame.dataset.loaded){frame.src=frame.dataset.src;frame.dataset.loaded="1"}}}
+function pickView(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===name));const labels={overview:"Przegląd",characters:"Postacie",items:"Przedmioty",dungeons:"Symulator lochów",optimizer:"Optymalizator",economy:"Ekonomia",guild:"Gildia",assistant:"Asystent",world:"Świat gry",engine:"Pełny silnik SFTools"};$("#page-title").textContent=labels[name]||"Przegląd";if(name==="items")renderItems();if(name==="guild")renderGuild();if(["dungeons","optimizer","economy","assistant","world"].includes(name))renderAdvanced(name);if(name==="engine"){const frame=$("#sftools-engine-frame");if(frame&&!frame.dataset.loaded){frame.src=frame.dataset.src;frame.dataset.loaded="1"}renderEngineBridge()}}
 function first(...values){return values.find(v=>v!==undefined&&v!==null&&v!=="")}
 function num(v){if(typeof v==="string")v=v.replace(/[ ,]/g,"");const n=Number(v);return Number.isFinite(n)?n:null}
 function object(v){return v&&typeof v==="object"&&!Array.isArray(v)?v:{}}
@@ -293,6 +293,41 @@ function calculateEconomy(){const cost=num($("#eco-cost")?.value)||0,value=num($
 function renderAssistant(){const root=$("#assistant-insights");if(!root)return;const c=activeCharacter(),a=[];if(!c)a.push(["Dodaj postać","Zaimportuj JSON z SFTools."]);else{if(c.level==null)a.push(["Brak poziomu","Wykonaj nowy eksport."]);if(c.honor==null)a.push(["Brak honoru","Odśwież eksport postaci."]);if(!Object.values(c.attributes||{}).some(v=>num(v)!==null))a.push(["Brak atrybutów","Sprawdź zapis saveVersion 2."]);const empty=EQUIPMENT_SLOTS.filter(([s])=>!equippedItem(c,s));if(empty.length)a.push(["Niepełny ekwipunek","Brak danych: "+empty.map(x=>x[1]).join(", ")]);if(!c.guildData)a.push(["Brak danych gildii","Zaimportuj grupy gildii."]);if(!c.pets||!Object.keys(c.pets).length)a.push(["Brak zwierząt","Sprawdź sekcję units."]);if(!a.length)a.push(["Profil wygląda kompletnie","Nie znaleziono oczywistych braków."])}root.innerHTML=a.map((x,i)=>'<article class="insight-card"><b>0'+(i+1)+' · '+esc(x[0])+'</b><p>'+esc(x[1])+'</p></article>').join("")}
 function renderAdvanced(n){if(n==="dungeons")renderDungeons();if(n==="optimizer")renderOptimizer();if(n==="economy")renderEconomy();if(n==="assistant")renderAssistant();if(n==="world")renderWorld()}
 
+
+function renderEngineBridge(){
+ const select=$("#engine-character"),button=$("#send-engine-simulator"),status=$("#engine-bridge-status");
+ if(!select||!button)return;
+ const eligible=characters.filter(c=>c.sftoolsRaw&&Array.isArray(c.sftoolsRaw.save)&&c.sftoolsRaw.prefix);
+ const current=eligible.find(c=>c.id===selectedId)||eligible[0];
+ select.innerHTML=eligible.length?eligible.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name)+' · '+esc(c.world)+'</option>').join(""):'<option value="">Brak profilu z surowym eksportem SFTools</option>';
+ if(current)select.value=current.id;
+ button.disabled=!eligible.length;
+ if(status)status.textContent=eligible.length?"Możesz przekazać bezpiecznie oczyszczony eksport do symulatora.":"Zaimportuj plik Export JSON z SFTools, aby uruchomić most danych.";
+}
+function sendSelectedToSftoolsSimulator(){
+ const select=$("#engine-character"),status=$("#engine-bridge-status");
+ const character=characters.find(c=>c.id===select?.value);
+ const raw=character?.sftoolsRaw;
+ if(!raw||!Array.isArray(raw.save)||!raw.prefix){if(status)status.textContent="Wybrany profil nie zawiera kompletnego surowego eksportu SFTools.";return}
+ const payload=sanitizeSftools(raw);
+ const token=uid();
+ const targetUrl=new URL("./sftools/simulator.html",location.href);
+ targetUrl.searchParams.set("broadcast",token);
+ const target=window.open(targetUrl.href,"_blank");
+ if(!target){if(status)status.textContent="Przeglądarka zablokowała nowe okno. Zezwól na wyskakujące okna i spróbuj ponownie.";return}
+ let finished=false,timer;
+ const cleanup=()=>{window.removeEventListener("message",onMessage);if(timer)clearTimeout(timer)};
+ const onMessage=event=>{
+  if(event.origin!==location.origin||event.source!==target||event.data?.event!=="sftools-ready"||event.data.token!==token)return;
+  target.postMessage({event:"sftools-data",token,data:payload},location.origin);
+  finished=true;cleanup();
+  if(status)status.textContent="Dane postaci "+character.name+" przekazano do symulatora SFTools.";
+ };
+ window.addEventListener("message",onMessage);
+ timer=setTimeout(()=>{cleanup();if(!finished&&status)status.textContent="Symulator nie odpowiedział w ciągu 20 sekund. Spróbuj ponownie."},20000);
+ if(status)status.textContent="Oczekiwanie na uruchomienie symulatora…";
+}
+
 document.addEventListener("change",e=>{if(e.target.id==="equipment-character"){const c=characters.find(x=>x.id===e.target.value);if(c)selectedId=c.id;renderItems()}if(e.target.id==="compare-item-a"||e.target.id==="compare-item-b"){} });
 document.addEventListener("input",e=>{if(e.target.id==="item-search"){itemSearch=e.target.value;renderItems();const f=$("#item-search");if(f){f.focus();f.setSelectionRange(f.value.length,f.value.length)}}if(e.target.id==="character-search"){characterSearch=e.target.value;render();const field=$("#character-search");if(field){field.focus();field.setSelectionRange(field.value.length,field.value.length)}}if(e.target.id==="sftools-payload")previewSftoolsPayload();if(e.target.id==="guild-search"){guildSearch=e.target.value;const pos=e.target.selectionStart;renderGuild();const f=$("#guild-search");if(f){f.focus();f.setSelectionRange(pos,pos)}}});
 document.addEventListener("click",e=>{const nav=e.target.closest("[data-view]");if(nav)pickView(nav.dataset.view);const go=e.target.closest("[data-goto]");if(go)pickView(go.dataset.goto);if(e.target.closest("#import-top,#hero-import,#empty-import,#characters-import"))openImport();const rem=e.target.closest("[data-remove]");if(rem){characters=characters.filter(c=>c.id!==rem.dataset.remove);if(selectedId===rem.dataset.remove)selectedId=characters[0]?.id||null;save()}const sel=e.target.closest("[data-select]");if(sel){selectedId=sel.dataset.select;render()}if(e.target.closest("#delete-selected")){characters=characters.filter(c=>c.id!==selectedId);selectedId=characters[0]?.id||null;save()}if(e.target.closest("#sync-top")){pickView("characters");openImport()}if(e.target.closest("#export-characters"))exportAll();if(e.target.closest("#add-item"))openItemEditor();if(e.target.closest("#close-item-editor"))closeItemEditor();if(e.target.closest("#save-new-item"))saveNewItem();const eq=e.target.closest("[data-equip]");if(eq)equipItem(eq.dataset.equip);const uneq=e.target.closest("[data-unequip]");if(uneq)unequipItem(uneq.dataset.unequip);const delItem=e.target.closest("[data-delete-item]");if(delItem&&confirm("Usunąć ten przedmiot z bazy?")){items=items.filter(x=>x.id!==delItem.dataset.deleteItem);characters.forEach(c=>{if(c.loadout)Object.keys(c.loadout).forEach(k=>{if(c.loadout[k]===delItem.dataset.deleteItem)delete c.loadout[k]})});saveItems();save()}if(e.target.closest("#compare-items"))compareItems();if(e.target.closest("#edit-selected"))openProfileEditor();if(e.target.closest("#close-profile-editor"))closeProfileEditor();if(e.target.closest("#save-profile-editor"))saveProfileEditor();if(e.target.closest("#import-sftools"))openSftoolsImport();if(e.target.closest("#close-sftools-import"))closeSftoolsImport();if(e.target.closest("#confirm-sftools-import")){if(importText($("#sftools-payload").value))closeSftoolsImport();}if(e.target.closest("#import-batch")){$("#json-file").multiple=true;$("#json-file").click()}});
@@ -301,4 +336,4 @@ $("#compare").addEventListener("click",()=>{const a=Number($("#item-a-stat").val
 addEnhancements();render();renderItems();if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 
 document.addEventListener("change",e=>{if(e.target.id==="world-character")renderWorld();if(e.target.id==="dungeon-character")renderDungeons();if(e.target.id==="optimizer-character")renderOptimizer()});
-document.addEventListener("click",e=>{const w=e.target.closest("[data-world]");if(w){activeWorldTab=w.dataset.world;renderWorld()}if(e.target.closest("#compare-encounter"))runEncounter();if(e.target.closest("#run-optimizer"))runOptimizer();if(e.target.closest("#calculate-economy"))calculateEconomy();if(e.target.closest("#refresh-insights"))renderAssistant();if(e.target.closest("#save-ledger")){const name=$("#ledger-name")?.value.trim(),value=num($("#ledger-value")?.value);if(!name||value===null){alert("Podaj nazwę i wartość.");return}const a=loadLedger();a.unshift({name,value,at:new Date().toISOString()});localStorage.setItem(LEDGER_STORE,JSON.stringify(a.slice(0,100)));renderEconomy()}const d=e.target.closest("[data-ledger-delete]");if(d){const a=loadLedger();a.splice(Number(d.dataset.ledgerDelete),1);localStorage.setItem(LEDGER_STORE,JSON.stringify(a));renderEconomy()}});
+document.addEventListener("click",e=>{if(e.target.closest("#send-engine-simulator"))sendSelectedToSftoolsSimulator();const w=e.target.closest("[data-world]");if(w){activeWorldTab=w.dataset.world;renderWorld()}if(e.target.closest("#compare-encounter"))runEncounter();if(e.target.closest("#run-optimizer"))runOptimizer();if(e.target.closest("#calculate-economy"))calculateEconomy();if(e.target.closest("#refresh-insights"))renderAssistant();if(e.target.closest("#save-ledger")){const name=$("#ledger-name")?.value.trim(),value=num($("#ledger-value")?.value);if(!name||value===null){alert("Podaj nazwę i wartość.");return}const a=loadLedger();a.unshift({name,value,at:new Date().toISOString()});localStorage.setItem(LEDGER_STORE,JSON.stringify(a.slice(0,100)));renderEconomy()}const d=e.target.closest("[data-ledger-delete]");if(d){const a=loadLedger();a.splice(Number(d.dataset.ledgerDelete),1);localStorage.setItem(LEDGER_STORE,JSON.stringify(a));renderEconomy()}});
