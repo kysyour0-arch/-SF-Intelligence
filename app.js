@@ -81,7 +81,7 @@ function decodeSftoolsInventory(root){
    if(type<=0)continue;
    const pic=num(d[3])||0,attrTypes=d.slice(7,10).map(x=>num(x)||0),attrValues=d.slice(10,13).map(x=>num(x)||0),stats={};
    names.forEach((name,n)=>{let value=0;for(let j=0;j<3;j++){const t=attrTypes[j];if(t===6||t===n+1||t===21+n)value+=attrValues[j]}if(value)stats[name]=value});
-   output.push({id:"sftools-"+field+"-"+index,source,position:index<20?"Plecak":(field==="backpackItems"?"Skrzynia":"Sklep"),name:"Przedmiot #"+(pic%1000),itemType:type,pictureIndex:pic,itemClass:Math.trunc(pic/1000)+1,itemIndex:pic%1000,itemLevel:num(d[17])||0,upgradeLevel:num(d[15])||0,gemPower:num(d[16])||0,socket:num(d[1])||0,enchantment:num(d[2])||0,rarity:type===10?"Specjalny":(type>=8?"Epicki":"Typ "+type),stats,damageMin:num(d[5])||0,damageMax:num(d[6])||0,record:d});
+   output.push({id:"sftools-"+field+"-"+index,source,position:field==="backpackItems"?(index<20?"Plecak":"Skrzynia"):"Oferta sklepu",name:"Przedmiot #"+(pic%1000),itemType:type,pictureIndex:pic,itemClass:Math.trunc(pic/1000)+1,itemIndex:pic%1000,itemLevel:num(d[17])||0,upgradeLevel:num(d[15])||0,gemPower:num(d[16])||0,socket:num(d[1])||0,enchantment:num(d[2])||0,rarity:type===10?"Specjalny":(type>=8?"Epicki":"Typ "+type),stats,damageMin:num(d[5])||0,damageMax:num(d[6])||0,record:d});
   }
  }
  return output;
