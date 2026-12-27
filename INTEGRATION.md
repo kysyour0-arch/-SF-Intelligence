@@ -93,3 +93,7 @@ Nie dekodujemy jeszcze pozycji tablic `save`, `equippedItems`, `backpackItems`, 
 
 ## Moduł Analityka gildii — 0.12.0
 Panel wykorzystuje dane grupy `groups` z eksportu SFTools: nazwę, ranking, listę nazw członków i opis. Dane członków są łączone z lokalnymi profilami po nazwie postaci. Wartości statystyk są prezentowane tylko wtedy, gdy profil został osobno zaimportowany. Tablice `knights` i inne spakowane pola nie są interpretowane bez potwierdzonej specyfikacji.
+
+
+## Tabela danych postaci — 0.13.0
+Profil prezentuje podstawowe pola w osobnej tabeli oraz wszystkie zachowane właściwości obiektu gracza z eksportu SFTools. Tablice i obiekty można rozwijać w widoku, a wartości skalarne są widoczne bez rozwijania. Sanitizer usuwa pola identyfikacyjne i sesyjne (m.in. identifier, webshopid, tokeny, cookies). Tablica `save` jest zachowywana jako źródłowa; nie przypisujemy jej indeksów do statystyk bez zweryfikowanego schematu.
