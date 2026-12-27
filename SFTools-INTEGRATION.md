@@ -26,3 +26,9 @@ The profile-to-simulator adapter is intentionally a separate next step: it must 
 The embedded engine view includes a first data bridge for the SFTools fight simulator. It uses the documented `simulator.html?broadcast=<token>` / `sftools-ready` / `sftools-data` postMessage protocol. It sends the sanitized raw SFTools player export retained locally by S&F Intelligence, not passwords, cookies, account identifiers or session tokens. The bridge only runs after a user clicks the hand-off button and opens the simulator in a new tab. It does not automate gameplay or log in to the game.
 
 The bridge is limited to the fight simulator because that is the page/protocol explicitly documented by upstream. Dungeon simulator and other modules need separate schema/protocol validation before connecting profiles to them.
+
+## Additional profile hand-offs (stage 2)
+
+- Guild simulator: the UI allows choosing multiple locally stored SFTools-export profiles for Team A and Team B. It opens `guilds.html?broadcast=<token>` and sends the two raw-player arrays through the documented `sftools-ready` / `sftools-data` postMessage protocol. This matches the upstream README and GuildsPage receiver.
+- Dungeon simulator: upstream `DungeonsPage` does not register the documented broadcast receiver. The app therefore opens `dungeons.html` and copies the sanitized raw player JSON to the clipboard; the user pastes it into the upstream simulator's own paste target. If clipboard access is blocked, the app exposes a selectable JSON text area for manual copy. This is intentionally a user-mediated import, not an undocumented cross-window injection.
+- No passwords, cookies, account identifiers, or authentication tokens are transferred. The temporary broadcast token is only a one-time channel nonce, not a game credential.
