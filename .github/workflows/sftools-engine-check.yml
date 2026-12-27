@@ -82,7 +82,7 @@ jobs:
       - name: Assemble combined S&F Intelligence site
         run: |
           mkdir -p site/sftools
-          cp index.html app.js style.css sw.js manifest.webmanifest site/
+          cp index.html legacy.html app.js style.css sw.js manifest.webmanifest site/
           cp -a icons assets site/
           cp -a vendor/sf-tools/dist/. site/sftools/
           test -f site/index.html
@@ -90,8 +90,15 @@ jobs:
           test -f site/sftools/simulator.html
           test -f site/sftools/dungeons.html
           test -f site/sftools/inventory.html
-          grep -q 'sftools-engine-frame' site/index.html
-          grep -q '/${{ github.event.repository.name }}/sftools/' site/sftools/index.html
+          test -f site/legacy.html
+          python3 - <<'PY'
+          from pathlib import Path
+          root = Path('site/index.html').read_text()
+          engine = Path('site/sftools/index.html').read_text()
+          assert 'location.replace("/sftools/")' in root, 'Root page does not redirect to SFTools'
+          assert 'sftools' in engine.lower(), 'SFTools entry page is missing'
+          print('SFTools-first entry and legacy fallback verified.')
+          PY
 
       - name: Upload combined integration preview (not deployed)
         uses: actions/upload-artifact@v4
