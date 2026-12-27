@@ -59,6 +59,32 @@ jobs:
         working-directory: vendor/sf-tools
         run: bunx vite build --base=/sftools/
 
+      - name: Fix SFTools asset paths for the /sftools/ subdirectory
+        working-directory: vendor/sf-tools
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          root = Path("dist")
+          extensions = {".html", ".js", ".css", ".json", ".svg", ".webmanifest"}
+          pattern = re.compile(r"""(?P<prefix>["'(`=])\/res\/""")
+
+          changed = 0
+          for path in root.rglob("*"):
+              if path.is_file() and path.suffix in extensions:
+                  try:
+                      content = path.read_text(encoding="utf-8")
+                  except UnicodeDecodeError:
+                      continue
+                  updated, count = pattern.subn(lambda match: match.group("prefix") + "/sftools/res/", content)
+                  if count:
+                      path.write_text(updated, encoding="utf-8")
+                      changed += count
+
+          print(f"Adjusted {changed} root-relative SFTools resource paths.")
+          PY
+
       - name: Assemble complete S&F Intelligence preview
         run: |
           mkdir -p site/sftools
