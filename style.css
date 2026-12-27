@@ -134,3 +134,12 @@ footer{border-color:#4b3925;color:#947e5d}
 .inventory-record-identity b{display:block;overflow-wrap:anywhere;color:var(--gold2)}
 .inventory-record-identity small{display:block!important;text-align:left!important;margin-top:5px}
 @media(max-width:650px){.inventory-record-identity{flex-direction:row!important;align-items:center!important}.inventory-item-image{width:58px;height:58px;flex-basis:58px}}
+
+
+/* Mobile layout fix for the native PlayerModel test panel. */
+.engine-native-model{grid-template-columns:minmax(0,1fr);align-items:stretch;min-width:0;overflow:hidden}
+.engine-native-model>*{min-width:0;max-width:100%}
+.engine-native-model textarea{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;resize:vertical;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;border:1px solid var(--line);border-radius:9px;background:#101318;color:var(--text);font:11px/1.5 'DM Mono',monospace}
+.engine-native-model button{width:100%;max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.4;padding:12px}
+.engine-native-model .result-panel{min-width:0;max-width:100%;box-sizing:border-box;white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:hidden}
+@media(max-width:600px){.engine-native-model{padding:12px;gap:12px}.engine-native-model button{font-size:12px}.engine-native-model textarea{font-size:11px}}
