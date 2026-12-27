@@ -37,3 +37,10 @@ The bridge is limited to the fight simulator because that is the page/protocol e
 ## Stage 3 — parsed inventory records
 
 The profile normalizer parses the upstream modern 19-value item record layout from backpackItems, shakesItems and fidgetItems. The layout is verified against the pinned upstream ItemModel and PlayerModel.loadModernEquipment source. The host inventory panel displays parsed records, category, class, item index, item level, upgrades, socket/enchantment and decoded stat values. Raw inventory records remain separate from the editable user item library. Item names are shown as picture indices until the localized SFTools item catalogue is wired into the host UI.
+
+## Stage 4 — Polish item catalogue and official artwork
+
+- The inventory decoder resolves item names from the Polish SFTools localization catalogue (`data/sftools-items-pl.json`), using the upstream item type/class/picture-index rules.
+- Inventory cards render matching SFTools item artwork from the bundled `/sftools/res/items/` assets. Missing artwork degrades gracefully to the text card.
+- Image variant selection follows the upstream `ItemModel` / `Loca.pic` calculation; item class and index are decoded from the packed picture index.
+- The user reports receiving written permission from the S&F / Playa Games creators to use official game artwork. Keep the original permission email and any conditions; this implementation uses only assets already present in the pinned SFTools distribution and retains upstream attribution/notices. The exact permission scope and any redistribution conditions should be documented before public release.
