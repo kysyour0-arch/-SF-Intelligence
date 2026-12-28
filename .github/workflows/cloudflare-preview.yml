@@ -128,6 +128,15 @@ jobs:
             window.addEventListener('error', event => {
               const target = event.target;
               const resource = target && (target.src || target.href);
+              // Ignore failed third-party resources such as Cloudflare Analytics beacon.
+              // They are optional and must not hide the actual SFTools startup error.
+              if (resource) {
+                try {
+                  if (new URL(resource, location.href).origin !== location.origin) return;
+                } catch (_) {
+                  return;
+                }
+              }
               const details = [
                 event.message || 'Błąd zasobu lub skryptu bez komunikatu',
                 event.filename ? 'Plik: ' + event.filename : '',
