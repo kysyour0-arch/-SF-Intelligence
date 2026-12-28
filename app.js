@@ -4,8 +4,8 @@ const ITEMS_STORE="sf_intelligence_items_v1";
 const EQUIPMENT_SLOTS=[["weapon","Broń"],["offhand","Druga ręka / tarcza"],["head","Hełm"],["chest","Pancerz"],["hands","Rękawice"],["feet","Buty"],["neck","Naszyjnik"],["ring","Pierścień"],["talisman","Talizman"],["belt","Pas"]];
 const uid=()=>globalThis.crypto?.randomUUID?.()||("sf-"+Date.now()+"-"+Math.random().toString(36).slice(2));
 let characters=loadCharacters(),selectedId=characters[0]?.id||null,characterSearch="",items=loadItems(),itemSearch="";
-function loadCharacters(){try{const v=JSON.parse(localStorage.getItem(STORE)||"null");if(Array.isArray(v))return v;const legacy=JSON.parse(localStorage.getItem(LEGACY)||"[]");return Array.isArray(legacy)?legacy.map(c=>({...c,id:c.id||uid(),schemaVersion:2,history:c.history||[]})):[]}catch{return[]}}
-function save(){localStorage.setItem(STORE,JSON.stringify(characters));render();renderItems();renderGuild()}
+function loadCharacters(){return window.SFIntelligenceProfileStore.loadCharacters(uid)}
+function save(){window.SFIntelligenceProfileStore.saveCharacters(characters);render();renderItems();renderGuild()}
 function loadItems(){try{const v=JSON.parse(localStorage.getItem(ITEMS_STORE)||"[]");return Array.isArray(v)?v:[]}catch{return[]}}
 function saveItems(){localStorage.setItem(ITEMS_STORE,JSON.stringify(items));renderItems()}
 function pickView(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===name));const labels={overview:"Przegląd",characters:"Postacie",items:"Przedmioty",dungeons:"Symulator lochów",optimizer:"Optymalizator",economy:"Ekonomia",guild:"Gildia",assistant:"Asystent",world:"Świat gry",engine:"Pełny silnik SFTools"};$("#page-title").textContent=labels[name]||"Przegląd";if(name==="items")renderItems();if(name==="guild")renderGuild();if(["dungeons","optimizer","economy","assistant","world"].includes(name))renderAdvanced(name);if(name==="engine"){const frame=$("#sftools-engine-frame");if(frame&&!frame.dataset.loaded){frame.src=frame.dataset.src;frame.dataset.loaded="1"}renderEngineBridge()}}
@@ -32,7 +32,7 @@ function decodeSftoolsSave(root){
   skip(1);const playerBonus=long(),mountExpire=long(),attributeStart=ptr;
   const names=["strength","dexterity","intelligence","constitution","luck"],attributes={};
   names.forEach((name,i)=>{attributes[name]={base:num(save[attributeStart+i]),bonus:num(save[attributeStart+5+i]),purchased:num(save[attributeStart+10+i])}});
-  names.forEach(name=>{const a=attributes[name];a.total=a.base!==null&&a.bonus!==null&&a.purchased!==null?a.base+a.bonus+a.purchased:null});
+  names.forEach(name=>{const a=attributes[name];a.total=a.base!==null&&a.bonus!==null?a.base+a.bonus:null});
   return {level,xp,xpNext,honor,rank,race,gender,mirror,serverId,classId,mount,tower,flags,armor,damageMin,damageMax,groupBonus,playerBonus,mountExpire,attributes,attributeStart};
  }catch{return {}}
 }
@@ -57,11 +57,10 @@ function decodeSftoolsEquipment(root){
    }
    if(value)stats[name]=value;
   });
-  const runeType=attrTypes[2]>30?attrTypes[2]-30:0;
+  const runeType=attrTypes[2]>30?attrTypes[2]-30:0,pictureIndex=num(d[3])||0,details=sftoolsItemDetails(type,pictureIndex,d);
   result[slots[i]]={
-   id:"sftools-"+slots[i],name:"Przedmiot zaimportowany",rarity:type===10?"Specjalny":(type>=8?"Epicki":"Typ "+type),
-   stats,itemType:type,pictureIndex:num(d[3])||0,itemClass:Math.trunc((num(d[3])||0)/1000)+1,
-   itemIndex:(num(d[3])||0)%1000,socket:num(d[1])||0,enchantment:num(d[2])||0,
+   id:"sftools-"+slots[i],name:details.name,image:details.image,rarity:type===10?"Specjalny":(type>=8?"Epicki":"Typ "+type),
+   stats,itemType:type,pictureIndex,itemClass:details.itemClass,itemIndex:details.itemIndex,socket:num(d[1])||0,enchantment:num(d[2])||0,
    upgradeLevel:num(d[15])||0,gemPower:num(d[16])||0,itemLevel:num(d[17])||0,
    runeType,runeValue:runeType?(num(d[12])||0):0,imported:true,sourceRecord:d.slice()
   };
@@ -71,7 +70,26 @@ function decodeSftoolsEquipment(root){
 }
 
 let sftoolsItemCatalog={};
-fetch("./data/sftools-items-pl.json").then(response=>{if(!response.ok)throw new Error("Katalog przedmiotów HTTP "+response.status);return response.json()}).then(data=>{sftoolsItemCatalog=data||{};characters.forEach(c=>{if(c.sftoolsRaw)c.inventoryItems=decodeSftoolsInventory(c.sftoolsRaw)});renderItems()}).catch(error=>console.warn("Nie udało się załadować polskiego katalogu SFTools:",error));
+function syncImportedEquipment(c){
+ if(!c||!c.equipment||!c.sftoolsRaw)return false;
+ let changed=false;
+ for(const [slot,item] of Object.entries(c.equipment)){
+  if(!item||!item.imported)continue;
+  const details=sftoolsItemDetails(item.itemType,item.pictureIndex,item.sourceRecord||[]);
+  Object.assign(item,{name:details.name,image:details.image,itemClass:details.itemClass,itemIndex:details.itemIndex});
+  const id="sftools-equipped-"+c.id+"-"+slot,entry={id,name:item.name,slot,rarity:item.rarity,stats:{...item.stats},image:item.image,imported:true,source:"SFTools",characterId:c.id,itemType:item.itemType,pictureIndex:item.pictureIndex,itemClass:item.itemClass,itemIndex:item.itemIndex,createdAt:c.updatedAt||new Date().toISOString()};
+  const index=items.findIndex(x=>x.id===id);
+  if(index<0){items.push(entry);changed=true}else if(JSON.stringify(items[index])!==JSON.stringify(entry)){items[index]=entry;changed=true}
+ }
+ return changed;
+}
+fetch("./data/sftools-items-pl.json").then(response=>{if(!response.ok)throw new Error("Katalog przedmiotów HTTP "+response.status);return response.json()}).then(data=>{
+ sftoolsItemCatalog=data||{};
+ let itemsChanged=false;
+ characters.forEach(c=>{if(c.sftoolsRaw){c.equipment=decodeSftoolsEquipment(c.sftoolsRaw);c.inventoryItems=decodeSftoolsInventory(c.sftoolsRaw);itemsChanged=syncImportedEquipment(c)||itemsChanged}});
+ if(itemsChanged)localStorage.setItem(ITEMS_STORE,JSON.stringify(items));
+ renderItems();
+}).catch(error=>console.warn("Nie udało się załadować polskiego katalogu SFTools:",error));
 function sftoolsItemDetails(type,pictureIndex,record){
  const itemClass=Math.trunc(pictureIndex/1000)+1,itemIndex=pictureIndex%1000;
  const shownClass=type>1&&itemIndex>=100?1:itemClass;
@@ -121,7 +139,7 @@ function sanitizeSftools(value){
  if(!value||typeof value!=="object")return value;
  const out={};
  for(const [key,val] of Object.entries(value)){
-  if(/^(webshopid|identifier|group|token|access_token|refresh_token|cookie|cookies|session|sessionid|password|authorization)$/i.test(key))continue;
+  if(/^(webshopid|token|access_token|refresh_token|cookie|cookies|session|sessionid|password|authorization)$/i.test(key))continue;
   out[key]=sanitizeSftools(val);
  }
  return out;
@@ -188,10 +206,11 @@ function importData(data,source="sftools-clipboard",fileName="SFTools"){
   const c=normalize(raw,fileName+(valid.length>1?"-"+(i+1):""),source,guild);
   const hasData=c.level!==null||c.classId!==null||c.className!=="Nieznana klasa"||Object.values(c.attributes).some(v=>v!==null&&typeof v!=="object")||Object.values(c.equipment||{}).some(v=>Array.isArray(v)&&v.length)||!!(c.dungeons&&Object.keys(c.dungeons).length)||!!c.sftoolsRaw;
   if(!hasData){skipped++;continue}
-  upsertCharacter(c);imported++
+  upsertCharacter(c);if(c.sftoolsRaw)syncImportedEquipment(characters.find(x=>x.id===c.id));imported++
  }
  if(!imported){alert("JSON zawiera dane, ale nie rozpoznano profilu do zapisania.");return false}
- save();pickView("characters");alert("Zaimportowano lub zaktualizowano "+imported+" postaci."+(skipped?" Pominięto: "+skipped+".":"")+" Dane zapisano lokalnie. Dane identyfikacyjne i webshopid pominięto.");return true
+ localStorage.setItem(ITEMS_STORE,JSON.stringify(items));
+ save();pickView("characters");alert("Zaimportowano lub zaktualizowano "+imported+" postaci."+(skipped?" Pominięto: "+skipped+".":"")+" Dane zapisano lokalnie. Dane logowania, tokeny, cookies i webshopid pominięto.");return true
 }
 function parseImportJson(raw){const textValue=String(raw||"").trim();if(!textValue)return null;try{return JSON.parse(textValue)}catch{const a=textValue.indexOf("{"),b=textValue.lastIndexOf("}");if(a>=0&&b>a){try{return JSON.parse(textValue.slice(a,b+1))}catch{}}return null}}
 function previewSftoolsPayload(){
@@ -331,7 +350,48 @@ function runOptimizer(){const c=activeCharacter($("#optimizer-character")?.value
 function loadLedger(){try{return JSON.parse(localStorage.getItem(LEDGER_STORE)||"[]")}catch{return[]}}
 function renderEconomy(){const c=activeCharacter(),r=$("#economy-resources"),l=$("#ledger-list");if(r)r.innerHTML=c?dataBox("Zasoby z eksportu",c.resources):"Brak profilu.";if(l){const a=loadLedger();l.innerHTML=a.length?a.map((x,i)=>'<div class="candidate-row"><b>'+esc(x.name)+'</b><span>'+fmt(x.value)+'</span><button class="text-button" data-ledger-delete="'+i+'">Usuń</button></div>').join(""):"Brak zapisów."}}
 function calculateEconomy(){const cost=num($("#eco-cost")?.value)||0,value=num($("#eco-value")?.value)||0,days=Math.max(1,num($("#eco-days")?.value)||1),profit=value-cost,roi=cost?profit/cost*100:null;$("#economy-result").innerHTML='<div class="mini-stats"><span>Koszt <b>'+cost+'</b></span><span>Wartość <b>'+value+'</b></span><span>Wynik <b>'+profit+'</b></span><span>ROI <b>'+(roi===null?"—":roi.toFixed(2)+"%")+'</b></span></div><p>Zmiana na dzień: '+(profit/days).toFixed(2)+'. Wyliczenie dotyczy tylko wpisanych wartości.</p>'}
-function renderAssistant(){const root=$("#assistant-insights");if(!root)return;const c=activeCharacter(),a=[];if(!c)a.push(["Dodaj postać","Zaimportuj JSON z SFTools."]);else{if(c.level==null)a.push(["Brak poziomu","Wykonaj nowy eksport."]);if(c.honor==null)a.push(["Brak honoru","Odśwież eksport postaci."]);if(!Object.values(c.attributes||{}).some(v=>num(v)!==null))a.push(["Brak atrybutów","Sprawdź zapis saveVersion 2."]);const empty=EQUIPMENT_SLOTS.filter(([s])=>!equippedItem(c,s));if(empty.length)a.push(["Niepełny ekwipunek","Brak danych: "+empty.map(x=>x[1]).join(", ")]);if(!c.guildData)a.push(["Brak danych gildii","Zaimportuj grupy gildii."]);if(!c.pets||!Object.keys(c.pets).length)a.push(["Brak zwierząt","Sprawdź sekcję units."]);if(!a.length)a.push(["Profil wygląda kompletnie","Nie znaleziono oczywistych braków."])}root.innerHTML=a.map((x,i)=>'<article class="insight-card"><b>0'+(i+1)+' · '+esc(x[0])+'</b><p>'+esc(x[1])+'</p></article>').join("")}
+let assistantMessages=[],assistantBusy=false,assistantAutoAnalyzed=new Set();
+function assistantSafeData(value,depth=0){
+ if(depth>2)return undefined;if(value==null)return value;
+ if(Array.isArray(value))return value.slice(0,18).map(v=>assistantSafeData(v,depth+1));
+ if(typeof value==="object"){const out={};for(const [k,v] of Object.entries(value)){if(/token|secret|password|cookie|session|authorization|email|identifier|webshopid|save|raw|history/i.test(k))continue;if(typeof v!=="function")out[k]=assistantSafeData(v,depth+1)}return out}
+ if(typeof value==="string")return value.slice(0,180);
+ if(typeof value==="number"||typeof value==="boolean")return value;
+ return undefined;
+}
+function assistantCharacterPayload(c){
+ if(!c)return {};
+ const attributes={};for(const k of ["strength","dexterity","intelligence","constitution","luck"])attributes[k]=num(c.attributes?.[k]);
+ const equipment={};for(const [slot] of EQUIPMENT_SLOTS){const item=equippedItem(c,slot);equipment[slot]=item?{name:item.name,rarity:item.rarity,stats:assistantSafeData(item.stats||{})}:null}
+ return {name:String(c.name||"Nieznana postać").slice(0,80),world:String(c.world||"").slice(0,60),className:String(c.className||"").slice(0,60),level:num(c.level),honor:num(c.honor),rank:num(c.rank),armor:num(c.armor),attributes,equipment,inventory:(Array.isArray(c.inventoryItems)?c.inventoryItems:[]).slice(0,30).map(x=>({name:x.name,position:x.position,rarity:x.rarity,itemLevel:num(x.itemLevel),stats:assistantSafeData(x.stats||{})})),dungeons:assistantSafeData(c.dungeons||{}),pets:assistantSafeData(c.pets||{}),fortress:assistantSafeData(c.fortress||{}),resources:assistantSafeData(c.resources||{}),potions:assistantSafeData(c.potions||{}),runes:assistantSafeData(c.runes||{}),guild:{name:String(c.guild||"").slice(0,80),data:assistantSafeData(c.guildData||{})}};
+}
+function assistantKnowledge(question){
+ const q=String(question||"").toLocaleLowerCase("pl"),rows=[];
+ for(const [key,section] of Object.entries(GAME_REFERENCE||{})){for(const [topic,fact] of section.rows||[]){const searchable=(key+" "+section.title+" "+topic+" "+fact).toLocaleLowerCase("pl");if(!q||q.split(/\s+/).some(word=>word.length>3&&searchable.includes(word)))rows.push({section:section.title,topic,fact})}}
+ return rows.slice(0,24);
+}
+function renderAssistantChat(){
+ const root=$("#assistant-chat-messages");if(!root)return;root.replaceChildren();
+ if(!assistantMessages.length){const welcome=document.createElement("div");welcome.className="assistant-welcome";welcome.innerHTML='<span class="assistant-orb">✦</span><b>Witaj w centrum strategii</b><p>Zapytaj o rozwój bohatera, ekwipunek, lochy lub priorytety. Asystent wykorzysta bezpieczne podsumowanie wybranej postaci i dostępne wpisy bazy wiedzy.</p>';root.appendChild(welcome)}
+ for(const item of assistantMessages){const row=document.createElement("article");row.className="assistant-message "+(item.role==="user"?"user":"bot");const label=document.createElement("small");label.textContent=item.role==="user"?"TY":"S&F AI";const body=document.createElement("p");body.textContent=item.content;row.append(label,body);root.appendChild(row)}
+ if(assistantBusy){const row=document.createElement("article");row.className="assistant-message bot pending";row.textContent="Analizuję dane i przygotowuję odpowiedź…";root.appendChild(row)}
+ root.scrollTop=root.scrollHeight;const send=$("#assistant-send");if(send)send.disabled=assistantBusy;const input=$("#assistant-question");if(input)input.disabled=assistantBusy;
+}
+async function askAssistant(question){
+ const textValue=String(question||"").trim();if(!textValue||assistantBusy)return;
+ const c=activeCharacter($("#assistant-character")?.value||selectedId);assistantMessages.push({role:"user",content:textValue});assistantBusy=true;renderAssistantChat();
+ const status=$("#assistant-status");if(status)status.textContent=c?"Kontekst: "+c.name+" · wysyłane jest tylko oczyszczone podsumowanie.":"Brak postaci — odpowiedź na podstawie dostępnej bazy wiedzy.";
+ const input=$("#assistant-question");if(input)input.value="";
+ try{const response=await fetch("./api/assistant",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:textValue,character:assistantCharacterPayload(c),knowledge:assistantKnowledge(textValue)})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||"Asystent chwilowo nie odpowiada.");assistantMessages.push({role:"assistant",content:String(data.answer||"Model nie zwrócił odpowiedzi.")})}
+ catch(error){assistantMessages.push({role:"assistant",content:"Nie udało się uzyskać odpowiedzi: "+(error instanceof Error?error.message:String(error))})}
+ finally{assistantBusy=false;renderAssistantChat()}
+}
+function renderAssistant(){
+ const root=$("#assistant-insights");if(root){const c=activeCharacter(),a=[];if(!c)a.push(["Dodaj postać","Zaimportuj JSON z SFTools, aby otrzymać analizę konkretnego bohatera."]);else{if(c.level==null)a.push(["Brak poziomu","Wykonaj nowy eksport postaci."]);if(c.honor==null)a.push(["Brak honoru","Odśwież eksport, jeśli chcesz uwzględnić ranking i honor."]);if(!Object.values(c.attributes||{}).some(v=>num(v)!==null))a.push(["Brak atrybutów","Sprawdź, czy eksport zawiera dane saveVersion 2."]);const empty=EQUIPMENT_SLOTS.filter(([s])=>!equippedItem(c,s));if(empty.length)a.push(["Niepełny ekwipunek","Brak danych: "+empty.map(x=>x[1]).join(", ")]);if(!c.guildData)a.push(["Brak danych gildii","Analiza gildii będzie ograniczona do danych dostępnych w profilu."]);if(!a.length)a.push(["Profil wygląda kompletnie","Można przejść do rekomendacji rozwoju."])}root.innerHTML=a.map((x,i)=>'<article class="insight-card"><b>0'+(i+1)+' · '+esc(x[0])+'</b><p>'+esc(x[1])+'</p></article>').join("")}
+ const select=$("#assistant-character");if(select){const old=select.value;select.innerHTML=characters.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name)+' · '+esc(c.world)+'</option>').join("")||'<option value="">Brak zapisanej postaci</option>';if(characters.some(c=>c.id===old))select.value=old;else if(characters.some(c=>c.id===selectedId))select.value=selectedId}
+ renderAssistantChat();const c=activeCharacter(select?.value||selectedId),autoKey=c?c.id+":"+(c.updatedAt||"import"):"";
+ if(c&&autoKey&&!assistantAutoAnalyzed.has(autoKey)&&!assistantBusy){assistantAutoAnalyzed.add(autoKey);askAssistant("Przeanalizuj moją postać i wskaż 3 najważniejsze, konkretne priorytety dalszego rozwoju. Oddziel potwierdzone fakty od rekomendacji i nie zgaduj mechanik gry.")}
+}
 function renderAdvanced(n){if(n==="dungeons")renderDungeons();if(n==="optimizer")renderOptimizer();if(n==="economy")renderEconomy();if(n==="assistant")renderAssistant();if(n==="world")renderWorld()}
 
 
@@ -415,10 +475,61 @@ async function sendSelectedToSftoolsDungeons(){
 
 document.addEventListener("change",e=>{if(e.target.id==="equipment-character"){const c=characters.find(x=>x.id===e.target.value);if(c)selectedId=c.id;renderItems()}if(e.target.id==="compare-item-a"||e.target.id==="compare-item-b"){} });
 document.addEventListener("input",e=>{if(e.target.id==="item-search"){itemSearch=e.target.value;renderItems();const f=$("#item-search");if(f){f.focus();f.setSelectionRange(f.value.length,f.value.length)}}if(e.target.id==="character-search"){characterSearch=e.target.value;render();const field=$("#character-search");if(field){field.focus();field.setSelectionRange(field.value.length,field.value.length)}}if(e.target.id==="sftools-payload")previewSftoolsPayload();if(e.target.id==="guild-search"){guildSearch=e.target.value;const pos=e.target.selectionStart;renderGuild();const f=$("#guild-search");if(f){f.focus();f.setSelectionRange(pos,pos)}}});
-document.addEventListener("click",e=>{const nav=e.target.closest("[data-view]");if(nav)pickView(nav.dataset.view);const go=e.target.closest("[data-goto]");if(go)pickView(go.dataset.goto);if(e.target.closest("#import-top,#hero-import,#empty-import,#characters-import"))openImport();const rem=e.target.closest("[data-remove]");if(rem){characters=characters.filter(c=>c.id!==rem.dataset.remove);if(selectedId===rem.dataset.remove)selectedId=characters[0]?.id||null;save()}const sel=e.target.closest("[data-select]");if(sel){selectedId=sel.dataset.select;render()}if(e.target.closest("#delete-selected")){characters=characters.filter(c=>c.id!==selectedId);selectedId=characters[0]?.id||null;save()}if(e.target.closest("#sync-top")){pickView("characters");openImport()}if(e.target.closest("#export-characters"))exportAll();if(e.target.closest("#add-item"))openItemEditor();if(e.target.closest("#close-item-editor"))closeItemEditor();if(e.target.closest("#save-new-item"))saveNewItem();const eq=e.target.closest("[data-equip]");if(eq)equipItem(eq.dataset.equip);const uneq=e.target.closest("[data-unequip]");if(uneq)unequipItem(uneq.dataset.unequip);const delItem=e.target.closest("[data-delete-item]");if(delItem&&confirm("Usunąć ten przedmiot z bazy?")){items=items.filter(x=>x.id!==delItem.dataset.deleteItem);characters.forEach(c=>{if(c.loadout)Object.keys(c.loadout).forEach(k=>{if(c.loadout[k]===delItem.dataset.deleteItem)delete c.loadout[k]})});saveItems();save()}if(e.target.closest("#compare-items"))compareItems();if(e.target.closest("#edit-selected"))openProfileEditor();if(e.target.closest("#close-profile-editor"))closeProfileEditor();if(e.target.closest("#save-profile-editor"))saveProfileEditor();if(e.target.closest("#import-sftools"))openSftoolsImport();if(e.target.closest("#close-sftools-import"))closeSftoolsImport();if(e.target.closest("#confirm-sftools-import")){if(importText($("#sftools-payload").value))closeSftoolsImport();}if(e.target.closest("#import-batch")){$("#json-file").multiple=true;$("#json-file").click()}});
+document.addEventListener("click",e=>{const nativeTest=e.target.closest("#analyze-engine-player,#test-pasted-player");if(nativeTest){e.preventDefault();const pasted=nativeTest.id==="test-pasted-player";const status=$("#engine-model-result");if(status)status.textContent=pasted?"Przygotowuję test wklejonego eksportu…":"Przygotowuję test zapisanego profilu…";try{analyzeSelectedWithNativePlayerModel(pasted)}catch(error){if(status)status.textContent="BŁĄD URUCHOMIENIA TESTU: "+(error instanceof Error?error.message:String(error))}return}const nav=e.target.closest("[data-view]");if(nav)pickView(nav.dataset.view);const go=e.target.closest("[data-goto]");if(go)pickView(go.dataset.goto);if(e.target.closest("#import-top,#hero-import,#empty-import,#characters-import"))openImport();const rem=e.target.closest("[data-remove]");if(rem){characters=characters.filter(c=>c.id!==rem.dataset.remove);if(selectedId===rem.dataset.remove)selectedId=characters[0]?.id||null;save()}const sel=e.target.closest("[data-select]");if(sel){selectedId=sel.dataset.select;render()}if(e.target.closest("#delete-selected")){characters=characters.filter(c=>c.id!==selectedId);selectedId=characters[0]?.id||null;save()}if(e.target.closest("#sync-top")){pickView("characters");openImport()}if(e.target.closest("#export-characters"))exportAll();if(e.target.closest("#add-item"))openItemEditor();if(e.target.closest("#close-item-editor"))closeItemEditor();if(e.target.closest("#save-new-item"))saveNewItem();const eq=e.target.closest("[data-equip]");if(eq)equipItem(eq.dataset.equip);const uneq=e.target.closest("[data-unequip]");if(uneq)unequipItem(uneq.dataset.unequip);const delItem=e.target.closest("[data-delete-item]");if(delItem&&confirm("Usunąć ten przedmiot z bazy?")){items=items.filter(x=>x.id!==delItem.dataset.deleteItem);characters.forEach(c=>{if(c.loadout)Object.keys(c.loadout).forEach(k=>{if(c.loadout[k]===delItem.dataset.deleteItem)delete c.loadout[k]})});saveItems();save()}if(e.target.closest("#compare-items"))compareItems();if(e.target.closest("#edit-selected"))openProfileEditor();if(e.target.closest("#close-profile-editor"))closeProfileEditor();if(e.target.closest("#save-profile-editor"))saveProfileEditor();if(e.target.closest("#import-sftools"))openSftoolsImport();if(e.target.closest("#close-sftools-import"))closeSftoolsImport();if(e.target.closest("#confirm-sftools-import")){if(importText($("#sftools-payload").value))closeSftoolsImport();}if(e.target.closest("#import-batch")){$("#json-file").multiple=true;$("#json-file").click()}});
 $("#json-file").addEventListener("change",e=>{const files=[...e.target.files];if(files.length>1)importMany(files);else importFile(files[0]);e.target.value=""});
 $("#compare").addEventListener("click",()=>{const a=Number($("#item-a-stat").value)+Number($("#item-a-con").value),b=Number($("#item-b-stat").value)+Number($("#item-b-con").value),d=b-a;$("#compare-result").innerHTML='<b>'+esc($("#item-b-name").value||"Przedmiot B")+'</b> ma łączną wpisaną wartość '+b+'. Różnica względem przedmiotu A: <strong style="color:'+(d>=0?"#73c7a0":"#e58b82")+'">'+(d>=0?"+":"")+d+'</strong>.<br><small>To proste porównanie pól liczbowych, a nie pełny model skuteczności przedmiotu.</small>'});
 addEnhancements();render();renderItems();if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 
-document.addEventListener("change",e=>{if(e.target.id==="world-character")renderWorld();if(e.target.id==="dungeon-character")renderDungeons();if(e.target.id==="optimizer-character")renderOptimizer()});
-document.addEventListener("click",e=>{if(e.target.closest("#send-engine-simulator"))sendSelectedToSftoolsSimulator();if(e.target.closest("#send-engine-guilds"))sendSelectedToSftoolsGuilds();if(e.target.closest("#send-engine-dungeons"))sendSelectedToSftoolsDungeons();const w=e.target.closest("[data-world]");if(w){activeWorldTab=w.dataset.world;renderWorld()}if(e.target.closest("#compare-encounter"))runEncounter();if(e.target.closest("#run-optimizer"))runOptimizer();if(e.target.closest("#calculate-economy"))calculateEconomy();if(e.target.closest("#refresh-insights"))renderAssistant();if(e.target.closest("#save-ledger")){const name=$("#ledger-name")?.value.trim(),value=num($("#ledger-value")?.value);if(!name||value===null){alert("Podaj nazwę i wartość.");return}const a=loadLedger();a.unshift({name,value,at:new Date().toISOString()});localStorage.setItem(LEDGER_STORE,JSON.stringify(a.slice(0,100)));renderEconomy()}const d=e.target.closest("[data-ledger-delete]");if(d){const a=loadLedger();a.splice(Number(d.dataset.ledgerDelete),1);localStorage.setItem(LEDGER_STORE,JSON.stringify(a));renderEconomy()}});
+document.addEventListener("submit",e=>{if(e.target.id==="assistant-form"){e.preventDefault();askAssistant($("#assistant-question")?.value||"")}});document.addEventListener("change",e=>{if(e.target.id==="assistant-character"){selectedId=e.target.value;assistantMessages=[];renderAssistant()}if(e.target.id==="world-character")renderWorld();if(e.target.id==="dungeon-character")renderDungeons();if(e.target.id==="optimizer-character")renderOptimizer()});
+document.addEventListener("click",e=>{if(e.target.closest("#send-engine-simulator"))sendSelectedToSftoolsSimulator();if(e.target.closest("#send-engine-guilds"))sendSelectedToSftoolsGuilds();if(e.target.closest("#send-engine-dungeons"))sendSelectedToSftoolsDungeons();const w=e.target.closest("[data-world]");if(w){activeWorldTab=w.dataset.world;renderWorld()}if(e.target.closest("#compare-encounter"))runEncounter();if(e.target.closest("#run-optimizer"))runOptimizer();if(e.target.closest("#calculate-economy"))calculateEconomy();if(e.target.closest("#refresh-insights")){const c=activeCharacter($("#assistant-character")?.value||selectedId);if(c)assistantAutoAnalyzed.delete(c.id+":"+(c.updatedAt||"import"));renderAssistant()}if(e.target.closest("[data-assistant-prompt]"))askAssistant(e.target.closest("[data-assistant-prompt]").dataset.assistantPrompt);if(e.target.closest("#assistant-clear")){assistantMessages=[];renderAssistantChat()}if(e.target.closest("#save-ledger")){const name=$("#ledger-name")?.value.trim(),value=num($("#ledger-value")?.value);if(!name||value===null){alert("Podaj nazwę i wartość.");return}const a=loadLedger();a.unshift({name,value,at:new Date().toISOString()});localStorage.setItem(LEDGER_STORE,JSON.stringify(a.slice(0,100)));renderEconomy()}const d=e.target.closest("[data-ledger-delete]");if(d){const a=loadLedger();a.splice(Number(d.dataset.ledgerDelete),1);localStorage.setItem(LEDGER_STORE,JSON.stringify(a));renderEconomy()}});
+
+
+// Native SFTools PlayerModel bridge — runs inside the already loaded same-origin engine iframe.
+async function analyzeSelectedWithNativePlayerModel(usePastedExport=false){
+ const select=$("#engine-character"),status=$("#engine-model-result"),button=usePastedExport?$("#test-pasted-player"):$("#analyze-engine-player"),frame=$("#sftools-engine-frame");
+ let raw=null,expectedName=null;
+ if(usePastedExport){
+  const parsed=parseImportJson($("#native-player-json")?.value);
+  if(!parsed){if(status)status.textContent="Wklej poprawny eksport JSON.";return;}
+  const players=extractPlayers(parsed);
+  if(!players.length){if(status)status.textContent="Nie znaleziono postaci. Oczekuję eksportu zawierającego players[].";return;}
+  const ownPlayers=players.filter(p=>read(p,"own")===1||read(p,"own")===true);
+  const candidates=ownPlayers.length?ownPlayers:players;
+  if(candidates.length!==1){if(status)status.textContent="Eksport zawiera "+candidates.length+" możliwych postaci. Do tego testu użyj eksportu jednej postaci własnej.";return;}
+  raw=candidates[0];expectedName=String(read(raw,"name")||"");
+ }else{
+  const character=characters.find(c=>c.id===select?.value);
+  if(!character?.sftoolsRaw){if(status)status.textContent="Wybrany profil nie zawiera surowego eksportu SFTools.";return}
+  raw=character.sftoolsRaw;expectedName=character.name;
+ }
+ if(!frame){if(status)status.textContent="Nie znaleziono ramki silnika SFTools.";return}
+ if(button)button.disabled=true;
+ if(status)status.textContent="Uruchamiam natywny model SFTools…";
+ try{
+  const isEnginePage=()=>{try{const path=frame.contentWindow?.location?.pathname||"";return /\/sftools(?:\/index\.html|\/)?$/.test(path)}catch{return false}};
+  if(!isEnginePage()){
+   const loaded=new Promise((resolve,reject)=>{
+    let settled=false;
+    const finish=(error)=>{if(settled)return;settled=true;clearTimeout(timer);frame.removeEventListener("load",onLoad);error?reject(error):resolve()};
+    const onLoad=()=>{if(isEnginePage())finish();};
+    const timer=setTimeout(()=>{let path="niedostępna";try{path=frame.contentWindow?.location?.pathname||"pusta"}catch{}finish(new Error("Nie udało się otworzyć głównej strony SFTools (ścieżka: "+path+"). Odśwież aplikację i spróbuj ponownie."));},20000);
+    frame.addEventListener("load",onLoad);
+    frame.src=frame.dataset.src||"./sftools/index.html";
+    if(isEnginePage())finish();
+   });
+   await loaded;
+  }
+  const bridge=frame.contentWindow?.SFIntelligenceBridge;
+  if(!bridge||bridge.version!==1||typeof bridge.createPlayerModel!=="function"||typeof bridge.summarizePlayer!=="function")throw new Error("Most SFIntelligenceBridge nie jest dostępny. Odśwież aplikację i spróbuj ponownie.");
+  const safeRaw=sanitizeSftools(raw);
+  const model=bridge.createPlayerModel(safeRaw);
+  const summary=bridge.summarizePlayer(model);
+  if(!summary||summary.name!==expectedName)throw new Error("Model zwrócił niezgodną tożsamość postaci.");
+  const host=normalize(raw,"test-player.json","native-model-test");
+  const checks=[["Poziom",summary.level,host.level],["Honor",summary.honor,host.honor],["Ranking",summary.rank,host.rank],["Pancerz",summary.armor,host.armor],["Siła",summary.attributes.strength,host.attributes.strength],["Zręczność",summary.attributes.dexterity,host.attributes.dexterity],["Inteligencja",summary.attributes.intelligence,host.attributes.intelligence],["Wytrzymałość",summary.attributes.constitution,host.attributes.constitution],["Szczęście",summary.attributes.luck,host.attributes.luck]];
+  const lines=["TEST NATYWNEGO PLAYERMODEL: OK","Postać: "+summary.name+" · "+summary.prefix,"Klasa ID: "+summary.classId+" | Pancerz: "+summary.armor,"","PORÓWNANIE Z DOTYCHCZASOWYM IMPORTEREM:",...checks.map(([label,nativeValue,hostValue])=>label+": SFTools="+nativeValue+" | importer="+(hostValue??"brak")+" | "+(nativeValue===hostValue?"ZGODNE":"RÓŻNICA")),"","Sloty przedmiotów: "+summary.equipmentSlots+" | Plecak: "+summary.backpackItems,"Lochy — światło: "+summary.dungeonProgress.light+", cień: "+summary.dungeonProgress.shadow+", klasa: "+summary.dungeonProgress.class+", wieża: "+summary.dungeonProgress.tower,"","Eksport przetestowano w pamięci. Nie zapisano go w profilu ani repozytorium. Pola poufne zostały pominięte przed przekazaniem do mostu."];
+  if(status)status.textContent=lines.join("\n");
+ }catch(error){if(status)status.textContent="TEST NIEUDANY: "+(error instanceof Error?error.message:String(error));}
+ finally{if(button)button.disabled=false}
+}
+// Test buttons are handled by the shared delegated click listener above.

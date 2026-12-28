@@ -1,0 +1,203 @@
+name: Deploy S&F Intelligence preview to Cloudflare Pages
+
+on:
+  push:
+    branches:
+      - refactor/sftools-as-core
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-pages-preview
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository with SFTools submodule
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.6
+
+      - name: Install Rust and WebAssembly target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Validate S&F Intelligence host
+        run: |
+          node --check app.js
+          node --check sw.js
+          test -f functions/api/assistant.ts
+
+      - name: Install SFTools dependencies
+        working-directory: vendor/sf-tools
+        run: bun install --frozen-lockfile
+
+      - name: Type-check SFTools
+        working-directory: vendor/sf-tools
+        run: bun run typecheck
+
+      - name: Run SFTools tests
+        working-directory: vendor/sf-tools
+        run: bun run test
+
+      - name: Build SFTools for Cloudflare Pages root
+        working-directory: vendor/sf-tools
+        run: bunx vite build --base=/sftools/
+
+      - name: Fix SFTools asset paths for the /sftools/ subdirectory
+        working-directory: vendor/sf-tools
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          root = Path("dist")
+          extensions = {".html", ".js", ".css", ".json", ".svg", ".webmanifest"}
+          pattern = re.compile(r"""(?P<prefix>["'(`=])\/res\/""")
+
+          changed = 0
+          legacy_prefix = "/-SF-Intelligence/sftools/"
+          for path in root.rglob("*"):
+              if path.is_file() and path.suffix in extensions:
+                  try:
+                      content = path.read_text(encoding="utf-8")
+                  except UnicodeDecodeError:
+                      continue
+                  updated = content.replace(legacy_prefix, "/sftools/")
+                  updated, count = pattern.subn(lambda match: match.group("prefix") + "/sftools/res/", updated)
+                  if updated != content:
+                      path.write_text(updated, encoding="utf-8")
+                      changed += count
+
+          # The old GitHub Pages prefix must never survive in a Cloudflare build.
+          leftovers = []
+          for path in root.rglob("*"):
+              if path.is_file() and path.suffix in extensions:
+                  try:
+                      if legacy_prefix in path.read_text(encoding="utf-8"):
+                          leftovers.append(str(path))
+                  except UnicodeDecodeError:
+                      pass
+          if leftovers:
+              raise SystemExit("Old GitHub Pages asset paths remain: " + ", ".join(leftovers))
+          if not (root / "js/lang/pl.json").is_file():
+              raise SystemExit("Missing Polish SFTools translations at dist/js/lang/pl.json")
+          print(f"Adjusted SFTools asset paths; {changed} root-relative resource rewrites applied.")
+          PY
+
+      - name: Assemble complete S&F Intelligence preview
+        run: |
+          mkdir -p site/sftools
+          cp index.html legacy.html app.js style.css sw.js manifest.webmanifest site/
+          cp -a icons assets data integration site/
+          cp -a functions site/functions
+          cp -a vendor/sf-tools/dist/. site/sftools/
+          # Show startup errors on the SFTools page instead of leaving a blank screen.
+          python3 - <<'PY'
+          from pathlib import Path
+          path = Path("site/sftools/index.html")
+          html = path.read_text(encoding="utf-8")
+          diagnostic = """<script>
+          (() => {
+            const show = (message) => {
+              let panel = document.getElementById('sftools-startup-error');
+              if (!panel) {
+                panel = document.createElement('pre');
+                panel.id = 'sftools-startup-error';
+                panel.style.cssText = 'position:fixed;inset:12px;z-index:2147483647;overflow:auto;white-space:pre-wrap;background:#160d12;color:#fff;padding:18px;border:2px solid #d44;border-radius:10px;font:14px/1.5 monospace';
+                document.body.appendChild(panel);
+              }
+              panel.textContent = 'SFTools — błąd uruchamiania\\n\\n' + String(message);
+            };
+            window.addEventListener('error', event => {
+              const target = event.target;
+              const resource = target && (target.src || target.href);
+              // Ignore failed third-party resources such as Cloudflare Analytics beacon.
+              // They are optional and must not hide the actual SFTools startup error.
+              if (resource) {
+                try {
+                  if (new URL(resource, location.href).origin !== location.origin) return;
+                } catch (_) {
+                  return;
+                }
+              }
+              const details = [
+                event.message || 'Błąd zasobu lub skryptu bez komunikatu',
+                event.filename ? 'Plik: ' + event.filename : '',
+                event.lineno ? 'Linia: ' + event.lineno + ', kolumna: ' + event.colno : '',
+                event.error?.stack || '',
+                resource ? 'Zasób: ' + resource : '',
+                target && target !== window ? 'Element: ' + (target.outerHTML || target.tagName || '') : '',
+                'Adres strony: ' + location.href
+              ].filter(Boolean).join('\\n');
+              show(details);
+            }, true);
+            window.addEventListener('unhandledrejection', event => show(event.reason?.stack || event.reason?.message || event.reason || 'Nieobsłużony błąd asynchroniczny'));
+            window.addEventListener('load', () => {
+              for (const script of document.scripts) {
+                if (script.type === 'module' && script.src) {
+                  fetch(script.src, { method: 'HEAD', cache: 'no-store' }).then(response => {
+                    if (!response.ok) show('Nie można pobrać modułu startowego: ' + script.src + ' (HTTP ' + response.status + ')');
+                  }).catch(error => show('Błąd pobierania modułu startowego: ' + error));
+                }
+              }
+            });
+            window.setTimeout(() => {
+              const app = document.getElementById('app');
+              if (app && !app.childElementCount && !document.getElementById('sftools-startup-error')) {
+                show('Interfejs nie został zamontowany. Sprawdź, czy pliki JavaScript i tłumaczenia zostały poprawnie pobrane.');
+              }
+            }, 8000);
+          })();
+          </script>"""
+          html = html.replace("<div id=\"app\"></div>", "<div id=\"app\"></div>\\n" + diagnostic, 1)
+          path.write_text(html, encoding="utf-8")
+          if "sftools-startup-error" not in html:
+            raise SystemExit("Nie udało się dodać diagnostyki do strony SFTools.")
+          print("Added visible SFTools startup diagnostics.")
+          PY
+          test -f site/data/sftools-items-pl.json
+          test -f site/index.html
+          test -f site/sftools/index.html
+          test -f site/sftools/simulator.html
+          test -f site/sftools/dungeons.html
+          test -f site/sftools/inventory.html
+          test -f site/legacy.html
+          python3 - <<'PY'
+          from pathlib import Path
+          root = Path("site/index.html").read_text()
+          engine = Path("site/sftools/index.html").read_text()
+          assert 'location.replace("/sftools/")' in root, "Root page does not redirect to SFTools"
+          assert "sftools" in engine.lower(), "SFTools entry page is missing"
+          print("SFTools primary entry and preserved legacy page verified.")
+          PY
+
+      - name: Deploy preview only (never production)
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy site --project-name=sf-intelligence --branch=refactor/sftools-as-core
+
+
+
+
+
+
+# Keep preview workflow changes deployable with the AI Pages Function.
