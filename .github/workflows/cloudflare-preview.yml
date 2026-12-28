@@ -125,8 +125,17 @@ jobs:
               }
               panel.textContent = 'SFTools — błąd uruchamiania\\n\\n' + String(message);
             };
-            window.addEventListener('error', event => show(event.message || event.filename || 'Nieznany błąd JavaScript'));
+            window.addEventListener('error', event => show(event.message || event.filename || 'Nieznany błąd JavaScript'), true);
             window.addEventListener('unhandledrejection', event => show(event.reason?.stack || event.reason?.message || event.reason || 'Nieobsłużony błąd asynchroniczny'));
+            window.addEventListener('load', () => {
+              for (const script of document.scripts) {
+                if (script.type === 'module' && script.src) {
+                  fetch(script.src, { method: 'HEAD', cache: 'no-store' }).then(response => {
+                    if (!response.ok) show('Nie można pobrać modułu startowego: ' + script.src + ' (HTTP ' + response.status + ')');
+                  }).catch(error => show('Błąd pobierania modułu startowego: ' + error));
+                }
+              }
+            });
             window.setTimeout(() => {
               const app = document.getElementById('app');
               if (app && !app.childElementCount && !document.getElementById('sftools-startup-error')) {
