@@ -75,13 +75,36 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     });
     const data: any = await upstream.json().catch(() => ({}));
     if (!upstream.ok) {
+      const providerMessage = typeof data?.error?.message === "string" ? data.error.message : "";
+      // Do not expose provider diagnostics that could contain request or account details.
+      const safeProviderError = /key|auth|credential/i.test(providerMessage)
+        ? "Sprawdź konfigurację klucza OpenRouter w sekretach Cloudflare."
+        : /no.?provider|provider.*available|capacity|temporar/i.test(providerMessage)
+          ? "Darmowe modele są teraz niedostępne. Spróbuj ponownie za chwilę."
+          : "Usługa darmowego modelu AI odrzuciła zapytanie.";
       return json({ error: upstream.status === 429
         ? "Darmowy limit zapytań został chwilowo wyczerpany. Spróbuj później."
-        : "Nie udało się uzyskać odpowiedzi od darmowego modelu AI." }, upstream.status === 429 ? 429 : 502);
+        : safeProviderError }, upstream.status === 429 ? 429 : 502);
     }
-    const answer = data?.choices?.[0]?.message?.content;
-    if (typeof answer !== "string" || !answer.trim()) return json({ error: "Model nie zwrócił odpowiedzi. Spróbuj ponownie." }, 502);
-    return json({ answer: answer.trim(), model: data?.model || "openrouter/free" });
+
+    const choice = data?.choices?.[0];
+    const content = choice?.message?.content;
+    // OpenRouter normally returns a string, but some routed providers return
+    // multimodal/text content as an array of parts.
+    const answer = typeof content === "string"
+      ? content
+      : Array.isArray(content)
+        ? content.map((part: any) => typeof part === "string" ? part : typeof part?.text === "string" ? part.text : "").filter(Boolean).join("\\n")
+        : "";
+    if (answer.trim()) return json({ answer: answer.trim(), model: data?.model || "openrouter/free" });
+
+    if (choice?.finish_reason === "length") {
+      return json({ error: "Model zakończył odpowiedź z powodu limitu długości. Spróbuj zadać krótsze pytanie." }, 502);
+    }
+    if (choice?.finish_reason === "content_filter" || choice?.message?.refusal) {
+      return json({ error: "Model odmówił wygenerowania odpowiedzi. Zmień treść pytania i spróbuj ponownie." }, 502);
+    }
+    return json({ error: "Darmowy model nie zwrócił tekstowej odpowiedzi. Może być chwilowo przeciążony — spróbuj ponownie za moment." }, 502);
   } catch {
     return json({ error: "Nie udało się połączyć z usługą AI. Spróbuj ponownie." }, 502);
   }
