@@ -94,7 +94,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     const answer = typeof content === "string"
       ? content
       : Array.isArray(content)
-        ? content.map((part: any) => typeof part === "string" ? part : typeof part?.text === "string" ? part.text : "").filter(Boolean).join("\\n")
+        ? content.map((part: any) => typeof part === "string" ? part : typeof part?.text === "string" ? part.text : "").filter(Boolean).join("\n")
         : "";
     if (answer.trim()) return json({ answer: answer.trim(), model: data?.model || "openrouter/free" });
 
