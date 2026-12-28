@@ -125,7 +125,20 @@ jobs:
               }
               panel.textContent = 'SFTools — błąd uruchamiania\\n\\n' + String(message);
             };
-            window.addEventListener('error', event => show(event.message || event.filename || 'Nieznany błąd JavaScript'), true);
+            window.addEventListener('error', event => {
+              const target = event.target;
+              const resource = target && (target.src || target.href);
+              const details = [
+                event.message || 'Błąd zasobu lub skryptu bez komunikatu',
+                event.filename ? 'Plik: ' + event.filename : '',
+                event.lineno ? 'Linia: ' + event.lineno + ', kolumna: ' + event.colno : '',
+                event.error?.stack || '',
+                resource ? 'Zasób: ' + resource : '',
+                target && target !== window ? 'Element: ' + (target.outerHTML || target.tagName || '') : '',
+                'Adres strony: ' + location.href
+              ].filter(Boolean).join('\\n');
+              show(details);
+            }, true);
             window.addEventListener('unhandledrejection', event => show(event.reason?.stack || event.reason?.message || event.reason || 'Nieobsłużony błąd asynchroniczny'));
             window.addEventListener('load', () => {
               for (const script of document.scripts) {
